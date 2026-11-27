@@ -83,12 +83,14 @@ def examples():
                     yield part, "stories", [text]
 
 
-def prepare():
+def prepare(frozen_hashes=None):
     sources = download()
-    frozen = {s.strip().casefold() for line in Path("eval/conversations.tsv").read_text().splitlines()
-              for s in line.split("\t")}
+    if frozen_hashes is None:
+        frozen_hashes = {hashlib.sha256(s.strip().casefold().encode()).hexdigest()
+                         for line in Path("eval/conversations.tsv").read_text().splitlines()
+                         for s in line.split("\t")}
     rows = [(part, kind, turns) for part, kind, turns in examples()
-            if not any(t.casefold() in frozen for t in turns)]
+            if not any(hashlib.sha256(t.casefold().encode()).hexdigest() in frozen_hashes for t in turns)]
     assert not any(marker in t for _, _, turns in rows for t in turns for marker in SPECIAL)
     DATA.mkdir(parents=True, exist_ok=True)
     model_path = Path("tokenizer.json")
