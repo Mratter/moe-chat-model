@@ -32,7 +32,7 @@ def check():
         assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, name
     train = [v for k, v in data["splits"].items() if k.startswith("train-")]
     local = json.loads(subprocess.check_output([sys.executable, str(ROOT / "verify_model.py")], cwd=ROOT))
-    return {"prompts": len(prompts), "single_turn": sum(len(p) == 1 for p in prompts),
+    report = {"prompts": len(prompts), "single_turn": sum(len(p) == 1 for p in prompts),
             "multi_turn": sum(len(p) > 1 for p in prompts), "sha256": digest,
             "train_tokens": sum(v["tokens"] for v in train), "train_examples": sum(v["examples"] for v in train),
             "vocabulary": data["vocab_size"], "verified_packed_files": len(data["packed_sha256"]),
@@ -41,6 +41,43 @@ def check():
             "local_smoke_tokens": local["local_training"]["tokens"],
             "modal_rows": len(rows), "ledger_usd_by_status": {k: str(v) for k, v in totals.items()},
             "modal_actual_usd": str(totals.get("actual", Decimal(0)))}
+    from billing import exposure
+    report["usd_including_open_reservations"] = str(exposure(rows))
+    manifest = ROOT / "results/data-v2.json"
+    if manifest.exists():
+        v2 = json.loads(manifest.read_text())
+        assert v2["version"] == 2 and v2["frozen_sha256"] == digest
+        assert hashlib.sha256((ROOT / "tokenizer-v2.json").read_bytes()).hexdigest() == v2["tokenizer_sha256"] != data["tokenizer_sha256"]
+        split = {k[6:]: n["tokens"] for k,n in v2["splits"].items() if k.startswith("train-")}
+        assert split["general"] >= 1_000_000_000 and min(split["conversation"], split["questions"]) >= 20_000_000
+        report["v1_fixture_tokens"] = report.pop("train_tokens")
+        report["v1_fixture_examples"] = report.pop("train_examples")
+        report["v2_train_tokens"] = sum(split.values())
+        report["v2_tokens_by_kind"] = split
+        report["v2_tokenizer_sha256"] = v2["tokenizer_sha256"]
+        from sampling import window, required
+        caps = {k: 2500 for k in split}
+        for is_sft in (False, True):
+            draws = [window(i, caps, is_sft) for i in range(2000)]
+            assert len(set(draws)) == len(draws)
+            assert required(len(draws), is_sft) == {k: sum(a == k for a,b in draws) for k in split}
+        if (ROOT / "results/sizing.json").exists():
+            from size_run import authorize
+            plan = json.loads((ROOT / "results/sizing.json").read_text())
+            report["coverage"] = authorize("pretrain", plan["gpu"])["main_fraction_by_kind"]
+        for name in ("ablation", "pretrain", "sft"):
+            path = ROOT / f"results/{name}.json"
+            if path.exists():
+                result = json.loads(path.read_text())
+                if name == "ablation":
+                    report[name] = {k:{"tokens": r["tokens"], "parameters": r["parameters"],
+                        "ce_nats_by_kind": {a:v["ce_nats"] for a,v in r["valid"].items()}} for k,r in result["runs"].items()}
+                else:
+                    run = result["training"]
+                    report[name] = {k:run[k] for k in ("tokens","supervised_tokens","parameters","tokens_per_second")}
+        for path in sorted((ROOT / "results/eval").glob("bpb-*.json")):
+            report[path.stem] = json.loads(path.read_text())["bpb"]
+    return report
 
 
 if __name__ == "__main__":

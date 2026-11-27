@@ -1,0 +1,88 @@
+{
+  "version": 2,
+  "vocab_size": 8192,
+  "tokenizer_sha256": "28c3f17ce08bdaa331803c2d4c8015f0bc236b1d50293f2587ebd1fb90f7e263",
+  "sources": {
+    "stories": {
+      "https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/gutenberg.zip": 4251829
+    },
+    "conversation": {
+      "https://huggingface.co/datasets/HuggingFaceTB/smoltalk/resolve/5feaf2fd3ffca7c237fc38d1861bc30365d48ffa/data/everyday-conversations/train-00000-of-00001.parquet": 946449,
+      "https://huggingface.co/datasets/HuggingFaceTB/smoltalk/resolve/5feaf2fd3ffca7c237fc38d1861bc30365d48ffa/data/smol-magpie-ultra/train-00000-of-00006.parquet": 232402904
+    },
+    "questions": {
+      "https://huggingface.co/datasets/HuggingFaceTB/smoltalk/resolve/5feaf2fd3ffca7c237fc38d1861bc30365d48ffa/data/smol-magpie-ultra/train-00001-of-00006.parquet": 233035425
+    },
+    "general": {
+      "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/resolve/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT/000_00000.parquet": 2152819114,
+      "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/resolve/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT/001_00000.parquet": 2152222432
+    }
+  },
+  "frozen_sha256": "22ea58ce37dd62729aff0ea5e64b0cf3c39a26e5a765e8a15c13e7fabf2b9a2e",
+  "excluded": {
+    "stories": 13,
+    "conversation": 241,
+    "questions": 128,
+    "general": 4563
+  },
+  "splits": {
+    "train-stories": {
+      "examples": 4189,
+      "tokens": 340896,
+      "assistant_tokens": 0
+    },
+    "valid-stories": {
+      "examples": 969,
+      "tokens": 117852,
+      "assistant_tokens": 0
+    },
+    "train-conversation": {
+      "examples": 38411,
+      "tokens": 61263595,
+      "assistant_tokens": 52058496
+    },
+    "valid-conversation": {
+      "examples": 357,
+      "tokens": 598390,
+      "assistant_tokens": 496919
+    },
+    "train-questions": {
+      "examples": 48394,
+      "tokens": 24432413,
+      "assistant_tokens": 20195008
+    },
+    "valid-questions": {
+      "examples": 478,
+      "tokens": 238064,
+      "assistant_tokens": 199289
+    },
+    "train-general": {
+      "examples": 798536,
+      "tokens": 1001002523,
+      "assistant_tokens": 0
+    },
+    "valid-general": {
+      "examples": 7901,
+      "tokens": 10132784,
+      "assistant_tokens": 0
+    }
+  },
+  "packed_sha256": {
+    "train-conversation.mask": "916b62e9bdfe1706496503e244ec359609ee6a10f7932d8c20eebae148508fa3",
+    "train-conversation.tokens": "589276dae198d41746dd34ae1f56c7c2c7f9cec968d43ab5aef8cfae927a369e",
+    "train-general.mask": "64c8f3b0af492152788af4dc44c561cb3b480131290d998e8b62c53c0182f904",
+    "train-general.tokens": "8a93e4a383f834d2e8a3fe54586eca7f72f1223be8903683c586da69fcb26fcb",
+    "train-questions.mask": "0f149b7d182ea00776ea873f7dafeb57134b6f61c62f80f00c2d2f964192e0b1",
+    "train-questions.tokens": "e7923ae5836bd57cfe509c3831f6d95a043bf4b0ce3de6d832f4f11735b65452",
+    "train-stories.mask": "23ad87956db96d9b86409e65d99528a15a8c73dbb199a4fbc2aeee69566c0cfd",
+    "train-stories.tokens": "da924fddb2b20fd070bd9d8d6b6180fefcee663f71d5c52b956c98957ed57d5e",
+    "valid-conversation.mask": "8cce9d5ae11115f076ee9b9628539032287178a4321443260b392039fd82db53",
+    "valid-conversation.tokens": "9f3b0a7d49b9cac015d41ca502f355d658defed9dc3def5fbcd5182eefe5cca7",
+    "valid-general.mask": "47fbdc4b76b4e7f16b0128a059d27f62daf27a8db195eefe5290324f9419f745",
+    "valid-general.tokens": "a3ac5772acb8e36bfaa78b776326fe53b2a35b8e7581957d6e93abff7b65d49e",
+    "valid-questions.mask": "895a1b376fa449c147c82accdf91d325d0c9f54fc507520c31d6424ab8d12f7d",
+    "valid-questions.tokens": "5eba5f712b663480094882c86f362d9a06cb02deed8e464128ca8904819f2c39",
+    "valid-stories.mask": "22b5d967eedd4cbaef80b27b36d09cfb8af803186cc8a98716b5cc4f3f48ee89",
+    "valid-stories.tokens": "02eb2a376710f845e3ef8f621a57bb8a5d868599e265e6c4f869417a0d2f84e4"
+  }
+}

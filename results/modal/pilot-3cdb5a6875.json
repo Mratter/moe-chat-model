@@ -1,0 +1,22 @@
+{
+  "stage": "pilot",
+  "app_id": "ap-iHTjQG6ekyp660rBD1apU2",
+  "purpose": "pilot-3cdb5a6875",
+  "reserved_usd": "0.22",
+  "protocol": 2,
+  "gpu": "L4",
+  "cores": 1,
+  "memory_gib": 6,
+  "hard_timeout_s": 420,
+  "rates": {
+    "cpu_hour_cost_sandbox": "0.141900",
+    "mem_gib_hour_cost_sandbox": "0.024000",
+    "gpu_hour_cost_l4": "0.80000",
+    "gpu_hour_cost_l40s": "1.95000",
+    "gpu_hour_cost_a100_40gb": "2.10000",
+    "egress_gib_cost": "0.04000"
+  },
+  "outcome": "TimeoutError",
+  "controller_seconds_including_startup": 181,
+  "billing": "awaiting provider report"
+}

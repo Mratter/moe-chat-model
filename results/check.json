@@ -3,8 +3,6 @@
   "single_turn": 80,
   "multi_turn": 70,
   "sha256": "22ea58ce37dd62729aff0ea5e64b0cf3c39a26e5a765e8a15c13e7fabf2b9a2e",
-  "train_tokens": 8986761,
-  "train_examples": 51387,
   "vocabulary": 8192,
   "verified_packed_files": 16,
   "overfit_ce": [
@@ -13,10 +11,21 @@
   ],
   "resumed_weights_exact": true,
   "local_smoke_tokens": 1536,
-  "modal_rows": 2,
+  "modal_rows": 7,
   "ledger_usd_by_status": {
-    "reserved": "0.06",
-    "actual": "0.00143879"
+    "reserved": "1.64",
+    "actual": "0.09191004"
   },
-  "modal_actual_usd": "0.00143879"
+  "modal_actual_usd": "0.09191004",
+  "usd_including_open_reservations": "0.89191004",
+  "v1_fixture_tokens": 8986761,
+  "v1_fixture_examples": 51387,
+  "v2_train_tokens": 1087039427,
+  "v2_tokens_by_kind": {
+    "stories": 340896,
+    "conversation": 61263595,
+    "questions": 24432413,
+    "general": 1001002523
+  },
+  "v2_tokenizer_sha256": "28c3f17ce08bdaa331803c2d4c8015f0bc236b1d50293f2587ebd1fb90f7e263"
 }

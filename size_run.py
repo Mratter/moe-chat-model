@@ -53,7 +53,7 @@ def choose():
         receipts = [json.loads(p.read_text()) for p in Path("results/modal").glob("pilot-*.json")]
         receipt = next(r for r in reversed(receipts) if r.get("gpu") == gpu and r.get("outcome") == "completed")
         rates = receipt["rates"]
-        hourly = float(rates[RATE_KEYS[gpu]]) + float(rates["cpu_hour_cost_sandbox"]) + 6 * float(rates["mem_gib_hour_cost_sandbox"])
+        hourly = float(rates[RATE_KEYS[gpu]]) + float(rates["cpu_hour_cost"]) + 6 * float(rates["mem_gib_hour_cost"])
         for key, run in report["runs"].items():
             if run["step"] != 96 or run["timed_steps"] != 92:
                 raise ValueError("Incomplete pilot")

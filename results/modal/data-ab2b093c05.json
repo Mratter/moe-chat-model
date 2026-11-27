@@ -15,7 +15,7 @@
   "controller_seconds_including_startup": 51,
   "billing": "metered",
   "actual_usd": "0.00143879",
-  "metered_gpu_seconds": "0E+5",
+  "metered_gpu_seconds": "0",
   "provider_rows": [
     {
       "object_id": "ap-Y8va7vTUROhytUf8SH6x6K",
