@@ -11,7 +11,6 @@ from decimal import Decimal, ROUND_UP
 from pathlib import Path
 
 from billing import reserve_cost
-from check import ROOT
 from size_run import DATA, DEVICES, PLAN, RATE_KEYS, authorize
 
 
@@ -48,7 +47,7 @@ def stage_seconds(cli, stage, plan, pilot_rate):
 def run(stage, gpu):
     import msvcrt
 
-    os.environ.setdefault("UV_CACHE_DIR", str(ROOT / ".cache/uv"))
+    os.environ["UV_CACHE_DIR"] = "E:/Flagships/_cache/uv"
     os.environ["PYTHONUTF8"] = "1"
     cli = ["uv", "run", "--with", "modal", "python", "-m", "modal"]
     if not DATA.exists():

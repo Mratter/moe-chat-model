@@ -9,8 +9,8 @@ from pathlib import Path
 
 import torch
 
-from model import Config
-from train import PackedCorpus, train
+from model import Config, Decoder
+from train import KINDS, PackedCorpus, atomic_save, train
 from size_run import coverage
 from sampling import required
 
@@ -21,6 +21,32 @@ def commit():
     subprocess.run(["sync", str(VOLUME)], check=True)
     import modal
     modal.Volume.from_name("chat-moe-training-v2", version=2).commit()
+
+
+@torch.inference_mode()
+def inference_copy(out, config, corpus):
+    master = torch.load(out / "weights.pt", map_location="cpu", weights_only=True)
+    weights = {name: value.half() for name, value in master.items()}
+    max_error = max((weights[k].float() - v).abs().max().item() for k, v in master.items())
+    if not all(torch.isfinite(v).all() for v in weights.values()):
+        raise ValueError("Nonfinite inference weight")
+    path = out / "inference-fp16.pt"
+    atomic_save(weights, path)
+    # Measure the release rounding on the same tokens in ordinary FP32 CPU inference.
+    torch.set_float32_matmul_precision("highest")
+    model = Decoder(config).eval()
+    model.load_state_dict(master)
+    batch = torch.cat([corpus.batch("valid", 1, 128, 4510, "cpu", kind=k)[0] for k in KINDS])
+    reference = model(batch)[0]
+    model.load_state_dict(weights)
+    released = model(batch)[0]
+    if not released.isfinite().all():
+        raise ValueError("Nonfinite release logits")
+    with path.open("rb") as f:
+        digest = hashlib.file_digest(f, "sha256").hexdigest()
+    return dict(file=path.name, bytes=path.stat().st_size, sha256=digest, max_weight_error=max_error,
+                max_logit_error=(reference-released).abs().max().item(), positions=batch.numel(),
+                agreeing_argmax=(reference.argmax(-1)==released.argmax(-1)).sum().item())
 
 
 def pilot(data, out):
@@ -89,6 +115,8 @@ def worker(stage, suffix):
                                         lr=.00015 if parent else .0006, sft_from=parent, **args)
             with (out / "weights.pt").open("rb") as f:
                 details["weights_sha256"] = hashlib.file_digest(f, "sha256").hexdigest()
+            if stage == "sft":
+                details["inference"] = inference_copy(out, c, data)
         else:
             raise ValueError(stage)
     (out / "report.json").write_text(json.dumps(details, indent=2) + "\n")

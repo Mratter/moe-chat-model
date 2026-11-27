@@ -3,7 +3,7 @@
 Use a project-local Python 3.12 environment. From PowerShell at the repository root:
 
 ```powershell
-$env:UV_CACHE_DIR="$PWD/.cache/uv"
+$env:UV_CACHE_DIR="E:/Flagships/_cache/uv"
 $env:HF_HOME="E:/Flagships/_cache/hf"
 $env:UV_CONCURRENT_DOWNLOADS="2"
 $env:RAYON_NUM_THREADS="3"
@@ -42,3 +42,5 @@ The GPU Function image uses official PyPI torch 2.7.1 with CUDA 12.6, NumPy 2.2.
 The GPU reference run uses a separate private Volume. It downloads the pinned official reference weights into temporary worker storage and returns only test scores and replies. Pillow is an upstream image-processing dependency of the Qwen package. All Qwen inputs in this evaluation are text. The remaining local evaluation packages are listed with exact versions in results/local-packages.txt. Pydantic and its type helpers validate upstream configuration. Rich, Typer, shellingham, Pygments, Markdown-It and mdurl support upstream command-line interfaces. Regex implements tokenizer patterns. Protobuf and flatbuffers represent model/runtime data. Coloredlogs, humanfriendly and pyreadline3 support ONNX Runtime logging on Windows.
 
 Ruff 0.14.6 formatted the new Python modules and checked imports. Prettier 3.6.2 formatted the two static pages. Neither tool is needed to train or run the model. `storage.py` reads object sizes and current storage rates using the same Modal SDK as the launcher. Its optional cache release matches only pinned, re-downloadable raw source files against the completed pack manifest.
+
+On this machine the Python environment, npm archives, browser, WikiText file and evaluation results already exist. Reuse them. The environment and package setup commands above are for reconstruction. With the current shared uv cache, use `$env:UV_OFFLINE="true"` to prevent package downloads during Modal commands. Node runs the packaged browser tokenizer on five example strings during export and compares its IDs with native BPE.

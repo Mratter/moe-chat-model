@@ -52,7 +52,7 @@ def reserve_cost(purpose, gpu, seconds, bound):
 
 
 def reconcile():
-    os.environ.setdefault("UV_CACHE_DIR", str(ROOT / ".cache/uv"))
+    os.environ["UV_CACHE_DIR"] = "E:/Flagships/_cache/uv"
     records = [(p, json.loads(p.read_text())) for p in sorted((ROOT / "results/modal").glob("*.json"))]
     if not records:
         return

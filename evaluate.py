@@ -122,7 +122,10 @@ def run(key, device):
         revision = MODELS[key][1]
     if key in ("project", "smol-base", "gpt2"):
         target = RESULTS / f"bpb-{key}.json"
-        if not target.exists():
+        if target.exists():
+            if json.loads(target.read_text())["revision"] != revision:
+                raise ValueError("BPB checkpoint identity mismatch")
+        else:
             encode = (
                 (lambda s: tok.encode(s).ids)
                 if project

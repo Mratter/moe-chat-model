@@ -113,12 +113,13 @@ def check():
             with sqlite3.connect(votes.as_uri()+"?mode=ro", uri=True) as db:
                 report["human_votes"] = db.execute("select count(*) from votes").fetchone()[0]
         for key, path, receipt, field in (
-            ("weights", ROOT/"work/final-weights.pt", ROOT/"results/sft.json", "weights_sha256"),
+            ("weights", ROOT/"work/final-weights.pt", ROOT/"results/sft.json", "inference"),
             ("onnx", ROOT/"work/site/model.onnx", ROOT/"results/onnx.json", "sha256")):
             if path.exists() and receipt.exists():
                 with path.open("rb") as f:
                     actual = hashlib.file_digest(f,"sha256").hexdigest()
-                assert actual == json.loads(receipt.read_text())[field]
+                record = json.loads(receipt.read_text())[field]
+                assert actual == (record["sha256"] if key == "weights" else record)
                 report[key+"_sha256"] = actual
         readme = ROOT/"README.md"
         if readme.exists():

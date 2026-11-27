@@ -13,8 +13,11 @@ def digest(path):
 
 
 if __name__ == "__main__":
-    os.environ.setdefault("UV_CACHE_DIR", str(Path(".cache/uv").resolve()))
-    expected = json.loads(Path("results/sft.json").read_text())["weights_sha256"]
+    os.environ["UV_CACHE_DIR"] = "E:/Flagships/_cache/uv"
+    copy = json.loads(Path("results/sft.json").read_text())["inference"]
+    if copy["file"] != "inference-fp16.pt" or not 0 < copy["bytes"] <= 200_000_000:
+        raise ValueError("Unsupported inference file or transfer exceeds the download limit")
+    expected = copy["sha256"]
     target = Path("work/final-weights.pt")
     target.parent.mkdir(exist_ok=True)
     if not target.exists() or digest(target) != expected:
@@ -31,13 +34,13 @@ if __name__ == "__main__":
                 "volume",
                 "get",
                 "chat-moe-training-v2",
-                "/sft/weights.pt",
+                "/sft/" + copy["file"],
                 str(tmp),
                 "--force",
             ],
             check=True,
         )
-        if digest(tmp) != expected:
+        if tmp.stat().st_size != copy["bytes"] or digest(tmp) != expected:
             raise ValueError("Final weight transfer checksum mismatch")
         tmp.replace(target)
     print(target, expected)
