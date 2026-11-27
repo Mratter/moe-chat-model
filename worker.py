@@ -1,6 +1,7 @@
 """Private Volume worker for the GPU pilot. Each candidate resumes independently."""
 import hashlib
 import json
+import shutil
 import subprocess
 import sys
 from dataclasses import replace
@@ -9,7 +10,9 @@ from pathlib import Path
 import torch
 
 from model import Config
-from train import Corpus, train
+from train import PackedCorpus, train
+from size_run import coverage
+from sampling import required
 
 VOLUME = Path("/vol")
 
@@ -25,38 +28,54 @@ def pilot(data, out):
             key = f"{label}-b{batch}"
             path = out / key
             report_file = path / "report.json"
-            if report_file.exists() and json.loads(report_file.read_text())["step"] == 160:
+            if report_file.exists() and json.loads(report_file.read_text())["step"] == 96:
                 report = json.loads(report_file.read_text())
             else:
-                report = train(c, data, path, batch=batch, length=128, steps=160, device="cuda", commit=commit)
+                report = train(c, data, path, batch=batch, length=128, steps=96, device="cuda", commit=commit, keep_weights=False)
             runs[key] = report
             print(key, report["parameters"], report["tokens_per_second"], flush=True)
     return runs
 
 
-def worker(stage):
+def worker(stage, suffix):
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
     data_dir = VOLUME / "work/data"
-    manifest = json.loads((VOLUME / "results/data.json").read_text())
+    manifest_path = VOLUME / "data.json"
+    manifest = json.loads(manifest_path.read_text())
+    if manifest["version"] != 2:
+        raise ValueError("Requires protocol v2 data")
+    identity = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+    local = Path("/tmp/data")
+    local.mkdir(exist_ok=True)
     for name, digest in manifest["packed_sha256"].items():
-        if hashlib.sha256((data_dir / name).read_bytes()).hexdigest() != digest:
+        if Path(name).name != name:
+            raise ValueError("Invalid shard name")
+        shutil.copyfile(data_dir / name, local / name)
+        with (local / name).open("rb") as f:
+            observed = hashlib.file_digest(f, "sha256").hexdigest()
+        if observed != digest:
             raise ValueError(f"Damaged data shard: {name}")
-    data = Corpus(data_dir)
-    out = VOLUME / stage
+    data = PackedCorpus(local, identity)
+    out = VOLUME / suffix
     out.mkdir(exist_ok=True)
-    details = {"device": torch.cuda.get_device_name(), "torch": str(torch.__version__)}
+    details = {"corpus": identity, "device": torch.cuda.get_device_name(), "torch": str(torch.__version__)}
     if stage == "pilot":
         details["runs"] = pilot(data, out)
     else:
         plan = json.loads(Path("/tmp/sizing.json").read_text())
+        coverage(manifest, plan)
+        if plan["corpus"] != identity:
+            raise ValueError("Corpus changed after sizing")
+        if stage == "sft":
+            data.offset = required(plan["batch"] * plan["steps"]["pretrain"])
         c = Config(**plan["config"])
         args = dict(batch=plan["batch"], length=plan["length"], device="cuda", commit=commit)
         if stage == "ablation":
             details["runs"] = {}
             for key, hidden in [("moe", None), ("active", c.hidden), ("total", c.hidden * c.experts)]:
                 model = c if hidden is None else replace(c, experts=1, hidden=hidden + c.experts // 2)
-                report = train(model, data, out / key, steps=plan["steps"]["ablation_each"], **args)
+                report = train(model, data, out / key, steps=plan["steps"]["ablation_each"], keep_weights=False, **args)
                 details["runs"][key] = report
                 print(key, report["parameters"], report["tokens_per_second"], flush=True)
         elif stage in ("pretrain", "sft"):
@@ -70,4 +89,4 @@ def worker(stage):
 
 
 if __name__ == "__main__":
-    worker(sys.argv[1])
+    worker(*sys.argv[1:])

@@ -10,6 +10,16 @@ from pathlib import Path
 from check import LEDGER, ROOT
 
 
+def exposure(rows):
+    """One amount per job. Keep its full reservation until the provider meters it."""
+    actual, reserved = {}, {}
+    for row in rows:
+        dest = actual if row["status"] == "actual" else reserved
+        key = row["purpose"]
+        dest[key] = dest.get(key, Decimal(0)) + Decimal(row["usd_estimate"])
+    return sum((actual.get(k, reserved.get(k, 0)) for k in actual.keys() | reserved.keys()), Decimal(0))
+
+
 def reconcile():
     os.environ.setdefault("UV_CACHE_DIR", str(ROOT / ".cache/uv"))
     records = [(p, json.loads(p.read_text())) for p in sorted((ROOT / "results/modal").glob("*.json"))]
@@ -29,15 +39,20 @@ def reconcile():
             print(job["purpose"], "awaiting provider rows")
             continue
         cost = sum(Decimal(r["cost"]) for r in items)
-        gpu_cost = sum(Decimal(r["cost"]) for r in items if "L4" in r["resource"].upper())
-        gpu_seconds = gpu_cost * 3600 / Decimal(job["rates"]["gpu_hour_cost_l4"])
+        gpu = job.get("gpu", None if job["stage"] == "data" else "L4")
+        from size_run import RATE_KEYS
+        gpu_cost = sum(Decimal(r["cost"]) for r in items if gpu and gpu in r["resource"].upper())
+        if gpu and not gpu_cost and job.get("outcome") == "completed":
+            print(job["purpose"], "awaiting GPU meter")
+            continue
+        gpu_seconds = gpu_cost * 3600 / Decimal(job["rates"][RATE_KEYS[gpu]]) if gpu else Decimal(0)
         prior = [r for r in ledger if r["purpose"] == job["purpose"] and r["status"] == "actual"]
         delta = cost - sum(Decimal(r["usd_estimate"]) for r in prior)
         seconds = gpu_seconds - sum(Decimal(r["seconds"]) for r in prior)
         if delta or seconds or not prior:
             with LEDGER.open("a", encoding="utf-8", newline="") as f:
                 csv.writer(f).writerow([datetime.now(timezone.utc).isoformat(), "chat-moe", job["purpose"],
-                                        "CPU" if job["stage"] == "data" else "L4", seconds, delta, "actual"])
+                                        gpu or "CPU", seconds, delta, "actual"])
         job.update(billing="metered", actual_usd=str(cost), metered_gpu_seconds=str(gpu_seconds), provider_rows=items)
         tmp = path.with_suffix(".tmp")
         tmp.write_bytes((json.dumps(job, indent=2) + "\n").encode())

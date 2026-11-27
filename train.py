@@ -11,6 +11,7 @@ import torch
 import torch.nn.functional as F
 
 from model import Config, Decoder
+from sampling import window
 
 KINDS = ("conversation", "general", "questions", "stories")
 
@@ -39,6 +40,29 @@ class Corpus:
                 if (target != -100).any():
                     break
             x.append(ids[:-1])
+            y.append(target)
+        return tuple(torch.from_numpy(np.stack(rows)).to(device) for rows in (x, y))
+
+
+class PackedCorpus(Corpus):
+    def __init__(self, root, identity, offset=None):
+        super().__init__(root)
+        self.identity = identity
+        self.offset = offset
+
+    def batch(self, part, batch, length, seed, device, sft=False, kind=None):
+        if part != "train":
+            return super().batch(part, batch, length, seed, device, sft, kind)
+        capacities = {k: (len(self.tokens[part, k]) - 1) // length for k in KINDS}
+        x, y = [], []
+        for j in range(batch):
+            k, slot = window((seed - 1729) * batch + j, capacities, sft, self.offset if sft else None)
+            i = slot * length
+            seq = self.tokens[part, k][i:i + length + 1].astype(np.int64)
+            target = seq[1:].copy()
+            if sft:
+                target[self.masks[part, k][i + 1:i + length + 1] == 0] = -100
+            x.append(seq[:-1])
             y.append(target)
         return tuple(torch.from_numpy(np.stack(rows)).to(device) for rows in (x, y))
 
@@ -75,7 +99,7 @@ def atomic_save(obj, path):
 
 
 def train(c, data, out, *, device, batch, length, steps, seed=1729, lr=0.0006,
-          sft_from=None, commit=lambda: None, checkpoint_seconds=60, stop_after=None):
+          sft_from=None, commit=lambda: None, checkpoint_seconds=60, stop_after=None, keep_weights=True):
     if length > c.context or min(batch, steps, length) < 1:
         raise ValueError("Invalid training dimensions")
     out.mkdir(parents=True, exist_ok=True)
@@ -84,6 +108,8 @@ def train(c, data, out, *, device, batch, length, steps, seed=1729, lr=0.0006,
     opt = torch.optim.AdamW(model.parameters(), lr=lr, betas=(0.9, 0.95), fused=device == "cuda")
     settings = dict(config=asdict(c), batch=batch, length=length, steps=steps, seed=seed,
                     lr=lr, sft_from=str(sft_from) if sft_from else None)
+    if isinstance(data, PackedCorpus):
+        settings.update(corpus=data.identity, offset=data.offset)
     checkpoint = out / "latest.pt"
     start, log, elapsed, supervised = 0, [], 0., 0
     timed, timed_steps = 0., 0
@@ -119,7 +145,7 @@ def train(c, data, out, *, device, batch, length, steps, seed=1729, lr=0.0006,
         done = step + 1
         if done == 1 or done % 25 == 0 or done == steps:
             log.append({"step": done, "ce": ce.item(), "aux": aux.item()})
-        if time.monotonic() - last_save >= checkpoint_seconds or done == end:
+        if time.monotonic() - last_save >= checkpoint_seconds or (done == end and keep_weights):
             atomic_save(dict(model=model.state_dict(), optimizer=opt.state_dict(), settings=settings,
                              step=done, log=log, seconds=elapsed + time.monotonic() - t0,
                              timed=timed, timed_steps=timed_steps, supervised=supervised), checkpoint)
@@ -131,7 +157,10 @@ def train(c, data, out, *, device, batch, length, steps, seed=1729, lr=0.0006,
                   tokens_per_second=timed_steps * batch * length / timed if timed else None)
     if end == steps:
         report["valid"] = evaluate(model, data, device, length)
-        atomic_save(model.state_dict(), out / "weights.pt")
-    (out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
+        if keep_weights:
+            atomic_save(model.state_dict(), out / "weights.pt")
+    tmp_report = out / "report.tmp"
+    tmp_report.write_text(json.dumps(report, indent=2) + "\n")
+    tmp_report.replace(out / "report.json")
     commit()
     return report

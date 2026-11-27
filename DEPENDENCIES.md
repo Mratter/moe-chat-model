@@ -28,3 +28,5 @@ The local CPU environment also installs the dependencies below. The version list
 | jinja2, MarkupSafe | PyTorch code-generation templates and escaping |
 
 The private remote data job uses official Python and PyPI packages. The GPU image is pinned by Docker digest in cloud.py. Each GPU result records the actual PyTorch version. The Modal SDK and CLI run in an isolated uv environment. Version 1.6.4 was used to launch the first jobs. The launcher sends source files to a private sandbox and obtains the data directly from its publishers. Subsequent GPU jobs run with network access disabled.
+
+The v2 CPU worker installs PyArrow 20.0.0 to read Parquet in bounded batches and pyahocorasick 2.2.0 to match all frozen utterances in one scan. It uses the original NumPy and Tokenizers versions. `corpus_v2.py` runs in the private Modal Volume. Running `prepare.py` locally still builds the archived M2 test fixture.
