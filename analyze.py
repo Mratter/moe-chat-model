@@ -52,10 +52,6 @@ def main():
         },
         "ablation_router": router(m["valid"]),
     }
-    for stage in ("pretrain", "sft"):
-        path = Path(f"results/{stage}.json")
-        if path.exists():
-            report[stage + "_router"] = router(json.loads(path.read_text())["training"]["valid"])
     with LEDGER.open(encoding="utf-8-sig", newline="") as f:
         rows = [r for r in csv.DictReader(f) if r["project"] == "chat-moe" and r["status"] == "actual"]
     report["pilot_all_in"] = {}
@@ -73,6 +69,22 @@ def main():
     report["metered_main_usd"] = str(sum((Decimal(r["usd_estimate"]) for r in main_rows), Decimal(0)))
     report["metered_main_gpu_hours"] = str(sum((Decimal(r["seconds"]) for r in main_rows), Decimal(0)) / 3600)
     report["metered_project_usd"] = str(sum((Decimal(r["usd_estimate"]) for r in rows), Decimal(0)))
+    for stage in ("pretrain", "sft"):
+        path = Path(f"results/{stage}.json")
+        if not path.exists():
+            continue
+        run = json.loads(path.read_text())["training"]
+        report[stage + "_router"] = router(run["valid"])
+        billed = [r for r in main_rows if r["purpose"].startswith(stage + "-")]
+        dollars = sum((Decimal(r["usd_estimate"]) for r in billed), Decimal(0))
+        seconds = sum((Decimal(r["seconds"]) for r in billed), Decimal(0))
+        report[stage + "_cost"] = dict(
+            input_tokens=run["tokens"],
+            supervised_tokens=run["supervised_tokens"],
+            usd=str(dollars),
+            gpu_hours=str(seconds / 3600),
+            input_tokens_per_metered_dollar=run["tokens"] / float(dollars) if dollars else None,
+        )
     output = json.dumps(report, indent=2) + "\n"
     Path("results/analysis.json").write_bytes(output.encode())
     print(output)
