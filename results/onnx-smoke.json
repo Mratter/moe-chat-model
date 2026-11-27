@@ -1,0 +1,63 @@
+{
+  "fixture": true,
+  "sha256": "1638b3ab91b443449ef1b207bd0231da580fa6dac6ffa4181a4145e88fbe0334",
+  "bytes": 2336510,
+  "opset": 17,
+  "operators": [
+    "Add",
+    "ArgMax",
+    "Cast",
+    "Concat",
+    "Constant",
+    "ConstantOfShape",
+    "Div",
+    "Equal",
+    "Expand",
+    "Gather",
+    "Identity",
+    "LayerNormalization",
+    "MatMul",
+    "Mul",
+    "Range",
+    "ReduceMax",
+    "Reshape",
+    "Shape",
+    "Slice",
+    "Softmax",
+    "Split",
+    "Sqrt",
+    "Squeeze",
+    "Tanh",
+    "Transpose",
+    "Trilu",
+    "Unsqueeze",
+    "Where"
+  ],
+  "checks": [
+    {
+      "length": 1,
+      "max_abs_error": 1.1920928955078125e-07,
+      "argmax_agrees": true
+    },
+    {
+      "length": 7,
+      "max_abs_error": 8.940696716308594e-08,
+      "argmax_agrees": true
+    },
+    {
+      "length": 13,
+      "max_abs_error": 1.1920928955078125e-07,
+      "argmax_agrees": true
+    },
+    {
+      "length": 32,
+      "max_abs_error": 1.4901161193847656e-07,
+      "argmax_agrees": true
+    },
+    {
+      "length": 128,
+      "max_abs_error": 8.940696716308594e-08,
+      "argmax_agrees": true
+    }
+  ]
+}

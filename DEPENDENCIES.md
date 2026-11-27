@@ -30,3 +30,11 @@ The local CPU environment also installs the dependencies below. The version list
 The private remote data job uses official Python and PyPI packages. The GPU image is pinned by Docker digest in cloud.py. Each GPU result records the actual PyTorch version. The Modal SDK and CLI run in an isolated uv environment. Version 1.6.4 was used to launch the first jobs. The launcher sends source files to a private sandbox and obtains the data directly from its publishers. Subsequent GPU jobs run with network access disabled.
 
 The v2 CPU worker installs PyArrow 20.0.0 to read Parquet in bounded batches and pyahocorasick 2.2.0 to match all frozen utterances in one scan. It uses the original NumPy and Tokenizers versions. `corpus_v2.py` runs in the private Modal Volume. Running `prepare.py` locally still builds the archived M2 test fixture.
+
+## Local evaluation and export
+
+Use `uv pip install --python .venv/Scripts/python.exe --index-url https://pypi.org/simple transformers==5.3.0 pyarrow==20.0.0 onnx==1.18.0 onnxruntime==1.22.1 pyahocorasick==2.2.0`. Transformers loads only the evaluation references, at the revisions in references.py. Safetensors reads their weights. PyArrow reads WikiText Parquet. ONNX validates the export. ONNX Runtime executes it for numerical checks. The reference downloader uses Hugging Face Hub and the shared cache. Role formatting, project sampling, byte-normalized scoring and blind comparisons are project code. The judging server and SQLite database use the standard library.
+
+For browser chat, set `$env:npm_config_cache="$PWD/.cache/npm"` and run `npm.cmd pack --registry https://registry.npmjs.org --silent --pack-destination work @huggingface/tokenizers@0.2.0 onnxruntime-web@1.22.0`. export.py extracts the browser tokenizer and ONNX Runtime WASM files into the local site. Serving the resulting directory needs no internet connection. Playwright CLI with Microsoft Edge checks the two interfaces.
+
+The GPU Function image uses official PyPI torch 2.7.1 with CUDA 12.6, NumPy 2.2.6, and the Modal runtime. PyTorch installs NVIDIA CUDA runtime, CUPTI, NVRTC, cuDNN, cuBLAS, cuFFT, cuRAND, cuSOLVER, cuSPARSE, cuSPARSELt, cuFile, NCCL, NVTX, nvJitLink and Triton for GPU kernels and communication. Its other dependencies cover package metadata, file locking, symbolic shapes, templates and filesystem access.
