@@ -14,5 +14,36 @@
     "egress_gib_cost": "0.04000"
   },
   "hard_timeout_s": 7269,
-  "reserved_usd": "4.68"
+  "reserved_usd": "4.68",
+  "outcome": "interrupted",
+  "controller_seconds_including_startup": 7294,
+  "billing": "metered",
+  "actual_usd": "4.35098555",
+  "metered_gpu_seconds": "7278.452862857142857142857143",
+  "provider_rows": [
+    {
+      "object_id": "ap-SzGidl0afAz0TXMHvo9xpU",
+      "description": "chat-moe-pretrain-63d131afd5",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "resource": "Memory",
+      "cost": "0.02056548"
+    },
+    {
+      "object_id": "ap-SzGidl0afAz0TXMHvo9xpU",
+      "description": "chat-moe-pretrain-63d131afd5",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "resource": "CPU",
+      "cost": "0.08465590"
+    },
+    {
+      "object_id": "ap-SzGidl0afAz0TXMHvo9xpU",
+      "description": "chat-moe-pretrain-63d131afd5",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "resource": "A100-40GB",
+      "cost": "4.24576417"
+    }
+  ]
 }
