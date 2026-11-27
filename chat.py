@@ -28,7 +28,7 @@ def reply(model, tok, turns, seed):
     generated = []
     rng = torch.Generator().manual_seed(seed)
     for _ in range(64):
-        logits = model(torch.tensor([ids[-model.c.context:]]))[0][0, -1]
+        logits = model(torch.tensor([ids[-min(128, model.c.context):]]))[0][0, -1]
         scores, vocab = (logits / .8).topk(40)
         token = vocab[torch.multinomial(scores.softmax(0), 1, generator=rng)].item()
         if token in (END, USER, ASSISTANT):

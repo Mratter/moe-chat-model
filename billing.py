@@ -17,7 +17,8 @@ def exposure(rows):
         dest = actual if row["status"] == "actual" else reserved
         key = row["purpose"]
         dest[key] = dest.get(key, Decimal(0)) + Decimal(row["usd_estimate"])
-    return sum((actual.get(k, reserved.get(k, 0)) for k in actual.keys() | reserved.keys()), Decimal(0))
+    # A zero actual means no meter row yet for a stopped app. Retain the bound for late charges.
+    return sum((actual.get(k, 0) or reserved.get(k, 0) for k in actual.keys() | reserved.keys()), Decimal(0))
 
 
 def reconcile():
@@ -31,11 +32,15 @@ def reconcile():
     end = str(datetime.now(timezone.utc).date() + timedelta(days=1))
     report = json.loads(subprocess.check_output(["uv", "run", "--with", "modal", "python", "-m", "modal",
         "billing", "report", "--start", start, "--end", end, "--show-resources", "--json"], text=True))
+    apps = json.loads(subprocess.check_output(["uv", "run", "--with", "modal", "python", "-m", "modal",
+                                              "app", "list", "--json"], text=True))
+    stopped = {r["app_id"]:r for r in apps if r["state"] == "stopped" and int(r["tasks"]) == 0}
     for path, job in records:
         if "outcome" not in job:
             continue
         items = [row for row in report if row["object_id"] == job["app_id"]]
-        if not items:
+        provisional = not items and job["app_id"] in stopped and job.get("outcome") != "completed"
+        if not items and not provisional:
             print(job["purpose"], "awaiting provider rows")
             continue
         cost = sum(Decimal(r["cost"]) for r in items)
@@ -53,7 +58,11 @@ def reconcile():
             with LEDGER.open("a", encoding="utf-8", newline="") as f:
                 csv.writer(f).writerow([datetime.now(timezone.utc).isoformat(), "chat-moe", job["purpose"],
                                         gpu or "CPU", seconds, delta, "actual"])
-        job.update(billing="metered", actual_usd=str(cost), metered_gpu_seconds=str(gpu_seconds), provider_rows=items)
+        job.update(billing="no charge reported; full bound held" if provisional else "metered",
+                   actual_usd=str(cost), metered_gpu_seconds=str(gpu_seconds), provider_rows=items)
+        if provisional:
+            job["stopped_at"] = stopped[job["app_id"]]["stopped_at"]
+            job["app_state"] = "stopped"
         tmp = path.with_suffix(".tmp")
         tmp.write_bytes((json.dumps(job, indent=2) + "\n").encode())
         tmp.replace(path)

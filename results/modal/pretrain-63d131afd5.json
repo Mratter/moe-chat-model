@@ -1,0 +1,18 @@
+{
+  "stage": "pretrain",
+  "purpose": "pretrain-63d131afd5",
+  "app_id": "ap-SzGidl0afAz0TXMHvo9xpU",
+  "protocol": 2,
+  "gpu": "A100",
+  "backend": "Function",
+  "cores": 1,
+  "memory_gib": 6,
+  "rates": {
+    "gpu_hour_cost_a100_40gb": "2.10000",
+    "cpu_hour_cost": "0.04730",
+    "mem_gib_hour_cost": "0.00800",
+    "egress_gib_cost": "0.04000"
+  },
+  "hard_timeout_s": 7269,
+  "reserved_usd": "4.68"
+}

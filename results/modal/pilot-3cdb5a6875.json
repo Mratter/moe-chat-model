@@ -18,5 +18,10 @@
   },
   "outcome": "TimeoutError",
   "controller_seconds_including_startup": 181,
-  "billing": "awaiting provider report"
+  "billing": "no charge reported; full bound held",
+  "actual_usd": "0",
+  "metered_gpu_seconds": "0E+5",
+  "provider_rows": [],
+  "stopped_at": "2026-11-27 15:22:00-05:00",
+  "app_state": "stopped"
 }

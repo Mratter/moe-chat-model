@@ -15,7 +15,7 @@ from references import MODELS, fetch
 
 ROOT = Path(".")
 RESULTS = ROOT / "results/eval"
-PROMPTS = Path("eval/conversations.tsv")
+PROMPTS = Path(__file__).resolve().parent / "eval/conversations.tsv"
 WIKI = "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet"
 
 
@@ -91,7 +91,8 @@ def reference(key, device):
         cls = Qwen3_5ForConditionalGeneration
     else:
         cls = AutoModelForCausalLM
-    model, info = cls.from_pretrained(path, local_files_only=True, dtype=torch.bfloat16 if device=="cuda" else torch.float32,
+    dtype = torch.bfloat16 if device=="cuda" and key not in ("smol-base","gpt2") else torch.float32
+    model, info = cls.from_pretrained(path, local_files_only=True, dtype=dtype,
                                       output_loading_info=True)
     if any(info.get(k) for k in ("missing_keys", "mismatched_keys", "error_msgs")):
         raise RuntimeError(f"Incomplete weights for {key}: {info}")
@@ -122,7 +123,7 @@ def run(key, device):
         raise ValueError("Frozen prompts changed")
     target = RESULTS / f"replies-{key}.json"
     result = json.loads(target.read_text(encoding="utf8")) if target.exists() else dict(
-        model=key, revision=revision, prompts_sha256=digest, temperature=.8, top_k=40, max_new_tokens=64, replies=[])
+        model=key, revision=revision, prompts_sha256=digest, temperature=.8, top_k=40, max_new_tokens=64, torch=str(torch.__version__), device=str(next(model.parameters()).device), dtype=str(next(model.parameters()).dtype), replies=[])
     if (result["revision"], result["prompts_sha256"]) != (revision, digest):
         raise ValueError("Reply checkpoint identity mismatch")
     for i, line in enumerate(prompts.decode().splitlines(), 1):

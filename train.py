@@ -127,7 +127,10 @@ def train(c, data, out, *, device, batch, length, steps, seed=1729, lr=0.0006,
         model.load_state_dict(torch.load(sft_from, map_location=device, weights_only=True))
     t0 = last_save = time.monotonic()
     end = min(steps, stop_after or steps)
+    expires = float(os.environ.get("CHAT_MOE_EXPIRES", "inf"))
     for step in range(start, end):
+        if time.time() >= expires:
+            raise TimeoutError("Reservation deadline reached")
         tick = time.perf_counter()
         x, y = data.batch("train", batch, length, seed + step, device, sft=sft_from is not None)
         rate = lr * min(1., (step + 1) / max(1, steps * .03)) * (0.1 + .9 * (1 + math.cos(math.pi * step / steps)) / 2)
@@ -150,6 +153,11 @@ def train(c, data, out, *, device, batch, length, steps, seed=1729, lr=0.0006,
             atomic_save(dict(model=model.state_dict(), optimizer=opt.state_dict(), settings=settings,
                              step=done, log=log, seconds=elapsed + time.monotonic() - t0,
                              timed=timed, timed_steps=timed_steps, supervised=supervised), checkpoint)
+            if device == "cuda":
+                progress = out / "progress.tmp"
+                progress.write_text(json.dumps({"step": done, "steps": steps, "tokens": done * batch * length,
+                                                "corpus": data.identity, "ce": ce.item()}))
+                progress.replace(out / "progress.json")
             commit()
             if device == "cuda":
                 print(out.name, "checkpoint", done, "/", steps, "CE", round(ce.item(), 4), flush=True)

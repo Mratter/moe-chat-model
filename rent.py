@@ -25,7 +25,9 @@ def run(stage, gpu):
     if not DATA.exists():
         raise ValueError("Finish v2 data preparation first")
     seconds = 600
-    if stage != "pilot":
+    if stage == "references":
+        seconds = 1200
+    elif stage != "pilot":
         authorize(stage,gpu)
         plan=json.loads(PLAN.read_text())
         rate=plan["pilot"][plan["chosen"]]["tokens_per_second"]
@@ -34,6 +36,7 @@ def run(stage, gpu):
         else:
             expected=plan["tokens"][stage] / rate
         seconds=min(10800, math.ceil(expected*1.3+180))
+    Path("work").mkdir(exist_ok=True)
     purpose=stage+"-"+uuid.uuid4().hex[:10]
     receipt=Path("results/modal",purpose+".json")
     with Path(f"work/{stage}-{gpu}.lock").open("a+b") as lock:
@@ -76,7 +79,7 @@ def run(stage, gpu):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("stage",choices=["pilot","ablation","pretrain","sft"])
+    p.add_argument("stage",choices=["pilot","ablation","pretrain","sft","references"])
     p.add_argument("gpu",choices=DEVICES)
     a=p.parse_args()
     run(a.stage,a.gpu)
