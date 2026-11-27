@@ -53,8 +53,20 @@ def run(stage, gpu):
     if not DATA.exists():
         raise ValueError("Finish v2 data preparation first")
     seconds = 600
+    if (gpu == "CPU") != (stage == "drift"):
+        raise ValueError("Only the drift measurement runs without a GPU")
     if stage == "references":
         seconds = 1200
+    elif stage == "drift":
+        seconds = 1800
+    elif stage == "sft2":
+        # Deviation D1: a second fine-tune from the same pretrained master. See PROTOCOL.md.
+        from drift import PLAN2
+
+        authorize("sft", gpu)
+        plan = json.loads(PLAN.read_text())
+        rate = plan["pilot"][plan["chosen"]]["tokens_per_second"]
+        seconds = math.ceil(PLAN2["steps"] * plan["batch"] * plan["length"] / rate * 1.3 + 420)
     elif stage != "pilot":
         authorize(stage, gpu)
         plan = json.loads(PLAN.read_text())
@@ -71,12 +83,12 @@ def run(stage, gpu):
         lock.seek(0)
         msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
         rates = json.loads(subprocess.check_output(cli + ["billing", "rates", "--json"], text=True))
-        rates = {
-            k: rates[k] for k in (RATE_KEYS[gpu], "cpu_hour_cost", "mem_gib_hour_cost", "egress_gib_cost")
-        }
+        keys = ([RATE_KEYS[gpu]] if gpu in RATE_KEYS else []) + ["cpu_hour_cost", "mem_gib_hour_cost", "egress_gib_cost"]
+        rates = {k: rates[k] for k in keys}
+        cores = 2 if gpu == "CPU" else 1
         hourly = (
-            Decimal(rates[RATE_KEYS[gpu]])
-            + Decimal(rates["cpu_hour_cost"])
+            (Decimal(rates[RATE_KEYS[gpu]]) if gpu in RATE_KEYS else 0)
+            + cores * Decimal(rates["cpu_hour_cost"])
             + 6 * Decimal(rates["mem_gib_hour_cost"])
         )
         # Include a cold start, shutdown, and a CPU image build allowance.
@@ -89,7 +101,7 @@ def run(stage, gpu):
             protocol=2,
             gpu=gpu,
             backend="Function",
-            cores=1,
+            cores=cores,
             memory_gib=6,
             rates=rates,
             hard_timeout_s=seconds,
@@ -124,7 +136,7 @@ def run(stage, gpu):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("stage", choices=["pilot", "ablation", "pretrain", "sft", "references"])
-    p.add_argument("gpu", choices=DEVICES)
+    p.add_argument("stage", choices=["pilot", "ablation", "pretrain", "sft", "references", "drift", "sft2"])
+    p.add_argument("gpu", choices=[*DEVICES, "CPU"])
     a = p.parse_args()
     run(a.stage, a.gpu)

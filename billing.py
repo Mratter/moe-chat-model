@@ -87,6 +87,7 @@ def reconcile():
             continue
         cost = sum(Decimal(r["cost"]) for r in items)
         gpu = job.get("gpu", None if job["stage"] == "data" else "L4")
+        gpu = None if gpu == "CPU" else gpu
         from size_run import RATE_KEYS
         gpu_cost = sum(Decimal(r["cost"]) for r in items if gpu and gpu in r["resource"].upper())
         if gpu and not gpu_cost and job.get("outcome") == "completed":

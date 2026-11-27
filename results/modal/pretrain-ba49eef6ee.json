@@ -18,8 +18,8 @@
   "outcome": "completed",
   "controller_seconds_including_startup": 1558,
   "billing": "metered",
-  "actual_usd": "0.91073341",
-  "metered_gpu_seconds": "1521.999908571428571428571429",
+  "actual_usd": "0.92445892",
+  "metered_gpu_seconds": "1545.183788571428571428571429",
   "provider_rows": [
     {
       "object_id": "ap-seVF9sCurGy2fTsC4L9Zww",
@@ -27,7 +27,7 @@
       "environment": "main",
       "interval_start": "2026-11-27T00:00:00",
       "resource": "Memory",
-      "cost": "0.00420151"
+      "cost": "0.00426404"
     },
     {
       "object_id": "ap-seVF9sCurGy2fTsC4L9Zww",
@@ -35,7 +35,7 @@
       "environment": "main",
       "interval_start": "2026-11-27T00:00:00",
       "resource": "CPU",
-      "cost": "0.01869862"
+      "cost": "0.01883767"
     },
     {
       "object_id": "ap-seVF9sCurGy2fTsC4L9Zww",
@@ -43,7 +43,7 @@
       "environment": "main",
       "interval_start": "2026-11-27T00:00:00",
       "resource": "A100-40GB",
-      "cost": "0.88783328"
+      "cost": "0.90135721"
     }
   ]
 }

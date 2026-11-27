@@ -16,5 +16,34 @@
   "hard_timeout_s": 608,
   "reserved_usd": "0.62",
   "outcome": "interrupted",
-  "controller_seconds_including_startup": 400
+  "controller_seconds_including_startup": 400,
+  "billing": "metered",
+  "actual_usd": "0.23574283",
+  "metered_gpu_seconds": "393.8773028571428571428571429",
+  "provider_rows": [
+    {
+      "object_id": "ap-riaFIZJ1DyFZ8xsCZViw3M",
+      "description": "chat-moe-sft-72953083a9",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "resource": "Memory",
+      "cost": "0.00106929"
+    },
+    {
+      "object_id": "ap-riaFIZJ1DyFZ8xsCZViw3M",
+      "description": "chat-moe-sft-72953083a9",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "resource": "CPU",
+      "cost": "0.00491178"
+    },
+    {
+      "object_id": "ap-riaFIZJ1DyFZ8xsCZViw3M",
+      "description": "chat-moe-sft-72953083a9",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "resource": "A100-40GB",
+      "cost": "0.22976176"
+    }
+  ]
 }

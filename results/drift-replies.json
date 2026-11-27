@@ -1,0 +1,29 @@
+{
+  "lexicon": {
+    "business_or_planning": "\\b(business(es)?|market(ing)?|customers?|clients?|brand(ing)?|budget|strateg(y|ies)|compan(y|ies)|projects?|audience|niche|revenue|sales|employees?|career|stakeholders?|startup|entrepreneur\\w*|productivity|goals?|plan(s|ning)?|steps?)\\b",
+    "code": "```|\\bpython\\b|\\bfunction\\b|\\bdef \\w+\\(|\\bclass \\w+",
+    "markdown_list": "\\*\\*|(^|\\n)\\s*(\\d+\\.|-) "
+  },
+  "note": "Heuristic word lists; a hit is a word match, not a judgment of the reply.",
+  "sets": [
+    {
+      "file": "results/eval/replies-project.json",
+      "replies": 150,
+      "median_tokens": 64.0,
+      "counts": {
+        "at_least_60_tokens": 113,
+        "shares_a_content_word_with_last_user_turn": 88,
+        "business_or_planning": 19,
+        "code": 3,
+        "markdown_list": 9
+      },
+      "rates": {
+        "at_least_60_tokens": 0.7533333333333333,
+        "shares_a_content_word_with_last_user_turn": 0.5866666666666667,
+        "business_or_planning": 0.12666666666666668,
+        "code": 0.02,
+        "markdown_list": 0.06
+      }
+    }
+  ]
+}

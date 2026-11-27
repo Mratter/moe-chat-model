@@ -13,6 +13,7 @@ purpose = os.environ["CHAT_MOE_PURPOSE"]
 budget_seconds = int(os.environ["CHAT_MOE_TIMEOUT"])
 app = modal.App("chat-moe-" + purpose)
 evaluation = stage == "references"
+measuring = stage == "drift"  # CPU only; downloads two SmolTalk files inside Modal
 volume = modal.Volume.from_name(
     "chat-moe-evaluation" if evaluation else "chat-moe-training-v2", version=2, create_if_missing=evaluation
 )
@@ -28,16 +29,21 @@ if evaluation:
         index_url="https://pypi.org/simple",
     )
     files = ("evaluate.py", "references.py", "chat.py", "model.py", "prepare.py", "eval/conversations.tsv")
+elif measuring:
+    image = modal.Image.debian_slim(python_version="3.12").uv_pip_install(
+        "numpy==2.2.6", "pyarrow==20.0.0", "tokenizers==0.22.2", index_url="https://pypi.org/simple"
+    )
+    files = ("drift.py", "sampling.py", "eval/conversations.tsv", "results/sft.json")
 else:
-    files = ("train.py", "model.py", "worker.py", "size_run.py", "sampling.py")
+    files = ("train.py", "model.py", "worker.py", "size_run.py", "sampling.py", "drift.py")
 for name in files:
-    image = image.add_local_file(name, "/root/code/" + name)
+    image = image.add_local_file(name, "/root/code/" + (Path(name).name if name.startswith("results/") else name))
 
 
 @app.function(
     image=image,
-    gpu=gpu,
-    cpu=(0.125, 1),
+    gpu=None if gpu == "CPU" else gpu,
+    cpu=2.0 if measuring else (0.125, 1),
     memory=(512, 6144),
     volumes={"/vol": volume},
     timeout=budget_seconds,
@@ -47,7 +53,7 @@ for name in files:
     max_containers=1,
     serialized=True,
     include_source=False,
-    block_network=not evaluation,
+    block_network=not (evaluation or measuring),
 )
 def execute(stage, gpu, sizing, expires):
     import sys
@@ -70,6 +76,12 @@ def execute(stage, gpu, sizing, expires):
             print(key, "saved", flush=True)
             volume.commit()
         return {p.name: json.loads(p.read_text()) for p in Path("results/eval").glob("*.json")}
+    if stage == "drift":
+        from drift import cloud
+
+        report = cloud()
+        volume.commit()
+        return report
     from worker import worker
 
     suffix = "pilot-" + gpu if stage == "pilot" else stage
@@ -91,8 +103,8 @@ def main():
     from size_run import PLAN, authorize
 
     plan = None
-    if stage not in ("pilot", "references"):
-        authorize(stage, gpu)
+    if stage not in ("pilot", "references", "drift"):
+        authorize("sft" if stage == "sft2" else stage, gpu)
         plan = json.loads(PLAN.read_text())
     result = execute.remote(stage, gpu, plan, time.time() + budget_seconds + 180)
     if stage == "references":
