@@ -1,0 +1,78 @@
+{
+  "sources": {
+    "dialog.zip": {
+      "bytes": 1935190,
+      "sha256": "c5179ab5a9a86a77b9d29114087c6b82cc4cb366abea25a43a0c24be761133f7"
+    },
+    "squad.json": {
+      "bytes": 30288272,
+      "sha256": "3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955"
+    },
+    "gutenberg.zip": {
+      "bytes": 4251829,
+      "sha256": "2d3c3ab548c653944310f37f536443ec85d0a0ad855fcae217a0c9efdce2d611"
+    }
+  },
+  "vocab_size": 8192,
+  "tokenizer_sha256": "a4f79ef4ca20d3c5140450e6d83da67b3aca29ce84caf3532b16a848a6bd08d3",
+  "splits": {
+    "train-conversation": {
+      "examples": 10229,
+      "tokens": 1428899,
+      "assistant_tokens": 665691
+    },
+    "train-general": {
+      "examples": 18480,
+      "tokens": 3381033,
+      "assistant_tokens": 0
+    },
+    "train-questions": {
+      "examples": 18480,
+      "tokens": 3820500,
+      "assistant_tokens": 129610
+    },
+    "train-stories": {
+      "examples": 4198,
+      "tokens": 356329,
+      "assistant_tokens": 0
+    },
+    "valid-conversation": {
+      "examples": 221,
+      "tokens": 31976,
+      "assistant_tokens": 15276
+    },
+    "valid-general": {
+      "examples": 416,
+      "tokens": 73292,
+      "assistant_tokens": 0
+    },
+    "valid-questions": {
+      "examples": 416,
+      "tokens": 83205,
+      "assistant_tokens": 2528
+    },
+    "valid-stories": {
+      "examples": 973,
+      "tokens": 120185,
+      "assistant_tokens": 0
+    }
+  },
+  "packed_sha256": {
+    "train-conversation.mask": "5a7dea3e29ee1e2515bcd397742467f0d1f6c3d793d6e5120db91528a86e7a16",
+    "train-conversation.tokens": "d79e7887ecb2c001ac9aad712822a9f431b5d343c4e9c04ad829ae7f9346dc33",
+    "train-general.mask": "31ea5878f9b5db79b4ea5faa271ee7bb7d96a12b23a8a05214a577cf09de737b",
+    "train-general.tokens": "73d58c22fce27c43d8368354c242bf20cc9df1ebba0ec246041cb4ab345d2d4a",
+    "train-questions.mask": "648e3bc694987008656f3a659b0afa463b0e8f38cc265b63f4cf9adc70ce7d03",
+    "train-questions.tokens": "a2cfcc03a6c23fa3f2040b404075510de8407530cfad011768613bf7061a2701",
+    "train-stories.mask": "ecd936331f349d83c95a84b5875879dc0972a2f8bbab95487125fbeb112a6169",
+    "train-stories.tokens": "580f2acea4106eb85331f0af0b51a4ee76f9e3499dd741c36b18eb3eb72d5fc8",
+    "valid-conversation.mask": "33c2ffd00b6ab0fe4c4a31653025c5746496a446d1dd797eae0a7fd0a36143d2",
+    "valid-conversation.tokens": "0b1076c949115025f365900b6ac00d43645fccf0d2e7f05b73e8443d1ea04015",
+    "valid-general.mask": "6daa2b34877a3502b3c0bd1d3734a2b5dabcfa5fcad4c4141d661a6c76f5b71e",
+    "valid-general.tokens": "1383b46d7d757dd97d1e651bea714ede8ac0941fc74e0f8c7f0ea9014cd8cf2b",
+    "valid-questions.mask": "8dc982ef39cb9d822d7028d5457fb8ce1452a2440a85b8691c502c3e05d3dfd0",
+    "valid-questions.tokens": "6cea77ae2100e700a099545e46a99ea152cc823ce6a52609c1bdb625d70ea48f",
+    "valid-stories.mask": "d94e764e81c9c3039a600c08706b0b5f6300378a6b277cd40b3817e0a6bbefff",
+    "valid-stories.tokens": "fca6fdad5eaca4ea78a0ef6d0cacfe029bd471bdd1a041622c5a0d88723befb0"
+  }
+}

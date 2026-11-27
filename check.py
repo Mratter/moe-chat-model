@@ -23,8 +23,16 @@ def check():
     for row in rows:
         status = row["status"]
         totals[status] = totals.get(status, Decimal(0)) + Decimal(row["usd_estimate"])
+    data = json.loads((ROOT / "results/data.json").read_text())
+    assert hashlib.sha256((ROOT / "tokenizer.json").read_bytes()).hexdigest() == data["tokenizer_sha256"]
+    for name, expected in data["packed_sha256"].items():
+        path = ROOT / "work/data" / name
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, name
+    train = [v for k, v in data["splits"].items() if k.startswith("train-")]
     return {"prompts": len(prompts), "single_turn": sum(len(p) == 1 for p in prompts),
             "multi_turn": sum(len(p) > 1 for p in prompts), "sha256": digest,
+            "train_tokens": sum(v["tokens"] for v in train), "train_examples": sum(v["examples"] for v in train),
+            "vocabulary": data["vocab_size"], "verified_packed_files": len(data["packed_sha256"]),
             "modal_rows": len(rows), "ledger_usd_by_status": {k: str(v) for k, v in totals.items()},
             "modal_actual_usd": str(totals.get("actual", Decimal(0)))}
 
