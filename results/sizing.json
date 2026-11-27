@@ -1,0 +1,316 @@
+{
+  "corpus": "77091f30103f8180dfd91e7fb2644ecfa1d5c093ef4b44a93c50fc2047216afb",
+  "pilot": {
+    "L40S/four-b16": {
+      "gpu": "L40S",
+      "hourly_usd": 2.0452999999999997,
+      "tokens_per_second": 55732.57809979167,
+      "tokens_per_dollar": 98096749.21001811,
+      "valid_ce": 7.102032661437988,
+      "parameters": {
+        "total": 60974080,
+        "active": 23225344
+      },
+      "batch": 16,
+      "config": {
+        "vocab": 8192,
+        "width": 512,
+        "layers": 6,
+        "heads": 8,
+        "hidden": 2048,
+        "experts": 4,
+        "context": 256
+      }
+    },
+    "L40S/four-b48": {
+      "gpu": "L40S",
+      "hourly_usd": 2.0452999999999997,
+      "tokens_per_second": 158456.2620689693,
+      "tokens_per_dollar": 278904093.99515456,
+      "valid_ce": 6.93026065826416,
+      "parameters": {
+        "total": 60974080,
+        "active": 23225344
+      },
+      "batch": 48,
+      "config": {
+        "vocab": 8192,
+        "width": 512,
+        "layers": 6,
+        "heads": 8,
+        "hidden": 2048,
+        "experts": 4,
+        "context": 256
+      }
+    },
+    "L40S/eight-b16": {
+      "gpu": "L40S",
+      "hourly_usd": 2.0452999999999997,
+      "tokens_per_second": 38560.57774053594,
+      "tokens_per_dollar": 67871744.91073653,
+      "valid_ce": 7.123821258544922,
+      "parameters": {
+        "total": 53997312,
+        "active": 12709632
+      },
+      "batch": 16,
+      "config": {
+        "vocab": 8192,
+        "width": 384,
+        "layers": 6,
+        "heads": 6,
+        "hidden": 1280,
+        "experts": 8,
+        "context": 256
+      }
+    },
+    "L40S/eight-b48": {
+      "gpu": "L40S",
+      "hourly_usd": 2.0452999999999997,
+      "tokens_per_second": 112372.47222723777,
+      "tokens_per_dollar": 197790495.29069382,
+      "valid_ce": 6.992548942565918,
+      "parameters": {
+        "total": 53997312,
+        "active": 12709632
+      },
+      "batch": 48,
+      "config": {
+        "vocab": 8192,
+        "width": 384,
+        "layers": 6,
+        "heads": 6,
+        "hidden": 1280,
+        "experts": 8,
+        "context": 256
+      }
+    },
+    "A100/four-b16": {
+      "gpu": "A100",
+      "hourly_usd": 2.1953,
+      "tokens_per_second": 59955.79019085252,
+      "tokens_per_dollar": 98319521.1073972,
+      "valid_ce": 7.11879825592041,
+      "parameters": {
+        "total": 60974080,
+        "active": 23225344
+      },
+      "batch": 16,
+      "config": {
+        "vocab": 8192,
+        "width": 512,
+        "layers": 6,
+        "heads": 8,
+        "hidden": 2048,
+        "experts": 4,
+        "context": 256
+      }
+    },
+    "A100/four-b48": {
+      "gpu": "A100",
+      "hourly_usd": 2.1953,
+      "tokens_per_second": 184933.52638126022,
+      "tokens_per_dollar": 303266384.9918174,
+      "valid_ce": 6.978672027587891,
+      "parameters": {
+        "total": 60974080,
+        "active": 23225344
+      },
+      "batch": 48,
+      "config": {
+        "vocab": 8192,
+        "width": 512,
+        "layers": 6,
+        "heads": 8,
+        "hidden": 2048,
+        "experts": 4,
+        "context": 256
+      }
+    },
+    "A100/eight-b16": {
+      "gpu": "A100",
+      "hourly_usd": 2.1953,
+      "tokens_per_second": 42140.19802693913,
+      "tokens_per_dollar": 69104319.63603191,
+      "valid_ce": 7.123077392578125,
+      "parameters": {
+        "total": 53997312,
+        "active": 12709632
+      },
+      "batch": 16,
+      "config": {
+        "vocab": 8192,
+        "width": 384,
+        "layers": 6,
+        "heads": 6,
+        "hidden": 1280,
+        "experts": 8,
+        "context": 256
+      }
+    },
+    "A100/eight-b48": {
+      "gpu": "A100",
+      "hourly_usd": 2.1953,
+      "tokens_per_second": 124697.13355422702,
+      "tokens_per_dollar": 204486712.8844428,
+      "valid_ce": 6.995274543762207,
+      "parameters": {
+        "total": 53997312,
+        "active": 12709632
+      },
+      "batch": 48,
+      "config": {
+        "vocab": 8192,
+        "width": 384,
+        "layers": 6,
+        "heads": 6,
+        "hidden": 1280,
+        "experts": 8,
+        "context": 256
+      }
+    },
+    "H100/four-b16": {
+      "gpu": "H100",
+      "hourly_usd": 4.0453,
+      "tokens_per_second": 21335.588745668447,
+      "tokens_per_dollar": 18987002.07262908,
+      "valid_ce": 7.12388801574707,
+      "parameters": {
+        "total": 60974080,
+        "active": 23225344
+      },
+      "batch": 16,
+      "config": {
+        "vocab": 8192,
+        "width": 512,
+        "layers": 6,
+        "heads": 8,
+        "hidden": 2048,
+        "experts": 4,
+        "context": 256
+      }
+    },
+    "H100/four-b48": {
+      "gpu": "H100",
+      "hourly_usd": 4.0453,
+      "tokens_per_second": 56947.69191436908,
+      "tokens_per_dollar": 50678983.23776449,
+      "valid_ce": 6.909383773803711,
+      "parameters": {
+        "total": 60974080,
+        "active": 23225344
+      },
+      "batch": 48,
+      "config": {
+        "vocab": 8192,
+        "width": 512,
+        "layers": 6,
+        "heads": 8,
+        "hidden": 2048,
+        "experts": 4,
+        "context": 256
+      }
+    },
+    "H100/eight-b16": {
+      "gpu": "H100",
+      "hourly_usd": 4.0453,
+      "tokens_per_second": 17067.290823985455,
+      "tokens_per_dollar": 15188551.397015706,
+      "valid_ce": 7.114771842956543,
+      "parameters": {
+        "total": 53997312,
+        "active": 12709632
+      },
+      "batch": 16,
+      "config": {
+        "vocab": 8192,
+        "width": 384,
+        "layers": 6,
+        "heads": 6,
+        "hidden": 1280,
+        "experts": 8,
+        "context": 256
+      }
+    },
+    "H100/eight-b48": {
+      "gpu": "H100",
+      "hourly_usd": 4.0453,
+      "tokens_per_second": 45068.645959965565,
+      "tokens_per_dollar": 40107563.21060886,
+      "valid_ce": 6.988829135894775,
+      "parameters": {
+        "total": 53997312,
+        "active": 12709632
+      },
+      "batch": 48,
+      "config": {
+        "vocab": 8192,
+        "width": 384,
+        "layers": 6,
+        "heads": 6,
+        "hidden": 1280,
+        "experts": 8,
+        "context": 256
+      }
+    }
+  },
+  "chosen": "A100/four-b48",
+  "gpu": "A100",
+  "config": {
+    "vocab": 8192,
+    "width": 512,
+    "layers": 6,
+    "heads": 8,
+    "hidden": 2048,
+    "experts": 4,
+    "context": 256
+  },
+  "batch": 48,
+  "length": 128,
+  "steps": {
+    "ablation_each": 3208,
+    "pretrain": 164125,
+    "sft": 9893
+  },
+  "tokens": {
+    "ablation_each": 19709952,
+    "pretrain": 1008384000,
+    "sft": 60782592
+  },
+  "available_usd_before_training": 8.85929267,
+  "expected_main_usd": 4.583154079663337,
+  "coverage": {
+    "available_tokens": {
+      "conversation": 61263595,
+      "general": 1001002523,
+      "questions": 24432413,
+      "stories": 340896
+    },
+    "windows": {
+      "ablation_each": {
+        "conversation": 1388,
+        "general": 151328,
+        "questions": 1230,
+        "stories": 38
+      },
+      "pretrain": {
+        "conversation": 70904,
+        "general": 7742105,
+        "questions": 63022,
+        "stories": 1969
+      },
+      "sft": {
+        "conversation": 403634,
+        "general": 0,
+        "questions": 71230,
+        "stories": 0
+      }
+    },
+    "main_fraction_by_kind": {
+      "conversation": 0.9914675101910033,
+      "general": 0.9899969452924147,
+      "questions": 0.7033384709074785,
+      "stories": 0.7393222566413217
+    }
+  }
+}

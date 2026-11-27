@@ -19,6 +19,8 @@ VOLUME = Path("/vol")
 
 def commit():
     subprocess.run(["sync", str(VOLUME)], check=True)
+    import modal
+    modal.Volume.from_name("chat-moe-training-v2", version=2).commit()
 
 
 def pilot(data, out):
@@ -56,7 +58,7 @@ def worker(stage, suffix):
             observed = hashlib.file_digest(f, "sha256").hexdigest()
         if observed != digest:
             raise ValueError(f"Damaged data shard: {name}")
-    data = PackedCorpus(local, identity)
+    data = PackedCorpus(local, identity, main=stage != "pilot")
     out = VOLUME / suffix
     out.mkdir(exist_ok=True)
     details = {"corpus": identity, "device": torch.cuda.get_device_name(), "torch": str(torch.__version__)}
@@ -68,20 +70,25 @@ def worker(stage, suffix):
         if plan["corpus"] != identity:
             raise ValueError("Corpus changed after sizing")
         if stage == "sft":
-            data.offset = required(plan["batch"] * plan["steps"]["pretrain"])
+            data.offset = required(plan["batch"] * plan["steps"]["pretrain"], main=True)
         c = Config(**plan["config"])
         args = dict(batch=plan["batch"], length=plan["length"], device="cuda", commit=commit)
         if stage == "ablation":
             details["runs"] = {}
             for key, hidden in [("moe", None), ("active", c.hidden), ("total", c.hidden * c.experts)]:
                 model = c if hidden is None else replace(c, experts=1, hidden=hidden + c.experts // 2)
-                report = train(model, data, out / key, steps=plan["steps"]["ablation_each"], keep_weights=False, **args)
+                saved = out / key / "report.json"
+                report = json.loads(saved.read_text()) if saved.exists() else {}
+                if report.get("step") != plan["steps"]["ablation_each"] or report.get("settings", {}).get("corpus") != identity:
+                    report = train(model, data, out / key, steps=plan["steps"]["ablation_each"], keep_weights=False, **args)
                 details["runs"][key] = report
                 print(key, report["parameters"], report["tokens_per_second"], flush=True)
         elif stage in ("pretrain", "sft"):
             parent = VOLUME / "pretrain/weights.pt" if stage == "sft" else None
             details["training"] = train(c, data, out, steps=plan["steps"][stage],
                                         lr=.00015 if parent else .0006, sft_from=parent, **args)
+            with (out / "weights.pt").open("rb") as f:
+                details["weights_sha256"] = hashlib.file_digest(f, "sha256").hexdigest()
         else:
             raise ValueError(stage)
     (out / "report.json").write_text(json.dumps(details, indent=2) + "\n")

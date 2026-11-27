@@ -36,7 +36,7 @@ def run(stage, gpu):
         seconds=min(10800, math.ceil(expected*1.3+180))
     purpose=stage+"-"+uuid.uuid4().hex[:10]
     receipt=Path("results/modal",purpose+".json")
-    with Path("work/modal.lock").open("a+b") as lock:
+    with Path(f"work/{stage}-{gpu}.lock").open("a+b") as lock:
         lock.seek(0)
         msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
         rates=json.loads(subprocess.check_output(cli+["billing","rates","--json"],text=True))
@@ -44,14 +44,17 @@ def run(stage, gpu):
         hourly=Decimal(rates[RATE_KEYS[gpu]])+Decimal(rates["cpu_hour_cost"])+6*Decimal(rates["mem_gib_hour_cost"])
         # Include a cold start, shutdown, and a CPU image build allowance.
         bound=(hourly*(seconds+240)/3600+Decimal(".10")).quantize(Decimal(".01"),rounding=ROUND_UP)
-        with LEDGER.open(encoding="utf-8-sig",newline="") as f:
-            rows=[r for r in csv.DictReader(f) if r["project"]=="chat-moe"]
-        if exposure(rows)+bound>Decimal("9.90"):
-            raise ValueError(f"Cap: exposure {exposure(rows)}, job bound {bound}")
-        with LEDGER.open("a",encoding="utf8",newline="") as f:
-            csv.writer(f).writerow([datetime.datetime.now(datetime.timezone.utc).isoformat(),"chat-moe",purpose,gpu,seconds+240,bound,"reserved"])
-            f.flush()
-            os.fsync(f.fileno())
+        with Path("work/reservations.lock").open("a+b") as ledger_lock:
+            ledger_lock.seek(0)
+            msvcrt.locking(ledger_lock.fileno(),msvcrt.LK_LOCK,1)
+            with LEDGER.open(encoding="utf-8-sig",newline="") as f:
+                rows=[r for r in csv.DictReader(f) if r["project"]=="chat-moe"]
+            if exposure(rows)+bound>Decimal("9.90"):
+                raise ValueError(f"Cap: exposure {exposure(rows)}, job bound {bound}")
+            with LEDGER.open("a",encoding="utf8",newline="") as f:
+                csv.writer(f).writerow([datetime.datetime.now(datetime.timezone.utc).isoformat(),"chat-moe",purpose,gpu,seconds+240,bound,"reserved"])
+                f.flush()
+                os.fsync(f.fileno())
         rec=dict(stage=stage,purpose=purpose,app_id=None,protocol=2,gpu=gpu,backend="Function",
                  cores=1,memory_gib=6,rates=rates,hard_timeout_s=seconds,reserved_usd=str(bound))
         def write(rec):

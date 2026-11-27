@@ -6,8 +6,8 @@ from pathlib import Path
 
 from sampling import KINDS, required
 
-DEVICES = ("L4", "L40S", "A100")
-RATE_KEYS = {"L4": "gpu_hour_cost_l4", "L40S": "gpu_hour_cost_l40s", "A100": "gpu_hour_cost_a100_40gb"}
+DEVICES = ("L4", "L40S", "A100", "H100")
+RATE_KEYS = {"L4": "gpu_hour_cost_l4", "L40S": "gpu_hour_cost_l40s", "A100": "gpu_hour_cost_a100_40gb", "H100":"gpu_hour_cost_h100"}
 DATA = Path("results/data-v2.json")
 PLAN = Path("results/sizing.json")
 
@@ -23,7 +23,7 @@ def coverage(manifest, plan):
     for stage, steps in plan["steps"].items():
         if not isinstance(steps, int) or steps < 1:
             raise ValueError("Invalid step count")
-        windows[stage] = required(batch * steps, sft=stage == "sft")
+        windows[stage] = required(batch * steps, sft=stage == "sft", main=True)
     main = {k: windows["pretrain"][k] + windows["sft"][k] for k in KINDS}
     for k, tokens in sizes.items():
         if max(main[k], windows["ablation_each"][k]) > (tokens - 1) // length:
@@ -45,10 +45,13 @@ def authorize(stage, gpu):
 def choose():
     manifest = json.loads(DATA.read_text())
     identity = hashlib.sha256(DATA.read_bytes()).hexdigest()
-    if any(json.loads(Path(f"results/pilot-{gpu}.json").read_text())["corpus"] != identity for gpu in DEVICES):
+    devices = [gpu for gpu in DEVICES if Path(f"results/pilot-{gpu}.json").exists()]
+    if len(devices) < 3:
+        raise ValueError("Three complete GPU pilots required")
+    if any(json.loads(Path(f"results/pilot-{gpu}.json").read_text())["corpus"] != identity for gpu in devices):
         raise ValueError("Pilot ran on a different corpus")
     rows = {}
-    for gpu in DEVICES:
+    for gpu in devices:
         report = json.loads(Path(f"results/pilot-{gpu}.json").read_text())
         receipts = [json.loads(p.read_text()) for p in Path("results/modal").glob("pilot-*.json")]
         receipt = next(r for r in reversed(receipts) if r.get("gpu") == gpu and r.get("outcome") == "completed")
@@ -81,10 +84,10 @@ def choose():
     unit = 128 * r["batch"]
     target = int(main_usd * r["tokens_per_dollar"] / 1.3)
     sizes = {k: manifest["splits"]["train-" + k]["tokens"] for k in KINDS}
-    pre = min(int(target * .9), int(.99 * min(sizes["stories"] / .001, sizes["general"] / .899,
-              sizes["conversation"] / .08, sizes["questions"] / .02)))
-    sft = min(target - pre, int(pre / 9), int(.99 * min((sizes["conversation"] - pre * .08) / .85,
-              (sizes["questions"] - pre * .02) / .15)))
+    pre = min(int(target * .9), int(.99 * min(sizes["stories"] / .00025, sizes["general"] / .98275,
+              sizes["conversation"] / .009, sizes["questions"] / .008)))
+    sft = min(target - pre, int(pre / 9), int(.99 * min((sizes["conversation"] - pre * .009) / .85,
+              (sizes["questions"] - pre * .008) / .15)))
     steps = {"ablation_each": max(1, min(int(.065 * r["tokens_per_dollar"]), pre // 10) // unit),
              "pretrain": pre // unit, "sft": sft // unit}
     tokens = {k: v * unit for k,v in steps.items()}

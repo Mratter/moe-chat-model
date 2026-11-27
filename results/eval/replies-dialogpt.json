@@ -1,0 +1,760 @@
+{
+  "model": "dialogpt",
+  "revision": "49c537161a457d5256512f9d2d38a87d81ae0f0e",
+  "prompts_sha256": "22ea58ce37dd62729aff0ea5e64b0cf3c39a26e5a765e8a15c13e7fabf2b9a2e",
+  "temperature": 0.8,
+  "top_k": 40,
+  "max_new_tokens": 64,
+  "replies": [
+    {
+      "prompt": 1,
+      "seed": 1730,
+      "text": "Hello , would you mind adding me ? I'm looking for a Smeargle Safari :D"
+    },
+    {
+      "prompt": 2,
+      "seed": 1731,
+      "text": "My favorite is the one where the people are like ... You are a great guy ... What ? How am I supposed to get out ?"
+    },
+    {
+      "prompt": 3,
+      "seed": 1732,
+      "text": "I wouldnt put that stuff in a sandwich"
+    },
+    {
+      "prompt": 4,
+      "seed": 1733,
+      "text": "I have a sock in my other pocket ."
+    },
+    {
+      "prompt": 5,
+      "seed": 1734,
+      "text": "I can do it ."
+    },
+    {
+      "prompt": 6,
+      "seed": 1735,
+      "text": "What happened to this game ?"
+    },
+    {
+      "prompt": 7,
+      "seed": 1736,
+      "text": "But this is a photo"
+    },
+    {
+      "prompt": 8,
+      "seed": 1737,
+      "text": "Nope there isn't . I just don't see how this could be done and it's the only thing I could think of"
+    },
+    {
+      "prompt": 9,
+      "seed": 1738,
+      "text": "My new kitten ate my shoes"
+    },
+    {
+      "prompt": 10,
+      "seed": 1739,
+      "text": "I think it's a bit late to ask for a friend if you have one already ."
+    },
+    {
+      "prompt": 11,
+      "seed": 1740,
+      "text": "I like ginger tea.any others ?"
+    },
+    {
+      "prompt": 12,
+      "seed": 1741,
+      "text": "What's your book club ?"
+    },
+    {
+      "prompt": 13,
+      "seed": 1742,
+      "text": "I can hear myself just talking to myself in the mirror ."
+    },
+    {
+      "prompt": 14,
+      "seed": 1743,
+      "text": "What kind of cake are you making ?"
+    },
+    {
+      "prompt": 15,
+      "seed": 1744,
+      "text": "How old was it ?"
+    },
+    {
+      "prompt": 16,
+      "seed": 1745,
+      "text": "How wet do you think it is ?"
+    },
+    {
+      "prompt": 17,
+      "seed": 1746,
+      "text": "You're on to something"
+    },
+    {
+      "prompt": 18,
+      "seed": 1747,
+      "text": "I'm in the same boat ..."
+    },
+    {
+      "prompt": 19,
+      "seed": 1748,
+      "text": "Well , this is awkward ..."
+    },
+    {
+      "prompt": 20,
+      "seed": 1749,
+      "text": "What's your favorite food ?"
+    },
+    {
+      "prompt": 21,
+      "seed": 1750,
+      "text": "Write a birthday card ."
+    },
+    {
+      "prompt": 22,
+      "seed": 1751,
+      "text": "The only thing I can hear is her breathing ."
+    },
+    {
+      "prompt": 23,
+      "seed": 1752,
+      "text": "What should I name my ship ?"
+    },
+    {
+      "prompt": 24,
+      "seed": 1753,
+      "text": "I'm bored of standing at a stoplight for hours on end to go the same route ."
+    },
+    {
+      "prompt": 25,
+      "seed": 1754,
+      "text": "I'm going to miss that joke ."
+    },
+    {
+      "prompt": 26,
+      "seed": 1755,
+      "text": "What's up ?"
+    },
+    {
+      "prompt": 27,
+      "seed": 1756,
+      "text": "Yeah , but you can't play with two people in a game , right ?"
+    },
+    {
+      "prompt": 28,
+      "seed": 1757,
+      "text": "Did you make this ? Where did you find the paper plane ?"
+    },
+    {
+      "prompt": 29,
+      "seed": 1758,
+      "text": "Good morning , everyone !"
+    },
+    {
+      "prompt": 30,
+      "seed": 1759,
+      "text": "Well ... can you describe the sound of a submarine ?"
+    },
+    {
+      "prompt": 31,
+      "seed": 1760,
+      "text": "Looks lovely ."
+    },
+    {
+      "prompt": 32,
+      "seed": 1761,
+      "text": "I have a husky and he would whistle as he ran towards me ."
+    },
+    {
+      "prompt": 33,
+      "seed": 1762,
+      "text": "I'm in ."
+    },
+    {
+      "prompt": 34,
+      "seed": 1763,
+      "text": "I would love to get a pocket backpack , but I cannot even imagine the amount of stuff I would need to carry around ."
+    },
+    {
+      "prompt": 35,
+      "seed": 1764,
+      "text": "Good luck finding one in the wild"
+    },
+    {
+      "prompt": 36,
+      "seed": 1765,
+      "text": "I was expecting you to say , Go to the doctor !"
+    },
+    {
+      "prompt": 37,
+      "seed": 1766,
+      "text": "Didn't want to use ' on the left ' ."
+    },
+    {
+      "prompt": 38,
+      "seed": 1767,
+      "text": "The second episode is pretty good , but the third episode is really good . They kept the same theme ."
+    },
+    {
+      "prompt": 39,
+      "seed": 1768,
+      "text": "Hello , friends ."
+    },
+    {
+      "prompt": 40,
+      "seed": 1769,
+      "text": "No , no ... Your cat is lazy ."
+    },
+    {
+      "prompt": 41,
+      "seed": 1770,
+      "text": "I want to go to the gym and pick up a deck ."
+    },
+    {
+      "prompt": 42,
+      "seed": 1771,
+      "text": "I know I'm not , but how ?"
+    },
+    {
+      "prompt": 43,
+      "seed": 1772,
+      "text": "This reminds me of a joke in my church that went as far back as the 1930s ."
+    },
+    {
+      "prompt": 44,
+      "seed": 1773,
+      "text": "I love your username ."
+    },
+    {
+      "prompt": 45,
+      "seed": 1774,
+      "text": "No . You're thinking of the door ."
+    },
+    {
+      "prompt": 46,
+      "seed": 1775,
+      "text": "Maybe this is what could be done , since you're using it as a bookmark ?"
+    },
+    {
+      "prompt": 47,
+      "seed": 1776,
+      "text": "How do you have time to play two games ? !"
+    },
+    {
+      "prompt": 48,
+      "seed": 1777,
+      "text": "Awww , you like me ! ? You're cute , too ."
+    },
+    {
+      "prompt": 49,
+      "seed": 1778,
+      "text": "You can tell they re scared because there s no way they didn t know where the toy was"
+    },
+    {
+      "prompt": 50,
+      "seed": 1779,
+      "text": "I'm here for the newbie questions"
+    },
+    {
+      "prompt": 51,
+      "seed": 1780,
+      "text": "Why ? You can get a photo with a reflection , and not worry about your surroundings ."
+    },
+    {
+      "prompt": 52,
+      "seed": 1781,
+      "text": "What happened to her ?"
+    },
+    {
+      "prompt": 53,
+      "seed": 1782,
+      "text": "It's not too bad !"
+    },
+    {
+      "prompt": 54,
+      "seed": 1783,
+      "text": "Thank you !"
+    },
+    {
+      "prompt": 55,
+      "seed": 1784,
+      "text": "I don't know if I can be the one to say it . But i've read about it ."
+    },
+    {
+      "prompt": 56,
+      "seed": 1785,
+      "text": "I love this notebook ."
+    },
+    {
+      "prompt": 57,
+      "seed": 1786,
+      "text": "We're here ."
+    },
+    {
+      "prompt": 58,
+      "seed": 1787,
+      "text": "How do you not know the difference between what is and what isn't tea ?"
+    },
+    {
+      "prompt": 59,
+      "seed": 1788,
+      "text": "How about that moon ?"
+    },
+    {
+      "prompt": 60,
+      "seed": 1789,
+      "text": "How is there a big box ?"
+    },
+    {
+      "prompt": 61,
+      "seed": 1790,
+      "text": "How do you even make it through checkers without breaking your arm ?"
+    },
+    {
+      "prompt": 62,
+      "seed": 1791,
+      "text": "I appreciate it !"
+    },
+    {
+      "prompt": 63,
+      "seed": 1792,
+      "text": "It's time for you to go . I have a job for you ."
+    },
+    {
+      "prompt": 64,
+      "seed": 1793,
+      "text": "I'm a little confused , are you saying that there's a chance we might have a chance ?"
+    },
+    {
+      "prompt": 65,
+      "seed": 1794,
+      "text": "B R A V O T R A V O T"
+    },
+    {
+      "prompt": 66,
+      "seed": 1795,
+      "text": "I live with my mom ."
+    },
+    {
+      "prompt": 67,
+      "seed": 1796,
+      "text": "I love you ."
+    },
+    {
+      "prompt": 68,
+      "seed": 1797,
+      "text": "You just don't like toast ."
+    },
+    {
+      "prompt": 69,
+      "seed": 1798,
+      "text": "What does it mean ?"
+    },
+    {
+      "prompt": 70,
+      "seed": 1799,
+      "text": "Yeah , and they just want more time to get used to that ."
+    },
+    {
+      "prompt": 71,
+      "seed": 1800,
+      "text": "I guess my favorite ice cream ."
+    },
+    {
+      "prompt": 72,
+      "seed": 1801,
+      "text": "I'm a pirate ."
+    },
+    {
+      "prompt": 73,
+      "seed": 1802,
+      "text": "What is this , a table for ANTS ? ! ?"
+    },
+    {
+      "prompt": 74,
+      "seed": 1803,
+      "text": "I have a friend who is a big part of the family and has a letter to him"
+    },
+    {
+      "prompt": 75,
+      "seed": 1804,
+      "text": "Are you saying you'd just keep the house ?"
+    },
+    {
+      "prompt": 76,
+      "seed": 1805,
+      "text": "What is your name ?"
+    },
+    {
+      "prompt": 77,
+      "seed": 1806,
+      "text": "I read that book while watching a kids movie that I was watching and loved it . It would be great for children ."
+    },
+    {
+      "prompt": 78,
+      "seed": 1807,
+      "text": "It's a perfect first thing you'd put in a picnic basket ."
+    },
+    {
+      "prompt": 79,
+      "seed": 1808,
+      "text": "I was wondering that too ."
+    },
+    {
+      "prompt": 80,
+      "seed": 1809,
+      "text": "I'm proud of you"
+    },
+    {
+      "prompt": 81,
+      "seed": 1810,
+      "text": "I have two fruit , and a banana for breakfast ."
+    },
+    {
+      "prompt": 82,
+      "seed": 1811,
+      "text": "You're not the boss of me now ."
+    },
+    {
+      "prompt": 83,
+      "seed": 1812,
+      "text": "I built a bridge ."
+    },
+    {
+      "prompt": 84,
+      "seed": 1813,
+      "text": "I think it's a stupid name for a dog"
+    },
+    {
+      "prompt": 85,
+      "seed": 1814,
+      "text": "What is your favorite color ?"
+    },
+    {
+      "prompt": 86,
+      "seed": 1815,
+      "text": "My team lost.But I'm not sad ."
+    },
+    {
+      "prompt": 87,
+      "seed": 1816,
+      "text": "That is really cool ."
+    },
+    {
+      "prompt": 88,
+      "seed": 1817,
+      "text": "A lot of people have been asking me to just wear a jacket . I think it might be a bad idea considering wind is a concern ."
+    },
+    {
+      "prompt": 89,
+      "seed": 1818,
+      "text": "Did you get the beer cooler ?"
+    },
+    {
+      "prompt": 90,
+      "seed": 1819,
+      "text": "I'm going to be on the toilet for three more minutes , I'm so sorry ."
+    },
+    {
+      "prompt": 91,
+      "seed": 1820,
+      "text": "I'll bring the beer"
+    },
+    {
+      "prompt": 92,
+      "seed": 1821,
+      "text": "I just got my turtle a couple weeks ago . I think I'll call him my turtle !"
+    },
+    {
+      "prompt": 93,
+      "seed": 1822,
+      "text": "Silly fruit tree !"
+    },
+    {
+      "prompt": 94,
+      "seed": 1823,
+      "text": "Who's that ?"
+    },
+    {
+      "prompt": 95,
+      "seed": 1824,
+      "text": "What's the story behind this ?"
+    },
+    {
+      "prompt": 96,
+      "seed": 1825,
+      "text": "Have you never had a sandwich with a banana and bread ?"
+    },
+    {
+      "prompt": 97,
+      "seed": 1826,
+      "text": "This should go on , but I'm afraid the frog is going to eat it"
+    },
+    {
+      "prompt": 98,
+      "seed": 1827,
+      "text": "I dont like coffee.what's that ?"
+    },
+    {
+      "prompt": 99,
+      "seed": 1828,
+      "text": "I am going I think ."
+    },
+    {
+      "prompt": 100,
+      "seed": 1829,
+      "text": "What's goin ' on up there ?"
+    },
+    {
+      "prompt": 101,
+      "seed": 1830,
+      "text": "It isn't that , it's that the branch is hitting it ."
+    },
+    {
+      "prompt": 102,
+      "seed": 1831,
+      "text": "I'm not sure what your question should be , but it is !"
+    },
+    {
+      "prompt": 103,
+      "seed": 1832,
+      "text": "So what do you do with them ?"
+    },
+    {
+      "prompt": 104,
+      "seed": 1833,
+      "text": "Nope . Still waiting ."
+    },
+    {
+      "prompt": 105,
+      "seed": 1834,
+      "text": "Are you wearing anything indoors ?"
+    },
+    {
+      "prompt": 106,
+      "seed": 1835,
+      "text": "I dont have the password so its not possible.I need to find the password to open the door ."
+    },
+    {
+      "prompt": 107,
+      "seed": 1836,
+      "text": "... Is this a joke ... I don't get it"
+    },
+    {
+      "prompt": 108,
+      "seed": 1837,
+      "text": "What is your first pen ."
+    },
+    {
+      "prompt": 109,
+      "seed": 1838,
+      "text": "You've got it all wrong . Saut casette should be done with salt , not cooked ."
+    },
+    {
+      "prompt": 110,
+      "seed": 1839,
+      "text": "This is it ."
+    },
+    {
+      "prompt": 111,
+      "seed": 1840,
+      "text": "No idea ."
+    },
+    {
+      "prompt": 112,
+      "seed": 1841,
+      "text": "What kind of bike do you have ?"
+    },
+    {
+      "prompt": 113,
+      "seed": 1842,
+      "text": "What's the top of the photo ?"
+    },
+    {
+      "prompt": 114,
+      "seed": 1843,
+      "text": "Well I went to sleep.But you still here ."
+    },
+    {
+      "prompt": 115,
+      "seed": 1844,
+      "text": "Where can I get my pencil.It fell out."
+    },
+    {
+      "prompt": 116,
+      "seed": 1845,
+      "text": "What's a rock ?"
+    },
+    {
+      "prompt": 117,
+      "seed": 1846,
+      "text": "What's wrong with what you said ?"
+    },
+    {
+      "prompt": 118,
+      "seed": 1847,
+      "text": "I think it had about two dozen or so ."
+    },
+    {
+      "prompt": 119,
+      "seed": 1848,
+      "text": "What's a short barber got to do with this ?"
+    },
+    {
+      "prompt": 120,
+      "seed": 1849,
+      "text": "What is your favorite breakfast"
+    },
+    {
+      "prompt": 121,
+      "seed": 1850,
+      "text": "What is a bench ?"
+    },
+    {
+      "prompt": 122,
+      "seed": 1851,
+      "text": "Hey , Mara , my sister's name is Mara ."
+    },
+    {
+      "prompt": 123,
+      "seed": 1852,
+      "text": "I'm not sure what I want to do with this gift , but I hope it's a little gift you're going to make ."
+    },
+    {
+      "prompt": 124,
+      "seed": 1853,
+      "text": "You found a game without screen ?"
+    },
+    {
+      "prompt": 125,
+      "seed": 1854,
+      "text": "It's not that sour ."
+    },
+    {
+      "prompt": 126,
+      "seed": 1855,
+      "text": "What is a story ?"
+    },
+    {
+      "prompt": 127,
+      "seed": 1856,
+      "text": "we're not coming back"
+    },
+    {
+      "prompt": 128,
+      "seed": 1857,
+      "text": "The shell was found in the ocean ."
+    },
+    {
+      "prompt": 129,
+      "seed": 1858,
+      "text": "The red one ?"
+    },
+    {
+      "prompt": 130,
+      "seed": 1859,
+      "text": "I have some , but I can't display them . Maybe you can show me some though"
+    },
+    {
+      "prompt": 131,
+      "seed": 1860,
+      "text": "I have some food ."
+    },
+    {
+      "prompt": 132,
+      "seed": 1861,
+      "text": "Where did you find it ?"
+    },
+    {
+      "prompt": 133,
+      "seed": 1862,
+      "text": "What did you expect ?"
+    },
+    {
+      "prompt": 134,
+      "seed": 1863,
+      "text": "What do you mean ?"
+    },
+    {
+      "prompt": 135,
+      "seed": 1864,
+      "text": "I would say you're more likely to find a ghost in the night than a ghost in the day"
+    },
+    {
+      "prompt": 136,
+      "seed": 1865,
+      "text": "Can she read ?"
+    },
+    {
+      "prompt": 137,
+      "seed": 1866,
+      "text": "I guess I'm hungry ."
+    },
+    {
+      "prompt": 138,
+      "seed": 1867,
+      "text": "I don't have this one ."
+    },
+    {
+      "prompt": 139,
+      "seed": 1868,
+      "text": "Anything special happen ?"
+    },
+    {
+      "prompt": 140,
+      "seed": 1869,
+      "text": "Tomorrow is , but I don't have any of those things"
+    },
+    {
+      "prompt": 141,
+      "seed": 1870,
+      "text": "Are you putting your keys in your coat ?"
+    },
+    {
+      "prompt": 142,
+      "seed": 1871,
+      "text": "Are you able to use the measurements on your neck ?"
+    },
+    {
+      "prompt": 143,
+      "seed": 1872,
+      "text": "Any color or colors of red ?"
+    },
+    {
+      "prompt": 144,
+      "seed": 1873,
+      "text": "What is this ?"
+    },
+    {
+      "prompt": 145,
+      "seed": 1874,
+      "text": "what is it ?"
+    },
+    {
+      "prompt": 146,
+      "seed": 1875,
+      "text": "Wait , aren't they a real place ?"
+    },
+    {
+      "prompt": 147,
+      "seed": 1876,
+      "text": "Where did you get these cards ?"
+    },
+    {
+      "prompt": 148,
+      "seed": 1877,
+      "text": "Where is it ?"
+    },
+    {
+      "prompt": 149,
+      "seed": 1878,
+      "text": "I'm here"
+    },
+    {
+      "prompt": 150,
+      "seed": 1879,
+      "text": "I'm a mod there ."
+    }
+  ]
+}

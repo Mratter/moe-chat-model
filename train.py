@@ -45,8 +45,9 @@ class Corpus:
 
 
 class PackedCorpus(Corpus):
-    def __init__(self, root, identity, offset=None):
+    def __init__(self, root, identity, offset=None, main=False):
         super().__init__(root)
+        self.main = main
         self.identity = identity
         self.offset = offset
 
@@ -56,7 +57,7 @@ class PackedCorpus(Corpus):
         capacities = {k: (len(self.tokens[part, k]) - 1) // length for k in KINDS}
         x, y = [], []
         for j in range(batch):
-            k, slot = window((seed - 1729) * batch + j, capacities, sft, self.offset if sft else None)
+            k, slot = window((seed - 1729) * batch + j, capacities, sft, self.offset if sft else None, self.main)
             i = slot * length
             seq = self.tokens[part, k][i:i + length + 1].astype(np.int64)
             target = seq[1:].copy()
@@ -109,7 +110,7 @@ def train(c, data, out, *, device, batch, length, steps, seed=1729, lr=0.0006,
     settings = dict(config=asdict(c), batch=batch, length=length, steps=steps, seed=seed,
                     lr=lr, sft_from=str(sft_from) if sft_from else None)
     if isinstance(data, PackedCorpus):
-        settings.update(corpus=data.identity, offset=data.offset)
+        settings.update(corpus=data.identity, offset=data.offset, main=data.main)
     checkpoint = out / "latest.pt"
     start, log, elapsed, supervised = 0, [], 0., 0
     timed, timed_steps = 0., 0
@@ -150,6 +151,8 @@ def train(c, data, out, *, device, batch, length, steps, seed=1729, lr=0.0006,
                              step=done, log=log, seconds=elapsed + time.monotonic() - t0,
                              timed=timed, timed_steps=timed_steps, supervised=supervised), checkpoint)
             commit()
+            if device == "cuda":
+                print(out.name, "checkpoint", done, "/", steps, "CE", round(ce.item(), 4), flush=True)
             last_save = time.monotonic()
     report = dict(settings=settings, parameters=model.parameter_counts(), step=max(end, start),
                   tokens=max(end, start) * batch * length, supervised_tokens=supervised, log=log,
