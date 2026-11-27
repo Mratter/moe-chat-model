@@ -1,0 +1,13 @@
+{
+  "model": "gpt2",
+  "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "bpb": 1.1842895509192655,
+  "nll_nats": 1060545.732975494,
+  "bytes": 1291951,
+  "tokens": 284605,
+  "documents": 62,
+  "context": 128,
+  "stride": 64,
+  "source": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+  "parquet_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+}

@@ -65,18 +65,57 @@ def check():
             from size_run import authorize
             plan = json.loads((ROOT / "results/sizing.json").read_text())
             report["coverage"] = authorize("pretrain", plan["gpu"])["main_fraction_by_kind"]
+            report["pilot_choice"] = plan["chosen"]
+            report["chosen_tokens_per_dollar"] = plan["pilot"][plan["chosen"]]["tokens_per_dollar"]
         for name in ("ablation", "pretrain", "sft"):
             path = ROOT / f"results/{name}.json"
             if path.exists():
                 result = json.loads(path.read_text())
+                assert result["corpus"] == plan["corpus"]
                 if name == "ablation":
+                    assert all(r["tokens"] == plan["tokens"]["ablation_each"] for r in result["runs"].values())
                     report[name] = {k:{"tokens": r["tokens"], "parameters": r["parameters"],
                         "ce_nats_by_kind": {a:v["ce_nats"] for a,v in r["valid"].items()}} for k,r in result["runs"].items()}
                 else:
                     run = result["training"]
+                    assert run["tokens"] == plan["tokens"][name]
                     report[name] = {k:run[k] for k in ("tokens","supervised_tokens","parameters","tokens_per_second")}
+        byte_counts = set()
         for path in sorted((ROOT / "results/eval").glob("bpb-*.json")):
-            report[path.stem] = json.loads(path.read_text())["bpb"]
+            result = json.loads(path.read_text())
+            byte_counts.add((result["bytes"], result["parquet_sha256"], result["context"], result["stride"]))
+            report[path.stem] = result["bpb"]
+        assert len(byte_counts) <= 1
+        report["replies"] = {}
+        for path in sorted((ROOT / "results/eval").glob("replies-*.json")):
+            r = json.loads(path.read_text(encoding="utf8"))
+            assert r["prompts_sha256"] == digest and all(
+                row["prompt"] == i and row["seed"] == 1729+i for i,row in enumerate(r["replies"],1))
+            report["replies"][r["model"]] = len(r["replies"])
+        report["ready_blind_pairs"] = sum(min(report["replies"].get("project",0), report["replies"].get(k,0))
+                                          for k in ("dialogpt","smol-instruct","qwen"))
+        votes = ROOT / "work/judging.sqlite"
+        report["human_votes"] = 0
+        if votes.exists():
+            import sqlite3
+            with sqlite3.connect(votes.as_uri()+"?mode=ro", uri=True) as db:
+                report["human_votes"] = db.execute("select count(*) from votes").fetchone()[0]
+        for key, path, receipt, field in (
+            ("weights", ROOT/"work/final-weights.pt", ROOT/"results/sft.json", "weights_sha256"),
+            ("onnx", ROOT/"work/site/model.onnx", ROOT/"results/onnx.json", "sha256")):
+            if path.exists() and receipt.exists():
+                with path.open("rb") as f:
+                    actual = hashlib.file_digest(f,"sha256").hexdigest()
+                assert actual == json.loads(receipt.read_text())[field]
+                report[key+"_sha256"] = actual
+        readme = ROOT/"README.md"
+        if readme.exists():
+            from samples import MARKER, examples
+            contents = readme.read_text(encoding="utf8")
+            if MARKER in contents:
+                assert contents.split(MARKER,1)[1] == "\n\n"+examples()
+                assert report["ready_blind_pairs"] == 3*len(prompts)
+                report["verified_readme_samples"] = 20
     return report
 
 

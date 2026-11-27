@@ -1,6 +1,5 @@
 """Launch one bounded private job. Invoke via uv run --with modal python -m modal run cloud.py."""
 import asyncio
-import csv
 import hashlib
 import json
 import math
@@ -9,7 +8,6 @@ import subprocess
 import sys
 import time
 import uuid
-from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 
@@ -17,20 +15,11 @@ import modal
 
 app = modal.App("chat-moe-experiment")
 volume = modal.Volume.from_name("chat-moe-training-v2", create_if_missing=True, version=2)
-LEDGER = Path("../_orchestrator/modal-ledger.csv")
 REPORTS = Path("results/modal")
 
 
 def cli(*args):
     return json.loads(subprocess.check_output([sys.executable, "-m", "modal", *args, "--json"], text=True))
-
-
-def append(purpose, gpu, seconds, cost, status):
-    with LEDGER.open("a", encoding="utf-8", newline="") as f:
-        csv.writer(f).writerow([datetime.now(timezone.utc).isoformat(), "chat-moe", purpose,
-                                gpu or "CPU", seconds, str(cost), status])
-        f.flush()
-        os.fsync(f.fileno())
 
 
 def save(record, path):
@@ -40,16 +29,11 @@ def save(record, path):
 
 
 def reserve(stage, gpu, seconds, memory_gib, cores, rates):
-    with LEDGER.open(encoding="utf-8-sig", newline="") as f:
-        rows = [r for r in csv.DictReader(f) if r["project"] == "chat-moe"]
-    from billing import exposure
-    committed = exposure(rows)
+    from billing import reserve_cost
     hourly = cores * Decimal(rates["cpu_hour_cost_sandbox"]) + memory_gib * Decimal(rates["mem_gib_hour_cost_sandbox"])
     bound = (hourly * (seconds + 240) / 3600 + Decimal("0.02")).quantize(Decimal(".01"), rounding="ROUND_UP")
-    if committed + bound > Decimal("9.90"):
-        raise ValueError("Project cap would be exceeded")
     purpose = stage + "-" + uuid.uuid4().hex[:10]
-    append(purpose, gpu, seconds + 240, bound, "reserved")
+    reserve_cost(purpose, gpu, seconds + 240, bound)
     return purpose, bound
 
 

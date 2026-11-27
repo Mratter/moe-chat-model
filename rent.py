@@ -1,24 +1,46 @@
 """Reserve a single GPU job before Modal builds its image or starts a worker."""
 import argparse
-import csv
 import json
 import math
 import os
 import subprocess
-import sys
 import time
 import uuid
 from decimal import Decimal, ROUND_UP
 from pathlib import Path
 
-from billing import exposure
-from check import LEDGER, ROOT
+from billing import reserve_cost
+from check import ROOT
 from size_run import DATA, DEVICES, PLAN, RATE_KEYS, authorize
+
+
+def stage_seconds(cli, stage, plan, pilot_rate):
+    target = plan["tokens"][stage]
+    prior = list(Path("results/modal").glob(stage + "-*.json"))
+    if not prior:
+        return target / pilot_rate
+    # The Volume sidecar is written only after the atomic optimizer checkpoint.
+    remote = f"/{stage}/progress.json"
+    reader = ("import modal,sys; v=modal.Volume.from_name('chat-moe-training-v2'); "
+              "print(b''.join(v.read_file(sys.argv[1])).decode())")
+    try:
+        progress = json.loads(subprocess.check_output(cli[:5] + ["-c", reader, remote], text=True,
+                                                      stderr=subprocess.PIPE, timeout=90))
+    except subprocess.CalledProcessError as exc:
+        if "not found" in exc.stderr.lower() or "filenotfounderror" in exc.stderr.lower():
+            return target / pilot_rate
+        raise
+    if progress["corpus"] != plan["corpus"] or progress["steps"] != plan["steps"][stage]:
+        raise ValueError("Remote checkpoint belongs to a different training plan")
+    if not 0 <= progress["tokens"] <= target:
+        raise ValueError("Invalid checkpoint progress")
+    elapsed = sum(json.loads(p.read_text()).get("controller_seconds_including_startup", 0) for p in prior)
+    measured = progress["tokens"] / elapsed if elapsed and progress["tokens"] else pilot_rate
+    return (target - progress["tokens"]) / min(measured, pilot_rate)
 
 
 def run(stage, gpu):
     import msvcrt
-    import datetime
     os.environ.setdefault("UV_CACHE_DIR",str(ROOT/".cache/uv"))
     os.environ["PYTHONUTF8"]="1"
     cli = ["uv","run","--with","modal","python","-m","modal"]
@@ -34,7 +56,7 @@ def run(stage, gpu):
         if stage == "ablation":
             expected=plan["tokens"]["ablation_each"] * 6 / rate
         else:
-            expected=plan["tokens"][stage] / rate
+            expected=stage_seconds(cli, stage, plan, rate)
         seconds=min(10800, math.ceil(expected*1.3+180))
     Path("work").mkdir(exist_ok=True)
     purpose=stage+"-"+uuid.uuid4().hex[:10]
@@ -47,17 +69,7 @@ def run(stage, gpu):
         hourly=Decimal(rates[RATE_KEYS[gpu]])+Decimal(rates["cpu_hour_cost"])+6*Decimal(rates["mem_gib_hour_cost"])
         # Include a cold start, shutdown, and a CPU image build allowance.
         bound=(hourly*(seconds+240)/3600+Decimal(".10")).quantize(Decimal(".01"),rounding=ROUND_UP)
-        with Path("work/reservations.lock").open("a+b") as ledger_lock:
-            ledger_lock.seek(0)
-            msvcrt.locking(ledger_lock.fileno(),msvcrt.LK_LOCK,1)
-            with LEDGER.open(encoding="utf-8-sig",newline="") as f:
-                rows=[r for r in csv.DictReader(f) if r["project"]=="chat-moe"]
-            if exposure(rows)+bound>Decimal("9.90"):
-                raise ValueError(f"Cap: exposure {exposure(rows)}, job bound {bound}")
-            with LEDGER.open("a",encoding="utf8",newline="") as f:
-                csv.writer(f).writerow([datetime.datetime.now(datetime.timezone.utc).isoformat(),"chat-moe",purpose,gpu,seconds+240,bound,"reserved"])
-                f.flush()
-                os.fsync(f.fileno())
+        reserve_cost(purpose, gpu, seconds + 240, bound)
         rec=dict(stage=stage,purpose=purpose,app_id=None,protocol=2,gpu=gpu,backend="Function",
                  cores=1,memory_gib=6,rates=rates,hard_timeout_s=seconds,reserved_usd=str(bound))
         def write(rec):
@@ -69,7 +81,7 @@ def run(stage, gpu):
         before=time.monotonic()
         outcome="interrupted"
         try:
-            proc=subprocess.run(cli+["run","gpu_job.py"],env=env,check=True,timeout=seconds+600)
+            subprocess.run(cli+["run","gpu_job.py"],env=env,check=True,timeout=seconds+600)
             outcome="completed"
         finally:
             rec=json.loads(receipt.read_text())

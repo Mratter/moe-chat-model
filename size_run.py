@@ -39,6 +39,10 @@ def authorize(stage, gpu):
         raise ValueError("Device or corpus differs from the sized plan")
     if plan["corpus"] not in Path("PROTOCOL.md").read_text() or plan["chosen"] not in Path("PROTOCOL.md").read_text():
         raise ValueError("Record the sizing decision in PROTOCOL.md first")
+    if stage == "sft":
+        parent = json.loads(Path("results/pretrain.json").read_text())
+        if parent["corpus"] != plan["corpus"] or parent["training"]["step"] != plan["steps"]["pretrain"]:
+            raise ValueError("Conversational fine-tuning requires the completed pretraining checkpoint")
     return coverage(manifest, plan)
 
 

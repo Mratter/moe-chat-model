@@ -3,6 +3,7 @@ import csv
 import json
 import os
 import subprocess
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
@@ -21,13 +22,42 @@ def exposure(rows):
     return sum((actual.get(k, 0) or reserved.get(k, 0) for k in actual.keys() | reserved.keys()), Decimal(0))
 
 
+@contextmanager
+def ledger_lock():
+    import msvcrt
+    with (ROOT / "work/reservations.lock").open("a+b") as lock:
+        lock.seek(0)
+        msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+        yield
+
+
+def project_rows():
+    with LEDGER.open(encoding="utf-8-sig", newline="") as f:
+        return [row for row in csv.DictReader(f) if row["project"] == "chat-moe"]
+
+
+def append(purpose, gpu, seconds, cost, status):
+    with LEDGER.open("a", encoding="utf8", newline="") as f:
+        csv.writer(f).writerow([datetime.now(timezone.utc).isoformat(), "chat-moe", purpose,
+                                gpu or "CPU", seconds, cost, status])
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def reserve_cost(purpose, gpu, seconds, bound):
+    with ledger_lock():
+        committed = exposure(project_rows())
+        if committed + bound > Decimal("9.90"):
+            raise ValueError(f"Project cap: exposure {committed}, job bound {bound}")
+        append(purpose, gpu, seconds, bound, "reserved")
+
+
 def reconcile():
     os.environ.setdefault("UV_CACHE_DIR", str(ROOT / ".cache/uv"))
     records = [(p, json.loads(p.read_text())) for p in sorted((ROOT / "results/modal").glob("*.json"))]
     if not records:
         return
-    with LEDGER.open(encoding="utf-8-sig", newline="") as f:
-        ledger = [r for r in csv.DictReader(f) if r["project"] == "chat-moe"]
+    ledger = project_rows()
     start = min(r["date"][:10] for r in ledger)
     end = str(datetime.now(timezone.utc).date() + timedelta(days=1))
     report = json.loads(subprocess.check_output(["uv", "run", "--with", "modal", "python", "-m", "modal",
@@ -51,13 +81,12 @@ def reconcile():
             print(job["purpose"], "awaiting GPU meter")
             continue
         gpu_seconds = gpu_cost * 3600 / Decimal(job["rates"][RATE_KEYS[gpu]]) if gpu else Decimal(0)
-        prior = [r for r in ledger if r["purpose"] == job["purpose"] and r["status"] == "actual"]
-        delta = cost - sum(Decimal(r["usd_estimate"]) for r in prior)
-        seconds = gpu_seconds - sum(Decimal(r["seconds"]) for r in prior)
-        if delta or seconds or not prior:
-            with LEDGER.open("a", encoding="utf-8", newline="") as f:
-                csv.writer(f).writerow([datetime.now(timezone.utc).isoformat(), "chat-moe", job["purpose"],
-                                        gpu or "CPU", seconds, delta, "actual"])
+        with ledger_lock():
+            prior = [r for r in project_rows() if r["purpose"] == job["purpose"] and r["status"] == "actual"]
+            delta = cost - sum(Decimal(r["usd_estimate"]) for r in prior)
+            seconds = gpu_seconds - sum(Decimal(r["seconds"]) for r in prior)
+            if delta or seconds or not prior:
+                append(job["purpose"], gpu, seconds, delta, "actual")
         job.update(billing="no charge reported; full bound held" if provisional else "metered",
                    actual_usd=str(cost), metered_gpu_seconds=str(gpu_seconds), provider_rows=items)
         if provisional:

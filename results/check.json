@@ -11,13 +11,13 @@
   ],
   "resumed_weights_exact": true,
   "local_smoke_tokens": 1536,
-  "modal_rows": 7,
+  "modal_rows": 23,
   "ledger_usd_by_status": {
-    "reserved": "1.64",
-    "actual": "0.09191004"
+    "reserved": "10.42",
+    "actual": "0.76297228"
   },
-  "modal_actual_usd": "0.09191004",
-  "usd_including_open_reservations": "0.89191004",
+  "modal_actual_usd": "0.76297228",
+  "usd_including_open_reservations": "5.93297228",
   "v1_fixture_tokens": 8986761,
   "v1_fixture_examples": 51387,
   "v2_train_tokens": 1087039427,
@@ -27,5 +27,63 @@
     "questions": 24432413,
     "general": 1001002523
   },
-  "v2_tokenizer_sha256": "28c3f17ce08bdaa331803c2d4c8015f0bc236b1d50293f2587ebd1fb90f7e263"
+  "v2_tokenizer_sha256": "28c3f17ce08bdaa331803c2d4c8015f0bc236b1d50293f2587ebd1fb90f7e263",
+  "coverage": {
+    "conversation": 0.9914675101910033,
+    "general": 0.9899969452924147,
+    "questions": 0.7033384709074785,
+    "stories": 0.7393222566413217
+  },
+  "pilot_choice": "A100/four-b48",
+  "chosen_tokens_per_dollar": 303266384.9918174,
+  "ablation": {
+    "moe": {
+      "tokens": 19709952,
+      "parameters": {
+        "total": 60974080,
+        "active": 23225344
+      },
+      "ce_nats_by_kind": {
+        "conversation": 4.158137798309326,
+        "general": 4.203739762306213,
+        "questions": 4.443118333816528,
+        "stories": 4.842397451400757
+      }
+    },
+    "active": {
+      "tokens": 19709952,
+      "parameters": {
+        "total": 23225344,
+        "active": 23225344
+      },
+      "ce_nats_by_kind": {
+        "conversation": 4.124952912330627,
+        "general": 4.19879949092865,
+        "questions": 4.377771854400635,
+        "stories": 4.844262957572937
+      }
+    },
+    "total": {
+      "tokens": 19709952,
+      "parameters": {
+        "total": 60974080,
+        "active": 60974080
+      },
+      "ce_nats_by_kind": {
+        "conversation": 4.003872811794281,
+        "general": 4.069885849952698,
+        "questions": 4.249027669429779,
+        "stories": 4.7732696533203125
+      }
+    }
+  },
+  "bpb-gpt2": 1.1842895509192655,
+  "bpb-smol-base": 1.0722886319831382,
+  "replies": {
+    "dialogpt": 150,
+    "qwen": 150,
+    "smol-instruct": 150
+  },
+  "ready_blind_pairs": 0,
+  "human_votes": 0
 }
