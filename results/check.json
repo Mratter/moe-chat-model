@@ -1,0 +1,9 @@
+{
+  "prompts": 150,
+  "single_turn": 80,
+  "multi_turn": 70,
+  "sha256": "22ea58ce37dd62729aff0ea5e64b0cf3c39a26e5a765e8a15c13e7fabf2b9a2e",
+  "modal_rows": 0,
+  "ledger_usd_by_status": {},
+  "modal_actual_usd": "0"
+}
