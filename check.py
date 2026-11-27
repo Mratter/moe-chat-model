@@ -2,6 +2,8 @@
 import csv
 import hashlib
 import json
+import subprocess
+import sys
 from decimal import Decimal
 from pathlib import Path
 
@@ -29,10 +31,14 @@ def check():
         path = ROOT / "work/data" / name
         assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, name
     train = [v for k, v in data["splits"].items() if k.startswith("train-")]
+    local = json.loads(subprocess.check_output([sys.executable, str(ROOT / "verify_model.py")], cwd=ROOT))
     return {"prompts": len(prompts), "single_turn": sum(len(p) == 1 for p in prompts),
             "multi_turn": sum(len(p) > 1 for p in prompts), "sha256": digest,
             "train_tokens": sum(v["tokens"] for v in train), "train_examples": sum(v["examples"] for v in train),
             "vocabulary": data["vocab_size"], "verified_packed_files": len(data["packed_sha256"]),
+            "overfit_ce": [local["one_batch_ce_start"], local["one_batch_ce_end"]],
+            "resumed_weights_exact": local["resumed_weights_exact"],
+            "local_smoke_tokens": local["local_training"]["tokens"],
             "modal_rows": len(rows), "ledger_usd_by_status": {k: str(v) for k, v in totals.items()},
             "modal_actual_usd": str(totals.get("actual", Decimal(0)))}
 

@@ -1,0 +1,118 @@
+{
+  "device": "cpu",
+  "torch": "2.7.1+cpu",
+  "causal_future_gradient_zero": true,
+  "causal_prefix_max_abs_error": 2.9802322387695312e-08,
+  "routed_matches_reference": true,
+  "router_grad_analytic": 0.004142237361520529,
+  "router_grad_numeric": 0.004144385457038879,
+  "one_batch_ce_start": 4.174276828765869,
+  "one_batch_ce_end": 0.013216746039688587,
+  "one_batch_steps": 80,
+  "resumed_weights_exact": true,
+  "masked_sft_targets": 785,
+  "local_training": {
+    "settings": {
+      "config": {
+        "vocab": 8192,
+        "width": 32,
+        "layers": 2,
+        "heads": 4,
+        "hidden": 64,
+        "experts": 3,
+        "context": 32
+      },
+      "batch": 4,
+      "length": 32,
+      "steps": 12,
+      "seed": 1729,
+      "lr": 0.0006,
+      "sft_from": null
+    },
+    "parameters": {
+      "total": 296448,
+      "active": 280064
+    },
+    "step": 12,
+    "tokens": 1536,
+    "supervised_tokens": 1536,
+    "log": [
+      {
+        "step": 1,
+        "ce": 9.017599105834961,
+        "aux": 0.011251083575189114
+      },
+      {
+        "step": 12,
+        "ce": 9.005468368530273,
+        "aux": 0.011198965832591057
+      }
+    ],
+    "train_seconds": 0.25,
+    "timed_steps": 8,
+    "timed_seconds": 0.09079960000235587,
+    "tokens_per_second": 11277.582720336119,
+    "valid": {
+      "conversation": {
+        "ce_nats": 8.979290962219238,
+        "counts": [
+          [
+            198,
+            197,
+            117
+          ],
+          [
+            178,
+            196,
+            138
+          ]
+        ]
+      },
+      "general": {
+        "ce_nats": 9.004490613937378,
+        "counts": [
+          [
+            201,
+            166,
+            145
+          ],
+          [
+            154,
+            200,
+            158
+          ]
+        ]
+      },
+      "questions": {
+        "ce_nats": 9.016111135482788,
+        "counts": [
+          [
+            198,
+            183,
+            131
+          ],
+          [
+            147,
+            193,
+            172
+          ]
+        ]
+      },
+      "stories": {
+        "ce_nats": 8.996011972427368,
+        "counts": [
+          [
+            175,
+            202,
+            135
+          ],
+          [
+            163,
+            191,
+            158
+          ]
+        ]
+      }
+    }
+  }
+}

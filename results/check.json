@@ -7,7 +7,16 @@
   "train_examples": 51387,
   "vocabulary": 8192,
   "verified_packed_files": 16,
-  "modal_rows": 0,
-  "ledger_usd_by_status": {},
-  "modal_actual_usd": "0"
+  "overfit_ce": [
+    4.174276828765869,
+    0.013216746039688587
+  ],
+  "resumed_weights_exact": true,
+  "local_smoke_tokens": 1536,
+  "modal_rows": 2,
+  "ledger_usd_by_status": {
+    "reserved": "0.06",
+    "actual": "0.00143879"
+  },
+  "modal_actual_usd": "0.00143879"
 }
