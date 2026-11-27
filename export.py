@@ -5,6 +5,7 @@ import copy
 import hashlib
 import json
 import shutil
+import subprocess
 import tarfile
 from pathlib import Path
 
@@ -55,6 +56,21 @@ def assets(dest):
                     shutil.copyfileobj(source, out)
     shutil.copyfile("web/index.html", dest / "index.html")
     shutil.copyfile("tokenizer-v2.json", dest / "tokenizer.json")
+    from tokenizers import Tokenizer
+
+    samples = ["Hi!", "Hi  there\n", "café ☕ 世界", "It's 10:30.", "  trailing space  "]
+    native = Tokenizer.from_file(str(dest / "tokenizer.json"))
+    browser = """
+import fs from 'node:fs';
+import {Tokenizer} from './tokenizers.mjs';
+const tok = new Tokenizer(JSON.parse(fs.readFileSync('tokenizer.json','utf8')), {});
+const texts = JSON.parse(fs.readFileSync(0,'utf8'));
+console.log(JSON.stringify(texts.map(text => tok.encode(text).ids)));
+"""
+    ids = json.loads(subprocess.check_output(["node","--input-type=module","-e",browser],
+                                             cwd=dest,input=json.dumps(samples),text=True))
+    assert ids == [native.encode(s).ids for s in samples], "Browser tokenizer disagrees with native BPE"
+    return {"texts": samples, "ids": ids}
 
 
 @torch.inference_mode()
@@ -119,7 +135,7 @@ if __name__ == "__main__":
         model, _ = load()
         dest = Path("work/site")
     report = export(model, dest, args.smoke)
-    assets(dest)
+    report["browser_tokenizer_check"] = assets(dest)
     target = Path("results/onnx-smoke.json" if args.smoke else "results/onnx.json")
     target.write_bytes((json.dumps(report, indent=2) + "\n").encode())
     print(target.read_text())
