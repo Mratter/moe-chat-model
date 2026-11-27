@@ -1,4 +1,5 @@
 """Paid runs visit nonoverlapping target windows in a deterministic order."""
+
 import math
 import random
 from collections import Counter
@@ -32,7 +33,7 @@ def required(windows, sft=False, main=False):
 
 @lru_cache(32)
 def stride(capacity):
-    n = max(1, int(capacity * .61803398875))
+    n = max(1, int(capacity * 0.61803398875))
     while math.gcd(n, capacity) != 1:
         n += 1
     return n

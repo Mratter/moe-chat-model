@@ -1,4 +1,5 @@
 """Export next-token logits using standard ONNX ops and check against the routed PyTorch model."""
+
 import argparse
 import copy
 import hashlib
@@ -39,64 +40,86 @@ class LastLogits(nn.Module):
 
 
 def assets(dest):
-    packages = {"huggingface-tokenizers-0.2.0.tgz":["tokenizers.mjs"],
-                "onnxruntime-web-1.22.0.tgz":["ort.wasm.min.mjs","ort-wasm-simd-threaded.mjs","ort-wasm-simd-threaded.wasm"]}
-    for archive,names in packages.items():
-        with tarfile.open(Path("work")/archive) as tar:
+    packages = {
+        "huggingface-tokenizers-0.2.0.tgz": ["tokenizers.mjs"],
+        "onnxruntime-web-1.22.0.tgz": [
+            "ort.wasm.min.mjs",
+            "ort-wasm-simd-threaded.mjs",
+            "ort-wasm-simd-threaded.wasm",
+        ],
+    }
+    for archive, names in packages.items():
+        with tarfile.open(Path("work") / archive) as tar:
             for name in names:
-                with tar.extractfile("package/dist/"+name) as source, (dest/name).open("wb") as out:
-                    shutil.copyfileobj(source,out)
-    shutil.copyfile("web/index.html",dest/"index.html")
-    shutil.copyfile("tokenizer-v2.json",dest/"tokenizer.json")
+                with tar.extractfile("package/dist/" + name) as source, (dest / name).open("wb") as out:
+                    shutil.copyfileobj(source, out)
+    shutil.copyfile("web/index.html", dest / "index.html")
+    shutil.copyfile("tokenizer-v2.json", dest / "tokenizer.json")
 
 
 @torch.inference_mode()
 def export(model, dest, smoke=False):
-    dest.mkdir(parents=True,exist_ok=True)
+    dest.mkdir(parents=True, exist_ok=True)
     net = LastLogits(model).eval()
-    path = dest/"model.onnx"
+    path = dest / "model.onnx"
     g = torch.Generator().manual_seed(1729)
-    sample = torch.randint(model.c.vocab,(1,13),generator=g)
-    torch.onnx.export(net,(sample,),path,input_names=["input_ids"],output_names=["logits"],opset_version=17,
-                      dynamic_axes={"input_ids":{1:"sequence"}},dynamo=False)
-    graph=onnx.load(path)
+    sample = torch.randint(model.c.vocab, (1, 13), generator=g)
+    torch.onnx.export(
+        net,
+        (sample,),
+        path,
+        input_names=["input_ids"],
+        output_names=["logits"],
+        opset_version=17,
+        dynamic_axes={"input_ids": {1: "sequence"}},
+        dynamo=False,
+    )
+    graph = onnx.load(path)
     onnx.checker.check_model(graph)
-    if any(node.domain not in ("","ai.onnx") for node in graph.graph.node):
+    if any(node.domain not in ("", "ai.onnx") for node in graph.graph.node):
         raise ValueError("Custom operator in export")
-    ops=sorted({n.op_type for n in graph.graph.node})
+    ops = sorted({n.op_type for n in graph.graph.node})
     del graph
-    opts=ort.SessionOptions()
-    opts.intra_op_num_threads=2
-    opts.inter_op_num_threads=1
-    session=ort.InferenceSession(str(path),opts,providers=["CPUExecutionProvider"])
-    checks=[]
-    for length in sorted(set([1,7,13,32,min(128,model.c.context),model.c.context])):
-        ids=torch.randint(model.c.vocab,(1,length),generator=g)
-        expected=model(ids)[0][:,-1].numpy()
-        output,=session.run(None,{"input_ids":ids.numpy()})
-        np.testing.assert_allclose(output,expected,atol=1e-3,rtol=2e-4)
-        checks.append(dict(length=length,max_abs_error=float(abs(output-expected).max()),
-                           argmax_agrees=bool(output.argmax()==expected.argmax())))
+    opts = ort.SessionOptions()
+    opts.intra_op_num_threads = 2
+    opts.inter_op_num_threads = 1
+    session = ort.InferenceSession(str(path), opts, providers=["CPUExecutionProvider"])
+    checks = []
+    for length in sorted(set([1, 7, 13, 32, min(128, model.c.context), model.c.context])):
+        ids = torch.randint(model.c.vocab, (1, length), generator=g)
+        expected = model(ids)[0][:, -1].numpy()
+        (output,) = session.run(None, {"input_ids": ids.numpy()})
+        np.testing.assert_allclose(output, expected, atol=1e-3, rtol=2e-4)
+        checks.append(
+            dict(
+                length=length,
+                max_abs_error=float(abs(output - expected).max()),
+                argmax_agrees=bool(output.argmax() == expected.argmax()),
+            )
+        )
     with path.open("rb") as f:
-        digest=hashlib.file_digest(f,"sha256").hexdigest()
-    return dict(fixture=smoke,sha256=digest,bytes=path.stat().st_size,opset=17,operators=ops,checks=checks)
+        digest = hashlib.file_digest(f, "sha256").hexdigest()
+    return dict(
+        fixture=smoke, sha256=digest, bytes=path.stat().st_size, opset=17, operators=ops, checks=checks
+    )
 
 
-if __name__=="__main__":
-    p=argparse.ArgumentParser()
-    p.add_argument("--smoke",action="store_true")
-    args=p.parse_args()
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--smoke", action="store_true")
+    args = p.parse_args()
     torch.set_num_threads(2)
     torch.manual_seed(1729)
     if args.smoke:
-        model=Decoder(Config(width=32,heads=4,hidden=64,layers=2,context=128)).eval()
-        dest=Path("work/site-smoke")
+        model = Decoder(Config(width=32, heads=4, hidden=64, layers=2, context=128)).eval()
+        dest = Path("work/site-smoke")
     else:
         from chat import load
-        model,_=load()
-        dest=Path("work/site")
-    report=export(model,dest,args.smoke)
+
+        model, _ = load()
+        dest = Path("work/site")
+    report = export(model, dest, args.smoke)
     assets(dest)
-    target=Path("results/onnx-smoke.json" if args.smoke else "results/onnx.json")
-    target.write_bytes((json.dumps(report,indent=2)+"\n").encode())
+    target = Path("results/onnx-smoke.json" if args.smoke else "results/onnx.json")
+    target.write_bytes((json.dumps(report, indent=2) + "\n").encode())
     print(target.read_text())

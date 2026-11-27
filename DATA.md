@@ -12,6 +12,17 @@ The preparation worker pins source revisions, reads bounded batches on Modal and
 
 The byte-level BPE fits a training-only sample of up to roughly three million characters per kind, stopping after a complete example. All eligible training fiction fits inside that limit. The vocabulary target is 8,192 including end, user and assistant markers. Packed counts, excluded examples, source file sizes, hash of the frozen prompts, tokenizer hash and shard hashes are written to `results/data-v2.json` on completion.
 
+The preparation worker read the following source files on Modal. Bytes count whole downloads. Tokens count only retained training examples, including role and end markers. The final row group can cross the requested threshold.
+
+| Kind | Source | Downloaded bytes | Training examples | Training tokens |
+| --- | --- | ---: | ---: | ---: |
+| General | FineWeb-Edu | 4,305,041,546 | 798,536 | 1,001,002,523 |
+| Conversation | Everyday Conversations and Smol-Magpie-Ultra | 233,349,353 | 38,411 | 61,263,595 |
+| Questions | Smol-Magpie-Ultra, separate shard | 233,035,425 | 48,394 | 24,432,413 |
+| Stories | NLTK Gutenberg | 4,251,829 | 4,189 | 340,896 |
+
+The Everyday Conversations download was 946,449 bytes. Its Magpie companion was 232,402,904 bytes. [Preparation output](results/data-v2.json)
+
 ## Protocol v1
 
 The M2 smoke test still uses DailyDialog (CC BY-NC-SA 4.0), SQuAD 1.1 (CC BY-SA 4.0) and the NLTK books. These bytes and their original tokenizer reproduce the first correctness measurements. DailyDialog and SQuAD are absent from all v2 training. [DailyDialog](https://huggingface.co/datasets/roskoN/dailydialog), [SQuAD](https://rajpurkar.github.io/SQuAD-explorer/), [v1 measurements](results/data.json)

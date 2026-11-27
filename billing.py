@@ -6,7 +6,6 @@ import subprocess
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
-from pathlib import Path
 
 from check import LEDGER, ROOT
 
@@ -23,9 +22,9 @@ def exposure(rows):
 
 
 @contextmanager
-def ledger_lock():
+def ledger_lock(name="reservations"):
     import msvcrt
-    with (ROOT / "work/reservations.lock").open("a+b") as lock:
+    with (ROOT / f"work/{name}.lock").open("a+b") as lock:
         lock.seek(0)
         msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
         yield
@@ -62,6 +61,19 @@ def reconcile():
     end = str(datetime.now(timezone.utc).date() + timedelta(days=1))
     report = json.loads(subprocess.check_output(["uv", "run", "--with", "modal", "python", "-m", "modal",
         "billing", "report", "--start", start, "--end", end, "--show-resources", "--json"], text=True))
+    inventory = ROOT / "results/storage.json"
+    if inventory.exists():
+        volumes = json.loads(inventory.read_text())["volumes"]
+        ids = {v["object_id"] for v in volumes}
+        items = [r for r in report if r["object_id"] in ids]
+        if items:
+            cost = sum(Decimal(r["cost"]) for r in items)
+            with ledger_lock():
+                prior = sum(Decimal(r["usd_estimate"]) for r in project_rows()
+                            if r["purpose"] == "volume-storage" and r["status"] == "actual")
+                if cost != prior:
+                    append("volume-storage", "storage", 0, cost-prior, "actual")
+            (ROOT/"results/storage-billing.json").write_bytes((json.dumps(items,indent=2)+"\n").encode())
     apps = json.loads(subprocess.check_output(["uv", "run", "--with", "modal", "python", "-m", "modal",
                                               "app", "list", "--json"], text=True))
     stopped = {r["app_id"]:r for r in apps if r["state"] == "stopped" and int(r["tasks"]) == 0}
@@ -99,4 +111,5 @@ def reconcile():
 
 
 if __name__ == "__main__":
-    reconcile()
+    with ledger_lock("reconciliation"):
+        reconcile()

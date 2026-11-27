@@ -1,4 +1,5 @@
 """Pinned evaluation-only models. Fetch once into the owner's shared cache."""
+
 import os
 from pathlib import Path
 
@@ -17,9 +18,23 @@ MODELS = {
 
 def fetch(key):
     name, revision = MODELS[key]
-    path = snapshot_download(name, revision=revision, max_workers=2, allow_patterns=[
-        "config.json", "generation_config.json", "model*.safetensors", "model.safetensors.index.json",
-        "tokenizer*.json", "special_tokens_map.json", "added_tokens.json", "chat_template.jinja", "merges.txt", "vocab.json"])
+    path = snapshot_download(
+        name,
+        revision=revision,
+        max_workers=2,
+        allow_patterns=[
+            "config.json",
+            "generation_config.json",
+            "model*.safetensors",
+            "model.safetensors.index.json",
+            "tokenizer*.json",
+            "special_tokens_map.json",
+            "added_tokens.json",
+            "chat_template.jinja",
+            "merges.txt",
+            "vocab.json",
+        ],
+    )
     return Path(path)
 
 

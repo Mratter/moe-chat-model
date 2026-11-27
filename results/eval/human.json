@@ -1,0 +1,23 @@
+{
+  "dialogpt": {
+    "prompts": 0,
+    "raters": 0,
+    "votes": 0,
+    "win_rate": null,
+    "ci95": null
+  },
+  "smol-instruct": {
+    "prompts": 0,
+    "raters": 0,
+    "votes": 0,
+    "win_rate": null,
+    "ci95": null
+  },
+  "qwen": {
+    "prompts": 0,
+    "raters": 0,
+    "votes": 0,
+    "win_rate": null,
+    "ci95": null
+  }
+}

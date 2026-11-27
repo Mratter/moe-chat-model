@@ -57,10 +57,14 @@ def check():
         report["v2_tokenizer_sha256"] = v2["tokenizer_sha256"]
         from sampling import window, required
         caps = {k: 2500 for k in split}
-        for is_sft in (False, True):
-            draws = [window(i, caps, is_sft) for i in range(2000)]
+        for is_sft, main in ((False,False),(False,True),(True,True)):
+            draws = [window(i, caps, is_sft, main=main) for i in range(2000)]
             assert len(set(draws)) == len(draws)
-            assert required(len(draws), is_sft) == {k: sum(a == k for a,b in draws) for k in split}
+            assert required(len(draws), is_sft, main) == {k: sum(a == k for a,b in draws) for k in split}
+        first = [window(i,caps,main=True) for i in range(1900)]
+        offset = required(len(first),main=True)
+        second = [window(i,caps,sft=True,offset=offset,main=True) for i in range(500)]
+        assert set(first).isdisjoint(second)
         if (ROOT / "results/sizing.json").exists():
             from size_run import authorize
             plan = json.loads((ROOT / "results/sizing.json").read_text())

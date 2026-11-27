@@ -1,4 +1,5 @@
 """Build the v2 corpus inside the private Volume. Source rows are never sent to the PC."""
+
 import hashlib
 import json
 import os
@@ -21,8 +22,8 @@ TALK = "https://huggingface.co/datasets/HuggingFaceTB/smoltalk/resolve/5feaf2fd3
 TARGET = dict(general=1_000_000_000, conversation=60_000_000, questions=24_000_000, stories=0)
 FILES = {
     "general": [FINE + f"{i:03}_00000.parquet" for i in range(4)],
-    "conversation": [TALK + "everyday-conversations/train-00000-of-00001.parquet"] +
-                    [TALK + f"smol-magpie-ultra/train-{i:05}-of-00006.parquet" for i in (0, 2, 4)],
+    "conversation": [TALK + "everyday-conversations/train-00000-of-00001.parquet"]
+    + [TALK + f"smol-magpie-ultra/train-{i:05}-of-00006.parquet" for i in (0, 2, 4)],
     "questions": [TALK + f"smol-magpie-ultra/train-{i:05}-of-00006.parquet" for i in (1, 3, 5)],
     "stories": [SOURCES["gutenberg.zip"]],
 }
@@ -58,19 +59,35 @@ def batches(kind, url, start):
     path = get(url)
     if kind == "stories":
         import re
+
         with zipfile.ZipFile(path) as z:
-            names = ["austen-emma", "bryant-stories", "burgess-busterbrown", "carroll-alice", "austen-persuasion"]
+            names = [
+                "austen-emma",
+                "bryant-stories",
+                "burgess-busterbrown",
+                "carroll-alice",
+                "austen-persuasion",
+            ]
             for i, name in enumerate(names):
                 if i >= start:
                     paras = re.split(r"\n\s*\n", z.read(f"gutenberg/{name}.txt").decode("latin-1"))
-                    yield i, [([" ".join(p.split())], "valid" if i == 4 else "train") for p in paras if len(p.strip()) >= 40]
+                    yield (
+                        i,
+                        [
+                            ([" ".join(p.split())], "valid" if i == 4 else "train")
+                            for p in paras
+                            if len(p.strip()) >= 40
+                        ],
+                    )
         return
     col = "text" if kind == "general" else "messages"
     with pq.ParquetFile(path) as f:
         for group in range(start, f.num_row_groups):
             # An upstream row group is the recoverable unit. Read at most 128 rows at once.
             def rows():
-                for batch in f.iter_batches(batch_size=128, row_groups=[group], columns=[col], use_threads=False):
+                for batch in f.iter_batches(
+                    batch_size=128, row_groups=[group], columns=[col], use_threads=False
+                ):
                     for value in batch.column(0).to_pylist():
                         if col == "text":
                             turns = [value]
@@ -78,14 +95,28 @@ def batches(kind, url, start):
                             messages = value[1:] if value and value[0]["role"] == "system" else value
                             if kind == "questions":
                                 messages = messages[:2]
-                            if len(messages) < 2 or len(messages) % 2 or any(
-                                m["role"] != ("assistant" if i % 2 else "user") for i, m in enumerate(messages)):
+                            if (
+                                len(messages) < 2
+                                or len(messages) % 2
+                                or any(
+                                    m["role"] != ("assistant" if i % 2 else "user")
+                                    for i, m in enumerate(messages)
+                                )
+                            ):
                                 continue
                             turns = [m["content"].strip() for m in messages]
                         if all(turns):
                             # Keep identical openings on the same side of the split.
-                            valid = int.from_bytes(hashlib.blake2s(turns[0].casefold().encode(), digest_size=4).digest(), "big") % 100 == 0
+                            valid = (
+                                int.from_bytes(
+                                    hashlib.blake2s(turns[0].casefold().encode(), digest_size=4).digest(),
+                                    "big",
+                                )
+                                % 100
+                                == 0
+                            )
                             yield turns, "valid" if valid else "train"
+
             yield group, rows()
 
 
@@ -97,13 +128,16 @@ def excluded():
     for t in SPECIAL:
         matcher.add_word(t, True)
     matcher.make_automaton()
-    return lambda turns: any(next(matcher.iter(" ".join(t.casefold().split())), None) is not None for t in turns)
+    return lambda turns: any(
+        next(matcher.iter(" ".join(t.casefold().split())), None) is not None for t in turns
+    )
 
 
 def tokenizer(skip):
     path = ROOT / "tokenizer.json"
     if path.exists():
         return Tokenizer.from_file(str(path))
+
     def sample():
         for kind in KINDS:
             url = FILES[kind][1 if kind == "conversation" else 0]
@@ -117,11 +151,20 @@ def tokenizer(skip):
                         break
                 if chars >= 3_000_000:
                     break
+
     tok = Tokenizer(models.BPE())
     tok.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
     tok.decoder = decoders.ByteLevel()
-    tok.train_from_iterator(sample(), trainers.BpeTrainer(vocab_size=8192, min_frequency=2, special_tokens=SPECIAL,
-                            initial_alphabet=pre_tokenizers.ByteLevel.alphabet(), show_progress=False))
+    tok.train_from_iterator(
+        sample(),
+        trainers.BpeTrainer(
+            vocab_size=8192,
+            min_frequency=2,
+            special_tokens=SPECIAL,
+            initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
+            show_progress=False,
+        ),
+    )
     assert [tok.token_to_id(s) for s in SPECIAL] == [END, USER, ASSISTANT]
     assert tok.decode(tok.encode("Hi! café ☕\n世界").ids) == "Hi! café ☕\n世界"
     tok.save(str(path.with_suffix(".tmp")))
@@ -131,9 +174,17 @@ def tokenizer(skip):
 
 def pack(kind, tok, skip, data):
     state_path = ROOT / (kind + ".json")
-    state = json.loads(state_path.read_text()) if state_path.exists() else {
-        "file": 0, "group": 0, "excluded": 0, "sources": {},
-        "splits": {p: dict(examples=0, tokens=0, assistant_tokens=0) for p in ("train", "valid")}}
+    state = (
+        json.loads(state_path.read_text())
+        if state_path.exists()
+        else {
+            "file": 0,
+            "group": 0,
+            "excluded": 0,
+            "sources": {},
+            "splits": {p: dict(examples=0, tokens=0, assistant_tokens=0) for p in ("train", "valid")},
+        }
+    )
     if state.get("complete"):
         return state
     with ExitStack() as stack:
@@ -146,8 +197,11 @@ def pack(kind, tok, skip, data):
                     raise ValueError("Checkpoint refers to missing packed bytes")
                 h.truncate(offset)
                 handles[p, ext] = h
+
         def flush(buf):
-            encoded = iter(tok.encode_batch_fast([t for turns, _ in buf for t in turns], add_special_tokens=False))
+            encoded = iter(
+                tok.encode_batch_fast([t for turns, _ in buf for t in turns], add_special_tokens=False)
+            )
             for turns, part in buf:
                 ids, mask = [], bytearray()
                 for i in range(len(turns)):
@@ -165,6 +219,7 @@ def pack(kind, tok, skip, data):
                 counts["tokens"] += len(ids)
                 counts["assistant_tokens"] += sum(mask)
             buf.clear()
+
         for index in range(state["file"], len(FILES[kind])):
             url = FILES[kind][index]
             path = get(url)
@@ -205,12 +260,19 @@ def main():
     skip = excluded()
     tok = tokenizer(skip)
     states = {k: pack(k, tok, skip, data) for k in ("stories", "conversation", "questions", "general")}
-    save(ROOT / "data.json", {"version": 2, "vocab_size": tok.get_vocab_size(),
-         "tokenizer_sha256": digest(ROOT / "tokenizer.json"), "sources": {k: s["sources"] for k,s in states.items()},
-         "frozen_sha256": digest(Path("/tmp/conversations.tsv")),
-         "excluded": {k:s["excluded"] for k,s in states.items()},
-         "splits": {p+"-"+k: c for k,s in states.items() for p,c in s["splits"].items()},
-         "packed_sha256": {p.name: digest(p) for p in sorted(data.iterdir())}})
+    save(
+        ROOT / "data.json",
+        {
+            "version": 2,
+            "vocab_size": tok.get_vocab_size(),
+            "tokenizer_sha256": digest(ROOT / "tokenizer.json"),
+            "sources": {k: s["sources"] for k, s in states.items()},
+            "frozen_sha256": digest(Path("/tmp/conversations.tsv")),
+            "excluded": {k: s["excluded"] for k, s in states.items()},
+            "splits": {p + "-" + k: c for k, s in states.items() for p, c in s["splits"].items()},
+            "packed_sha256": {p.name: digest(p) for p in sorted(data.iterdir())},
+        },
+    )
 
 
 if __name__ == "__main__":

@@ -1,16 +1,159 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,"><title>Conversation comparison</title>
-<style>
-:root{font:17px/1.55 system-ui,sans-serif;color:#242e2a;background:#f4f5ef}body{max-width:850px;margin:7vh auto;padding:0 1.25rem}h1{font:normal clamp(2rem,5vw,3.4rem)/1.1 Georgia,serif}button,input{font:inherit;padding:.55rem .85rem;border:1px solid #708178;border-radius:.3rem}button{cursor:pointer;background:#245944;color:white}input{max-width:60%}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}article{padding:1rem;background:white;border:1px solid #ccd2c9;border-radius:.4rem}article p,#history{white-space:pre-wrap;overflow-wrap:anywhere}h2{font-size:1.1rem;margin:0}#actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}#history{padding:.8rem 0}button:focus-visible,input:focus-visible{outline:3px solid #d69c32}
-</style><main><h1>Conversation comparison</h1><p>Read the exchange and pick the reply that fits best. Consider whether it makes sense, answers the user, and follows the earlier turns.</p>
-<form id="start"><label>Your rater name <input id="name" required maxlength="80" autocomplete="off"></label> <button>Continue</button></form>
-<p id="status" role="status"></p><section id="pair" hidden><h2>Conversation</h2><div id="history"></div><div id="cards"><article><h2>Left reply</h2><p id="left"></p></article><article><h2>Right reply</h2><p id="right"></p></article></div>
-<div id="actions"><button data-choice="left">Prefer left</button><button data-choice="tie">Tie</button><button data-choice="right">Prefer right</button></div></section></main>
-<script>
-const el=id=>document.getElementById(id);let current,rater;
-el("name").value=localStorage.rater||"";
-async function request(url,opts){el("actions").inert=true;try{let r=await fetch(url,opts),data=await r.json();if(!r.ok)throw Error(data.error);current=data;el("status").textContent=data.done+" of "+data.total+" recorded";el("pair").hidden=!data.pair;if(data.pair){el("history").textContent=data.history.map((x,i)=>(i%2?"Assistant":"User")+": "+x).join("\n");el("left").textContent=data.replies[0]||"(empty reply)";el("right").textContent=data.replies[1]||"(empty reply)"}}catch(e){el("status").textContent=e.message;el("pair").hidden=true}finally{el("actions").inert=false}}
-el("start").onsubmit=e=>{e.preventDefault();rater=el("name").value.trim();localStorage.rater=rater;request("/pair?rater="+encodeURIComponent(rater))};
-el("actions").onclick=e=>{if(e.target.dataset.choice)request("/vote",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({rater,pair:current.pair,choice:e.target.dataset.choice})})};
-</script></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Conversation comparison</title>
+    <style>
+      :root {
+        font:
+          17px/1.55 system-ui,
+          sans-serif;
+        color: #242e2a;
+        background: #f4f5ef;
+      }
+      body {
+        max-width: 850px;
+        margin: 7vh auto;
+        padding: 0 1.25rem;
+      }
+      h1 {
+        font:
+          normal clamp(2rem, 5vw, 3.4rem) / 1.1 Georgia,
+          serif;
+      }
+      button,
+      input {
+        font: inherit;
+        padding: 0.55rem 0.85rem;
+        border: 1px solid #708178;
+        border-radius: 0.3rem;
+      }
+      button {
+        cursor: pointer;
+        background: #245944;
+        color: white;
+      }
+      input {
+        max-width: 60%;
+      }
+      #cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 1rem;
+      }
+      article {
+        padding: 1rem;
+        background: white;
+        border: 1px solid #ccd2c9;
+        border-radius: 0.4rem;
+      }
+      article p,
+      #history {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      h2 {
+        font-size: 1.1rem;
+        margin: 0;
+      }
+      #actions {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+        margin: 1rem 0;
+      }
+      #history {
+        padding: 0.8rem 0;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #d69c32;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Conversation comparison</h1>
+      <p>
+        Read the exchange and pick the reply that fits best. Consider whether it
+        makes sense, answers the user, and follows the earlier turns.
+      </p>
+      <form id="start">
+        <label>
+          Your rater name
+          <input id="name" required maxlength="80" autocomplete="off" />
+        </label>
+        <button>Continue</button>
+      </form>
+      <p id="status" role="status"></p>
+      <section id="pair" hidden>
+        <h2>Conversation</h2>
+        <div id="history"></div>
+        <div id="cards">
+          <article>
+            <h2>Left reply</h2>
+            <p id="left"></p>
+          </article>
+          <article>
+            <h2>Right reply</h2>
+            <p id="right"></p>
+          </article>
+        </div>
+        <div id="actions">
+          <button data-choice="left">Prefer left</button>
+          <button data-choice="tie">Tie</button>
+          <button data-choice="right">Prefer right</button>
+        </div>
+      </section>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+      let current, rater;
+      el("name").value = localStorage.rater || "";
+      async function request(url, opts) {
+        el("actions").inert = true;
+        try {
+          let r = await fetch(url, opts),
+            data = await r.json();
+          if (!r.ok) throw Error(data.error);
+          current = data;
+          el("status").textContent =
+            data.done + " of " + data.total + " recorded";
+          el("pair").hidden = !data.pair;
+          if (data.pair) {
+            el("history").textContent = data.history
+              .map((x, i) => (i % 2 ? "Assistant" : "User") + ": " + x)
+              .join("\n");
+            el("left").textContent = data.replies[0] || "(empty reply)";
+            el("right").textContent = data.replies[1] || "(empty reply)";
+          }
+        } catch (e) {
+          el("status").textContent = e.message;
+          el("pair").hidden = true;
+        } finally {
+          el("actions").inert = false;
+        }
+      }
+      el("start").onsubmit = (e) => {
+        e.preventDefault();
+        rater = el("name").value.trim();
+        localStorage.rater = rater;
+        request("/pair?rater=" + encodeURIComponent(rater));
+      };
+      el("actions").onclick = (e) => {
+        if (e.target.dataset.choice)
+          request("/vote", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              rater,
+              pair: current.pair,
+              choice: e.target.dataset.choice,
+            }),
+          });
+      };
+    </script>
+  </body>
+</html>

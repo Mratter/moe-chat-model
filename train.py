@@ -4,13 +4,12 @@ import math
 import os
 import time
 from dataclasses import asdict
-from pathlib import Path
 
 import numpy as np
 import torch
 import torch.nn.functional as F
 
-from model import Config, Decoder
+from model import Decoder
 from sampling import window
 
 KINDS = ("conversation", "general", "questions", "stories")

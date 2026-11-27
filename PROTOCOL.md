@@ -2,6 +2,8 @@
 
 The target is a few turns of everyday English. A reply can be fluent and still forget the last thing the speaker said. We will measure next-token prediction and conversation separately.
 
+Protocol v2 governs current training and spending. The v1 budget and L4 proposal below record the original design. The frozen outcomes apply to both versions.
+
 ## Design choices before training
 
 A dense decoder uses the same feed-forward weights for every token. Switch Transformers route a token through one expert. We will keep the selected expert's softmax probability in the output so the language loss can train the router. We'll count assignments before mixing the outputs. An auxiliary loss penalises concentrating both assignments and probability on the same expert. A small squared log-sum-exp penalty keeps router logits in a manageable range. [Switch Transformers](https://www.jmlr.org/papers/v23/21-0998.html), [ST-MoE](https://arxiv.org/abs/2202.08906)
@@ -50,3 +52,5 @@ The original fiction weight would exhaust its 340,896 training tokens at about 3
 Select `A100/four-b48` with 60,974,080 total parameters and 23,225,344 active per token. The measured rate was 184,934 tokens/s, or 303.27 million tokens per dollar using the maximum Function host rate. L40S reached 278.90 million and H100 50.68 million in the same cell. L4 remained unallocated for eleven minutes after submission and was cancelled. Its wait contributes no throughput measurement.
 
 Use batch 48, length 128, 3,208 updates per ablation arm (19,709,952 tokens each), 164,125 pretraining updates (1,008,384,000 tokens) and 9,893 fine-tuning updates (60,782,592 input tokens). The main compute estimate including the 30% time allowance is $4.58. The largest combined exposure is 99.15% of the conversation slice. Every training target window is visited at most once per model across the main stages. The three ablation arms intentionally replay identical data. The decision binds to v2 manifest SHA-256 `77091f30103f8180dfd91e7fb2644ecfa1d5c093ef4b44a93c50fc2047216afb`. [Sizing output](results/sizing.json)
+
+The frozen sizing file has SHA-256 `91fa14f0683de9596928bdd2681c0e55a36f066d8e09f56aacc32a3651a73b81`. Resumed jobs use these same update counts and corpus offsets.

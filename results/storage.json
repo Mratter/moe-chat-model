@@ -1,0 +1,23 @@
+{
+  "as_of": "2026-11-27T20:49:26.883499+00:00",
+  "volumes": [
+    {
+      "name": "chat-moe-training-v1",
+      "object_id": "vo-Oy7SuUmDPlISLTZYEJuvCL",
+      "bytes": 64915244
+    },
+    {
+      "name": "chat-moe-training-v2",
+      "object_id": "vo-Uq8eLV314aoS2jncdybdJB",
+      "bytes": 5490506462
+    },
+    {
+      "name": "chat-moe-evaluation",
+      "object_id": "vo-ncngJwQCZau9Tt3pFB3fgS",
+      "bytes": 821947
+    }
+  ],
+  "bytes": 5556243653,
+  "usd_per_gib_month": "0.09000",
+  "monthly_usd_at_current_sizes": "0.4657189629692584276199340820"
+}
