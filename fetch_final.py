@@ -14,11 +14,15 @@ def digest(path):
 
 if __name__ == "__main__":
     os.environ["UV_CACHE_DIR"] = "E:/Flagships/_cache/uv"
-    copy = json.loads(Path("results/sft.json").read_text())["inference"]
+    import sys
+
+    # Default: the first fine-tune. "sft2": deviation D1, kept beside it until compare.py chooses.
+    stage = sys.argv[1] if len(sys.argv) > 1 else "sft"
+    copy = json.loads(Path(f"results/{stage}.json").read_text())["inference"]
     if copy["file"] != "inference-fp16.pt" or not 0 < copy["bytes"] <= 200_000_000:
         raise ValueError("Unsupported inference file or transfer exceeds the download limit")
     expected = copy["sha256"]
-    target = Path("work/final-weights.pt")
+    target = Path("work/final-weights.pt" if stage == "sft" else f"work/{stage}-weights.pt")
     target.parent.mkdir(exist_ok=True)
     if not target.exists() or digest(target) != expected:
         tmp = target.with_suffix(".partial")
@@ -34,7 +38,7 @@ if __name__ == "__main__":
                 "volume",
                 "get",
                 "chat-moe-training-v2",
-                "/sft/" + copy["file"],
+                f"/{stage}/" + copy["file"],
                 str(tmp),
                 "--force",
             ],

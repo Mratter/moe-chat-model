@@ -67,6 +67,38 @@ class PackedCorpus(Corpus):
         return tuple(torch.from_numpy(np.stack(rows)).to(device) for rows in (x, y))
 
 
+class RowCorpus(PackedCorpus):
+    """Deviation D1: each fine-tuning row starts at a turn boundary and supervises one reply.
+
+    Rows come from drift.build. Packed validation kinds remain available for the same readout as before.
+    """
+
+    def __init__(self, packed_root, rows_root, identity, mix):
+        super().__init__(packed_root, identity)
+        self.mix = dict(mix)
+        self.kinds = KINDS + tuple(self.mix)
+        self.rows = {(p, s): (np.load(rows_root / f"{p}-{s}.tokens.npy"), np.load(rows_root / f"{p}-{s}.mask.npy"))
+                     for p in ("train", "valid") for s in self.mix}
+
+    def batch(self, part, batch, length, seed, device, sft=False, kind=None):
+        if kind in KINDS:
+            return Corpus.batch(self, part, batch, length, seed, device, sft, kind)
+        rng = np.random.default_rng(seed)
+        names = list(self.mix)
+        weights = np.array([self.mix[n] for n in names], dtype=float)
+        sources = [kind] * batch if kind else rng.choice(names, batch, p=weights / weights.sum())
+        x, y = [], []
+        for s in sources:
+            tokens, masks = self.rows[part, s]
+            i = rng.integers(len(tokens))
+            seq = tokens[i, :length + 1].astype(np.int64)
+            target = seq[1:].copy()
+            target[masks[i, 1:length + 1] == 0] = -100
+            x.append(seq[:-1])
+            y.append(target)
+        return tuple(torch.from_numpy(np.stack(rows)).to(device) for rows in (x, y))
+
+
 def objective(model, x, y):
     with torch.autocast("cuda", dtype=torch.bfloat16, enabled=x.is_cuda):
         logits, aux, loads = model(x)
@@ -78,7 +110,7 @@ def objective(model, x, y):
 def evaluate(model, data, device, length):
     model.eval()
     report = {}
-    for kind in KINDS:
+    for kind in getattr(data, "kinds", KINDS):
         losses, loads = [], []
         for i in range(4):
             x, y = data.batch("valid", 4, length, 4510 + i, device, kind=kind)
@@ -110,6 +142,8 @@ def train(c, data, out, *, device, batch, length, steps, seed=1729, lr=0.0006,
                     lr=lr, sft_from=str(sft_from) if sft_from else None)
     if isinstance(data, PackedCorpus):
         settings.update(corpus=data.identity, offset=data.offset, main=data.main)
+    if isinstance(data, RowCorpus):
+        settings.update(mix=data.mix)
     checkpoint = out / "latest.pt"
     start, log, elapsed, supervised = 0, [], 0., 0
     timed, timed_steps = 0., 0

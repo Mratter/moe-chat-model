@@ -110,17 +110,18 @@ def reference(key, device):
 
 
 @torch.inference_mode()
-def run(key, device):
-    from chat import load, reply
+def run(key, device, weights=None, tag=None):
+    from chat import final, load, reply
 
     project = key == "project"
-    model, tok = load() if project else reference(key, device)
+    model, tok = load(weights) if project else reference(key, device)
     if project:
-        with open("work/final-weights.pt", "rb") as weights:
-            revision = hashlib.file_digest(weights, "sha256").hexdigest()
+        with open(weights or final()["weights"], "rb") as f:
+            revision = hashlib.file_digest(f, "sha256").hexdigest()
+        key = tag or "project"
     else:
         revision = MODELS[key][1]
-    if key in ("project", "smol-base", "gpt2"):
+    if project or key in ("smol-base", "gpt2"):
         target = RESULTS / f"bpb-{key}.json"
         if target.exists():
             if json.loads(target.read_text())["revision"] != revision:
@@ -215,7 +216,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("key", choices=[*MODELS, "project"], nargs="+")
     p.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    p.add_argument("--weights", help="project only: another fine-tune's inference file")
+    p.add_argument("--tag", help="project only: result name, for example project-sft2")
     args = p.parse_args()
     torch.set_num_threads(2)
     for key in args.key:
-        run(key, args.device)
+        run(key, args.device, args.weights, args.tag)

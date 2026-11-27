@@ -12,6 +12,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
+from check import final
+
 RESULTS = Path("results/eval")
 PROMPTS = Path("eval/conversations.tsv")
 DB = Path("work/judging.sqlite")
@@ -45,7 +47,7 @@ def comparisons(db, rater):
         return None, {"done": len(done), "total": len(prompts) * len(REFS)}
     digest, i, ref = min(pairs)
     texts = []
-    for key in ("project", ref):
+    for key in (final()["tag"], ref):
         rows = json.loads((RESULTS / f"replies-{key}.json").read_text(encoding="utf8"))
         if (
             len(rows["replies"]) != len(prompts)

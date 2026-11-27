@@ -7,14 +7,15 @@ from pathlib import Path
 import torch
 from tokenizers import Tokenizer
 
+from check import final
 from model import Config, Decoder
 from prepare import END, USER, ASSISTANT, SPECIAL
 
 
-def load():
+def load(weights=None):
     config = Config(**json.loads(Path("results/sizing.json").read_text())["config"])
     model = Decoder(config)
-    model.load_state_dict(torch.load("work/final-weights.pt", map_location="cpu", weights_only=True))
+    model.load_state_dict(torch.load(weights or final()["weights"], map_location="cpu", weights_only=True))
     return model.eval(), Tokenizer.from_file("tokenizer-v2.json")
 
 
@@ -43,9 +44,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--message")
     parser.add_argument("--seed", type=int, default=1729)
+    parser.add_argument("--weights", help="defaults to the kept fine-tune in results/final.json")
     args = parser.parse_args()
     torch.set_num_threads(2)
-    model, tok = load()
+    model, tok = load(args.weights)
     history = []
     while True:
         try:

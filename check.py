@@ -12,6 +12,14 @@ LEDGER = ROOT.parent / "_orchestrator" / "modal-ledger.csv"
 FROZEN = "22ea58ce37dd62729aff0ea5e64b0cf3c39a26e5a765e8a15c13e7fabf2b9a2e"
 
 
+def final():
+    """The kept fine-tune. compare.py writes results/final.json; before that it is the first fine-tune."""
+    path = ROOT / "results/final.json"
+    if path.exists():
+        return json.loads(path.read_text())
+    return {"tag": "project", "weights": "work/final-weights.pt", "receipt": "results/sft.json"}
+
+
 def check():
     raw = (ROOT / "eval/conversations.tsv").read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
@@ -104,7 +112,9 @@ def check():
             assert r["prompts_sha256"] == digest and all(
                 row["prompt"] == i and row["seed"] == 1729+i for i,row in enumerate(r["replies"],1))
             report["replies"][r["model"]] = len(r["replies"])
-        report["ready_blind_pairs"] = sum(min(report["replies"].get("project",0), report["replies"].get(k,0))
+        kept = final()
+        report["kept_fine_tune"] = kept
+        report["ready_blind_pairs"] = sum(min(report["replies"].get(kept["tag"],0), report["replies"].get(k,0))
                                           for k in ("dialogpt","smol-instruct","qwen"))
         votes = ROOT / "work/judging.sqlite"
         report["human_votes"] = 0
@@ -113,7 +123,7 @@ def check():
             with sqlite3.connect(votes.as_uri()+"?mode=ro", uri=True) as db:
                 report["human_votes"] = db.execute("select count(*) from votes").fetchone()[0]
         for key, path, receipt, field in (
-            ("weights", ROOT/"work/final-weights.pt", ROOT/"results/sft.json", "inference"),
+            ("weights", ROOT/kept["weights"], ROOT/kept["receipt"], "inference"),
             ("onnx", ROOT/"work/site/model.onnx", ROOT/"results/onnx.json", "sha256")):
             if path.exists() and receipt.exists():
                 with path.open("rb") as f:

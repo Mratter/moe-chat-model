@@ -65,9 +65,43 @@ def pilot(data, out):
     return runs
 
 
+def sft2():
+    """Deviation D1: fine-tune the pretrained master again on turn-aligned rows (drift.build)."""
+    from drift import PLAN2
+    from train import RowCorpus, evaluate
+
+    rows = VOLUME / "sft2/data"
+    raw = (rows / "manifest.json").read_bytes()
+    for name, digest in json.loads(raw)["files"].items():
+        with (rows / name).open("rb") as f:
+            if hashlib.file_digest(f, "sha256").hexdigest() != digest:
+                raise ValueError(f"Damaged row file: {name}")
+    plan = json.loads(Path("/tmp/sizing.json").read_text())
+    data = RowCorpus(VOLUME / "work/data", rows, hashlib.sha256(raw).hexdigest(), PLAN2["mix"])
+    c = Config(**plan["config"])
+    out = VOLUME / "sft2"
+    details = {"rows": data.identity, "plan": PLAN2, "device": torch.cuda.get_device_name(),
+               "torch": str(torch.__version__), "parents": {}}
+    # The same validation readout for the starting point and for the first fine-tune.
+    for name, path in (("pretrained", VOLUME / "pretrain/weights.pt"), ("sft1", VOLUME / "sft/weights.pt")):
+        model = Decoder(c).cuda()
+        model.load_state_dict(torch.load(path, map_location="cuda", weights_only=True))
+        details["parents"][name] = evaluate(model, data, "cuda", plan["length"])
+        del model
+    details["training"] = train(c, data, out, batch=plan["batch"], length=plan["length"], steps=PLAN2["steps"],
+                                lr=PLAN2["lr"], sft_from=VOLUME / "pretrain/weights.pt", device="cuda", commit=commit)
+    with (out / "weights.pt").open("rb") as f:
+        details["weights_sha256"] = hashlib.file_digest(f, "sha256").hexdigest()
+    details["inference"] = inference_copy(out, c, data)
+    (out / "report.json").write_text(json.dumps(details, indent=2) + "\n")
+    commit()
+
+
 def worker(stage, suffix):
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
+    if stage == "sft2":
+        return sft2()
     data_dir = VOLUME / "work/data"
     manifest_path = VOLUME / "data.json"
     manifest = json.loads(manifest_path.read_text())
