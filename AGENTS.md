@@ -54,11 +54,21 @@ may do the BPE training, or reuse the owner's TinyLM tokenizer code.
 Not allowed: pretrained weights of any kind, including embeddings, and training against
 another model's outputs or logits at training time.
 
-Public datasets are fine, including synthetic conversation datasets. Record each one's
-source, licence and size in `DATA.md`, and tag every training example with its kind
-(conversation, general or encyclopedic text, instructions and questions, stories) so
-router specialisation can be measured. The mix is yours to choose; conversation is the
-priority.
+Public datasets are fine, **including published synthetic conversation and instruction
+datasets that other people generated with large models**. Using such a dataset is not
+the banned practice. What is banned is querying another model during this project to
+produce data or targets. Record each dataset's source, licence and size in `DATA.md`, and
+tag every training example with its kind (conversation, general or encyclopedic text,
+instructions and questions, stories) so router specialisation can be measured. The mix is
+yours to choose; conversation is the priority.
+
+**The data has to match the model and the budget.** A model of 50M to 150M parameters
+needs on the order of a billion or more tokens of general text before it generalises; a
+few million tokens are simply memorised, however the budget is spent. Plan for a large
+public corpus of general text (web or encyclopedic, streamed and tokenized on Modal into
+a Volume rather than downloaded to this PC), and for conversation and instruction data in
+the tens to hundreds of millions of tokens. Size the token budget from the measured
+throughput, then make sure the corpus is larger than what one pass will consume.
 
 Record every dependency and what it is used for in `DEPENDENCIES.md`.
 
@@ -66,8 +76,7 @@ Record every dependency and what it is used for in `DEPENDENCIES.md`.
 
 This is the binding constraint, so plan around it.
 
-- Modal: a hard cap of **$7 for this project** (the orchestrator may raise it to $10
-  later; do not assume so). The login is saved; invoke Modal as
+- Modal: a hard cap of **$10 for this project** (raised from $7 on 27 November 2026). The login is saved; invoke Modal as
   `uv run --with modal python -m modal ...`. Look up Modal's current prices. Every Modal
   function has a timeout. Checkpoint to a Modal Volume often enough that a preempted or
   timed-out run loses little, and make every run resumable. Before a run, append a row
@@ -77,7 +86,9 @@ This is the binding constraint, so plan around it.
 - Local: one RTX 3050 with 8 GB, shared with other projects. Good for tests, small
   ablations and long cheap runs when it is free. Check free GPU memory first.
 - **Measure before you spend.** Run a pilot of a few minutes to measure tokens per second
-  for candidate configurations on the GPU you intend to use. Choose the model size and
+  for candidate configurations. Measure at least three GPU types and compare tokens per
+  dollar, not tokens per second or price per hour: the cheapest GPU per hour is often not
+  the cheapest per token. Choose the model size and
   the token budget from those measurements, write the plan and its expected cost in
   `PROTOCOL.md`, and only then start the main run. Look up current practice for training
   small language models quickly rather than relying on defaults, and measure what each

@@ -1,0 +1,18 @@
+{
+  "stage": "pilot",
+  "app_id": "ap-0oJDuG6JrhxQKgFooKg7a1",
+  "purpose": "pilot-09c82fb902",
+  "reserved_usd": "0.27",
+  "hard_timeout_s": 560,
+  "rates": {
+    "cpu_hour_cost_sandbox": "0.141900",
+    "mem_gib_hour_cost_sandbox": "0.024000",
+    "gpu_hour_cost_l4": "0.80000",
+    "egress_gib_cost": "0.04000"
+  },
+  "outcome": "interrupted before sandbox id recorded",
+  "app_state": "stopped",
+  "stopped_at": "2026-11-27T19:56:53Z",
+  "billing": "no provider rows yet; reservation retained",
+  "provider_rows": []
+}

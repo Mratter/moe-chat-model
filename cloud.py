@@ -1,4 +1,5 @@
 """Launch one bounded private job. Invoke via uv run --with modal python -m modal run cloud.py."""
+import asyncio
 import csv
 import hashlib
 import json
@@ -19,7 +20,7 @@ volume = modal.Volume.from_name("chat-moe-training-v1", create_if_missing=True, 
 IMAGE = "docker.io/pytorch/pytorch@sha256:28fb54912f51b59d80f696da9e551ac1da601ce761195f5ff8dd59dccdcd1516"
 LEDGER = Path("../_orchestrator/modal-ledger.csv")
 REPORTS = Path("results/modal")
-LIMITS = {"data": 360, "pilot": 560}
+LIMITS = {"data": 360, "pilot": 560, "ablation": 900, "pretrain": 3600, "sft": 600}
 
 
 def cli(*args):
@@ -84,15 +85,20 @@ def run(stage: str):
         sb = None
         before = time.time()
         try:
-            sb = modal.Sandbox.create("sleep", str(seconds), app=app,
+            create = modal.Sandbox.create.aio("sleep", str(seconds), app=app,
                 name="chat-moe-" + stage, image=modal.Image.from_registry(IMAGE if gpu else "python:3.12-slim"),
                 gpu=gpu, cpu=(.125, 1), memory=(256, memory * 1024), volumes={"/vol": volume},
                 timeout=seconds, block_network=bool(gpu), env={"OMP_NUM_THREADS": "2", "RAYON_NUM_THREADS": "2",
                 "OPENBLAS_NUM_THREADS": "1", "PYTHONUNBUFFERED": "1"})
+            async def start():
+                return await asyncio.wait_for(create, timeout=180)
+            sb = asyncio.run(start())
             rec["sandbox_id"] = sb.object_id
             save(rec, path)
             sb.wait_until_ready(timeout=180)
             files = ["prepare.py", "results/data.json"] if not gpu else ["model.py", "train.py", "worker.py"]
+            if stage in ("ablation", "pretrain", "sft"):
+                files.append("results/sizing.json")
             if not gpu:
                 frozen = {hashlib.sha256(s.strip().casefold().encode()).hexdigest()
                           for line in Path("eval/conversations.tsv").read_text().splitlines() for s in line.split("\t")}
