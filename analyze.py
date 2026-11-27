@@ -58,6 +58,17 @@ def main():
             report[stage + "_router"] = router(json.loads(path.read_text())["training"]["valid"])
     with LEDGER.open(encoding="utf-8-sig", newline="") as f:
         rows = [r for r in csv.DictReader(f) if r["project"] == "chat-moe" and r["status"] == "actual"]
+    report["pilot_all_in"] = {}
+    for path in Path("results/modal").glob("pilot-*.json"):
+        receipt = json.loads(path.read_text())
+        if receipt.get("outcome") != "completed" or receipt.get("protocol") != 2:
+            continue
+        gpu = receipt["gpu"]
+        cells = json.loads(Path(f"results/pilot-{gpu}.json").read_text())["runs"]
+        tokens = sum(cell["tokens"] for cell in cells.values())
+        usd = sum(Decimal(r["usd_estimate"]) for r in rows if r["purpose"] == receipt["purpose"])
+        report["pilot_all_in"][gpu] = dict(tokens=tokens, usd=str(usd),
+             tokens_per_dollar=tokens/float(usd) if usd else None)
     main_rows = [r for r in rows if r["purpose"].split("-")[0] in ("pretrain", "sft")]
     report["metered_main_usd"] = str(sum((Decimal(r["usd_estimate"]) for r in main_rows), Decimal(0)))
     report["metered_main_gpu_hours"] = str(sum((Decimal(r["seconds"]) for r in main_rows), Decimal(0)) / 3600)

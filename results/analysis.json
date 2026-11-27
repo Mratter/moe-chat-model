@@ -276,7 +276,24 @@
       ]
     }
   ],
+  "pilot_all_in": {
+    "A100": {
+      "tokens": 1572864,
+      "usd": "0.02382799",
+      "tokens_per_dollar": 66009092.667908624
+    },
+    "H100": {
+      "tokens": 1572864,
+      "usd": "0.24455071",
+      "tokens_per_dollar": 6431647.652955086
+    },
+    "L40S": {
+      "tokens": 1572864,
+      "usd": "0.02219121",
+      "tokens_per_dollar": 70877793.50472552
+    }
+  },
   "metered_main_usd": "0",
   "metered_main_gpu_hours": "0",
-  "metered_project_usd": "0.55517957"
+  "metered_project_usd": "0.76297228"
 }

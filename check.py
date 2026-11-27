@@ -66,11 +66,19 @@ def check():
         second = [window(i,caps,sft=True,offset=offset,main=True) for i in range(500)]
         assert set(first).isdisjoint(second)
         if (ROOT / "results/sizing.json").exists():
-            from size_run import authorize
+            from size_run import authorize, coverage
             plan = json.loads((ROOT / "results/sizing.json").read_text())
             report["coverage"] = authorize("pretrain", plan["gpu"])["main_fraction_by_kind"]
             report["pilot_choice"] = plan["chosen"]
             report["chosen_tokens_per_dollar"] = plan["pilot"][plan["chosen"]]["tokens_per_dollar"]
+            bad = {**plan, "steps": {**plan["steps"], "sft": plan["steps"]["sft"] * 10}}
+            for corpus, request in ((data, plan), (v2, bad)):
+                try:
+                    coverage(corpus, request)
+                except ValueError:
+                    continue
+                raise AssertionError("Paid-run guard accepted an ineligible corpus or repeated windows")
+            report["rejected_v1_and_oversized_sft"] = True
         for name in ("ablation", "pretrain", "sft"):
             path = ROOT / f"results/{name}.json"
             if path.exists():

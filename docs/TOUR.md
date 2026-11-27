@@ -28,6 +28,8 @@ Each update predicts the next token at many positions, backpropagates the langua
 
 M3 changed GPU type, architecture and batch size. All trials used the same sampler, context, warmup exclusion and held-out windows. On the A100 the four-expert batch-48 cell processed about 3.08 times as many tokens per second as batch 16. The eight-expert architecture did less feed-forward work per token and dispatched more, smaller expert batches. It ran slower in this pilot. Batching improvements and the choice of hardware have measurements. The learning-rate schedule and auxiliary coefficients were held fixed. This experiment cannot estimate their individual effects. [Pilot and sizing results](../results/sizing.json)
 
+Including cold start and all four trial cells, Modal billed about 66.0 million tokens per dollar on A100, 70.9 million on L40S and 6.4 million on H100. L40S was cheaper for this short mixed workload. The preregistered choice for sustained batch-48 training used steady-state rates, where A100 led. The final model’s ledger reports the realized cost. [Metered comparison](../results/analysis.json)
+
 ## How to read the measurements
 
 The ablation uses three fresh models trained on exactly the same windows. One dense model matches the MoE’s active parameter count and the other matches its total count. For a bias-free two-matrix expert, one extra hidden unit adds two times the block width in weights. Adding half the expert count to each dense hidden width accounts for the router matrix. Matching parameters does not equalize kernel launches or memory traffic. Throughput measures the combined effect.
@@ -37,6 +39,10 @@ The per-kind routing tables count the expert chosen by each token at each layer.
 For bits per byte, evaluate.py reads the same WikiText-2 raw-test Parquet file for every system. It joins rows with newlines and splits at top-level article titles. An initial boundary ID provides context for the first token of each document. It scores every content token once with maximum context 128 and stride 64. It checks that decoding the content IDs yields exactly the original string. The sum of negative log likelihoods in nats is divided by ln(2) and the number of UTF-8 bytes. Lower values mean the model assigned higher probability to those bytes. The short common context and text serialization are part of the result. [Evaluation implementation](../evaluate.py)
 
 The blind page gives each rater a repeatable randomized pair order and randomized sides. The server holds the source key. The database records one vote per rater, prompt and reference. Ties count as half. The report averages votes within each prompt and gives observed prompts equal weight. Its 95% percentile interval resamples prompt groups together. It is conditional on the recruited readers. The interface can be resumed under the same rater name. [Judging implementation](../judge.py)
+
+## Running the trained weights
+
+The CLI evaluates only the expert selected by each token. For the browser, the exporter computes all expert outputs and masks off the unselected ones. This costs extra arithmetic and avoids requiring a browser backend to implement data-dependent scatter shapes. The ONNX input is one variable-length sequence of int64 token IDs. Its output is the final position’s vocabulary logits. Sampling and the conversation history live outside the graph. The export check compares these logits directly to the original sparsely dispatched PyTorch decoder at several input lengths. [ONNX exporter](../export.py), [browser chat](../web/index.html)
 
 ## Questions an interviewer might ask
 
