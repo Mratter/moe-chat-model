@@ -14,5 +14,7 @@
     "egress_gib_cost": "0.04000"
   },
   "hard_timeout_s": 608,
-  "reserved_usd": "0.62"
+  "reserved_usd": "0.62",
+  "outcome": "interrupted",
+  "controller_seconds_including_startup": 400
 }
