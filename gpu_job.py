@@ -14,6 +14,9 @@ budget_seconds = int(os.environ["CHAT_MOE_TIMEOUT"])
 app = modal.App("chat-moe-" + purpose)
 evaluation = stage == "references"
 measuring = stage == "drift"  # CPU only; downloads two SmolTalk files inside Modal
+# CPU only: score a fine-tune kept on the Volume so only its replies and score cross the metered link.
+replying = stage == "replies"
+run = os.environ.get("CHAT_MOE_RUN", "sft2")
 volume = modal.Volume.from_name(
     "chat-moe-evaluation" if evaluation else "chat-moe-training-v2", version=2, create_if_missing=evaluation
 )
@@ -36,6 +39,13 @@ elif measuring:
     files = ("drift.py", "sampling.py", "eval/conversations.tsv", "results/sft.json")
     if Path("results/drift.json").exists():
         files += ("results/drift.json",)
+elif replying:
+    image = modal.Image.debian_slim(python_version="3.12").uv_pip_install(
+        "numpy==2.2.6", "pyarrow==20.0.0", "tokenizers==0.22.2", "huggingface-hub==1.33.0",
+        index_url="https://pypi.org/simple",
+    ).uv_pip_install("torch==2.7.1", index_url="https://download.pytorch.org/whl/cpu")
+    files = ("evaluate.py", "references.py", "chat.py", "check.py", "model.py", "prepare.py", "drift.py",
+             "eval/conversations.tsv", "tokenizer-v2.json", "results/sizing.json")
 else:
     files = ("train.py", "model.py", "worker.py", "size_run.py", "sampling.py", "drift.py")
 for name in files:
@@ -45,7 +55,7 @@ for name in files:
 @app.function(
     image=image,
     gpu=None if gpu == "CPU" else gpu,
-    cpu=2.0 if measuring else (0.125, 1),
+    cpu=2.0 if measuring or replying else (0.125, 1),
     memory=(512, 6144),
     volumes={"/vol": volume},
     timeout=budget_seconds,
@@ -55,7 +65,7 @@ for name in files:
     max_containers=1,
     serialized=True,
     include_source=False,
-    block_network=not (evaluation or measuring),
+    block_network=not (evaluation or measuring or replying),
 )
 def execute(stage, gpu, sizing, expires):
     import sys
@@ -77,6 +87,22 @@ def execute(stage, gpu, sizing, expires):
             run(key, "cuda")
             print(key, "saved", flush=True)
             volume.commit()
+        return {p.name: json.loads(p.read_text()) for p in Path("results/eval").glob("*.json")}
+    if stage == "replies":
+        import shutil
+
+        import torch
+
+        work = Path("/tmp/eval")
+        (work / "results").mkdir(parents=True, exist_ok=True)
+        shutil.copyfile("/root/code/sizing.json", work / "results/sizing.json")
+        shutil.copyfile("/root/code/tokenizer-v2.json", work / "tokenizer-v2.json")
+        os.chdir(work)
+        torch.set_num_threads(2)
+        from evaluate import run as evaluate
+
+        tag = "project-" + sizing
+        evaluate("project", "cpu", f"/vol/{sizing}/inference-fp16.pt", tag)
         return {p.name: json.loads(p.read_text()) for p in Path("results/eval").glob("*.json")}
     if stage == "drift":
         from drift import cloud
@@ -108,7 +134,15 @@ def main():
     if stage not in ("pilot", "references", "drift"):
         authorize("sft" if stage == "sft2" else stage, gpu)
         plan = json.loads(PLAN.read_text())
+    if stage == "replies":
+        plan = run
     result = execute.remote(stage, gpu, plan, time.time() + budget_seconds + 180)
+    if stage == "replies":
+        for name, obj in result.items():
+            if name not in (f"bpb-project-{run}.json", f"replies-project-{run}.json"):
+                raise ValueError("Unexpected evaluation file")
+            save(obj, Path("results/eval") / name)
+        return
     if stage == "references":
         target = Path("results/eval")
         target.mkdir(parents=True, exist_ok=True)
