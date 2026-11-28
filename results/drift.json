@@ -1,0 +1,231 @@
+{
+  "reconstruction": {
+    "conversation_tokens": 61263595,
+    "packed_conversation_tokens": 61263595,
+    "identical_to_packed_stream": true,
+    "questions_tokens": 24432413,
+    "packed_questions_tokens": 24432413
+  },
+  "sources": {
+    "everyday_conversations": {
+      "examples": 1995,
+      "tokens": 388811,
+      "assistant_tokens": 255925,
+      "excluded": 14,
+      "exchanges_median": 4,
+      "reply_tokens": {
+        "median": 34,
+        "p90": 53.0,
+        "mean": 31.72279759621532
+      },
+      "user_tokens": {
+        "median": 15,
+        "p90": 24.0
+      },
+      "replies": 7821,
+      "reply_lexicon_rates": {
+        "business_or_planning": 0.06380258278992457,
+        "code": 0.004091548395345864,
+        "markdown_list": 0.0
+      },
+      "category_share_of_assistant_tokens": {
+        "none": 1.0
+      },
+      "category_examples": {
+        "none": 1995
+      }
+    },
+    "magpie_shard0_conversation": {
+      "examples": 36416,
+      "tokens": 60874784,
+      "assistant_tokens": 51802571,
+      "excluded": 227,
+      "exchanges_median": 3.0,
+      "reply_tokens": {
+        "median": 462.0,
+        "p90": 715.0,
+        "mean": 473.17409014352666
+      },
+      "user_tokens": {
+        "median": 31.0,
+        "p90": 166.0
+      },
+      "replies": 109248,
+      "reply_lexicon_rates": {
+        "business_or_planning": 0.4042087727006444,
+        "code": 0.20677724077328646,
+        "markdown_list": 0.2238210310486233
+      },
+      "category_share_of_assistant_tokens": {
+        "coding": 0.17670648045634646,
+        "creative-writing": 0.14170980046530895,
+        "math": 0.13542798869963424,
+        "data-analysis": 0.09241877203353478,
+        "editing": 0.07990999134000511,
+        "brainstorming": 0.07926954050214997,
+        "reasoning": 0.07611073975459635,
+        "role-playing": 0.07501880553380257,
+        "planning": 0.07464168139453928,
+        "advice-seeking": 0.04639306415891983,
+        "information-seeking": 0.022393135661162456
+      },
+      "category_examples": {
+        "coding": 5512,
+        "math": 4829,
+        "creative-writing": 4351,
+        "data-analysis": 3882,
+        "editing": 3573,
+        "reasoning": 3359,
+        "role-playing": 3342,
+        "brainstorming": 2407,
+        "planning": 2344,
+        "advice-seeking": 1810,
+        "information-seeking": 1007
+      }
+    },
+    "magpie_shard1_first_exchange": {
+      "examples": 48394,
+      "tokens": 24432413,
+      "assistant_tokens": 20195008,
+      "excluded": 128,
+      "exchanges_median": 1.0,
+      "reply_tokens": {
+        "median": 403.0,
+        "p90": 632.0,
+        "mean": 416.3039633012357
+      },
+      "user_tokens": {
+        "median": 49.0,
+        "p90": 182.0
+      },
+      "replies": 48394,
+      "reply_lexicon_rates": {
+        "business_or_planning": 0.39236268958961856,
+        "code": 0.2048394429061454,
+        "markdown_list": 0.13848824234409224
+      },
+      "category_share_of_assistant_tokens": {
+        "coding": 0.16677680939764916,
+        "math": 0.14486416643162509,
+        "creative-writing": 0.1404588698355554,
+        "data-analysis": 0.08866626841643242,
+        "reasoning": 0.08149959633588658,
+        "editing": 0.08049528873670167,
+        "brainstorming": 0.08041110951775805,
+        "planning": 0.0790423059005473,
+        "role-playing": 0.0710326532180626,
+        "advice-seeking": 0.045178788738286214,
+        "information-seeking": 0.02157414347149553
+      },
+      "category_examples": {
+        "coding": 7382,
+        "math": 6227,
+        "creative-writing": 5654,
+        "data-analysis": 5286,
+        "editing": 4716,
+        "role-playing": 4522,
+        "reasoning": 4465,
+        "brainstorming": 3196,
+        "planning": 3157,
+        "advice-seeking": 2405,
+        "information-seeking": 1384
+      }
+    }
+  },
+  "sft1_windows": {
+    "counts": {
+      "conversation_windows": 403634,
+      "conversation_targets": 43912474,
+      "conversation_targets_without_user_turn_in_view": 41009837,
+      "conversation_windows_starting_inside_reply": 343106,
+      "everyday_targets": 215739,
+      "questions_windows": 71230,
+      "questions_targets": 7544116,
+      "questions_targets_without_user_turn_in_view": 7130245,
+      "questions_windows_starting_inside_reply": 58772
+    },
+    "supervised_targets": 51456590,
+    "share_everyday": 0.004192640825985554,
+    "share_magpie_conversation": 0.8491960893638696,
+    "share_magpie_first_exchange": 0.14661126981014483,
+    "share_without_user_turn_in_view": 0.9355474585470976
+  },
+  "sft2_rows": {
+    "length": 128,
+    "short": 48,
+    "skipped": {
+      "everyday_replies_too_long": 2,
+      "everyday_frozen": 14,
+      "magpie_long_user_turn": 34687,
+      "magpie_no_short_sentence": 7361,
+      "magpie_frozen": 169
+    },
+    "categories": [
+      "math",
+      "brainstorming",
+      "creative-writing",
+      "reasoning",
+      "information-seeking",
+      "data-analysis",
+      "role-playing",
+      "planning",
+      "advice-seeking",
+      "coding",
+      "editing"
+    ],
+    "files": {
+      "train-everyday.tokens.npy": "a62d4110a2c37557097c1e5b596febbb69fc4b62e652c441e56792b47f1bf9a2",
+      "train-everyday.mask.npy": "7e7e3f7a8ca5f39b8b225c5744f97090819fcbc630fbe7632f4f68d41ee444fb",
+      "train-magpie.tokens.npy": "9879d0304d768ee964521c45b2efa31c191b07a3e99c2a3b69ed75aa2ff6f6f9",
+      "train-magpie.mask.npy": "37ad5fe90d3a1f9f496a91498eb82a14e15ab952c9a8899f640917fc49cb0e52",
+      "train-magpie.category.npy": "948890fd2a776911cbb7024369aba76e6ce28d7fefe2af5b037ff4604922b1d2",
+      "valid-magpie.tokens.npy": "4148121f541109b1480cc74ac730a5c3ef34972aacd6dd495171609556f0ab8a",
+      "valid-magpie.mask.npy": "aaf70454770ee34cd33dc7b770e7a7a9b76c10ef9be286c02323ec68f0287589",
+      "valid-magpie.category.npy": "6d92efa2041ed53f6c18b269a91272f8c1ddd0f03b082c7e254738c36adea928"
+    },
+    "rows": {
+      "train-everyday": {
+        "rows": 7819,
+        "supervised_tokens": 255691,
+        "median_reply_tokens": 35.0,
+        "by_category": null
+      },
+      "train-magpie": {
+        "rows": 25766,
+        "supervised_tokens": 903440,
+        "median_reply_tokens": 36.0,
+        "by_category": {
+          "math": 5461,
+          "creative-writing": 4208,
+          "brainstorming": 2917,
+          "role-playing": 2638,
+          "reasoning": 2471,
+          "data-analysis": 2380,
+          "information-seeking": 1533,
+          "planning": 1497,
+          "coding": 1132,
+          "advice-seeking": 1037,
+          "editing": 492
+        }
+      },
+      "valid-magpie": {
+        "rows": 273,
+        "supervised_tokens": 9518,
+        "median_reply_tokens": 36.0,
+        "by_category": {
+          "math": 58,
+          "creative-writing": 47,
+          "brainstorming": 34,
+          "role-playing": 27,
+          "data-analysis": 22,
+          "reasoning": 21,
+          "information-seeking": 17,
+          "planning": 16,
+          "advice-seeking": 14,
+          "coding": 9,
+          "editing": 8
+        }
+      }
+    }
+  }
+}
