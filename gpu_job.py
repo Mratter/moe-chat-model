@@ -131,7 +131,7 @@ def main():
     from size_run import PLAN, authorize
 
     plan = None
-    if stage not in ("pilot", "references", "drift"):
+    if stage not in ("pilot", "references", "drift", "replies"):
         authorize("sft" if stage == "sft2" else stage, gpu)
         plan = json.loads(PLAN.read_text())
     if stage == "replies":
