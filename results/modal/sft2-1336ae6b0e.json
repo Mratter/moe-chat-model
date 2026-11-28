@@ -1,0 +1,20 @@
+{
+  "stage": "sft2",
+  "purpose": "sft2-1336ae6b0e",
+  "app_id": "ap-OaIuIxZcC43CQGTlLCkevO",
+  "protocol": 2,
+  "gpu": "A100",
+  "backend": "Function",
+  "cores": 1,
+  "memory_gib": 6,
+  "rates": {
+    "gpu_hour_cost_a100_40gb": "2.10000",
+    "cpu_hour_cost": "0.04730",
+    "mem_gib_hour_cost": "0.00800",
+    "egress_gib_cost": "0.04000"
+  },
+  "hard_timeout_s": 485,
+  "reserved_usd": "0.55",
+  "outcome": "completed",
+  "controller_seconds_including_startup": 93
+}
