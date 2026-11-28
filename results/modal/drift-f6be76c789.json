@@ -1,0 +1,19 @@
+{
+  "stage": "drift",
+  "purpose": "drift-f6be76c789",
+  "app_id": "ap-5UVauDJ9f75SfIKK2qM9Cj",
+  "protocol": 2,
+  "gpu": "CPU",
+  "backend": "Function",
+  "cores": 2,
+  "memory_gib": 6,
+  "rates": {
+    "cpu_hour_cost": "0.04730",
+    "mem_gib_hour_cost": "0.00800",
+    "egress_gib_cost": "0.04000"
+  },
+  "hard_timeout_s": 1800,
+  "reserved_usd": "0.19",
+  "outcome": "completed",
+  "controller_seconds_including_startup": 427
+}

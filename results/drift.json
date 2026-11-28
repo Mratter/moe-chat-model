@@ -156,74 +156,62 @@
     "skipped": {
       "everyday_replies_too_long": 2,
       "everyday_frozen": 14,
-      "magpie_long_user_turn": 34687,
-      "magpie_no_short_sentence": 7361,
+      "magpie_other_category": 50073,
+      "magpie_long_user_turn": 6735,
+      "magpie_no_short_sentence": 1472,
       "magpie_frozen": 169
     },
     "categories": [
-      "math",
       "brainstorming",
       "creative-writing",
-      "reasoning",
       "information-seeking",
-      "data-analysis",
-      "role-playing",
-      "planning",
-      "advice-seeking",
-      "coding",
-      "editing"
+      "advice-seeking"
     ],
     "files": {
-      "train-everyday.tokens.npy": "a62d4110a2c37557097c1e5b596febbb69fc4b62e652c441e56792b47f1bf9a2",
-      "train-everyday.mask.npy": "7e7e3f7a8ca5f39b8b225c5744f97090819fcbc630fbe7632f4f68d41ee444fb",
-      "train-magpie.tokens.npy": "9879d0304d768ee964521c45b2efa31c191b07a3e99c2a3b69ed75aa2ff6f6f9",
-      "train-magpie.mask.npy": "37ad5fe90d3a1f9f496a91498eb82a14e15ab952c9a8899f640917fc49cb0e52",
-      "train-magpie.category.npy": "948890fd2a776911cbb7024369aba76e6ce28d7fefe2af5b037ff4604922b1d2",
-      "valid-magpie.tokens.npy": "4148121f541109b1480cc74ac730a5c3ef34972aacd6dd495171609556f0ab8a",
-      "valid-magpie.mask.npy": "aaf70454770ee34cd33dc7b770e7a7a9b76c10ef9be286c02323ec68f0287589",
-      "valid-magpie.category.npy": "6d92efa2041ed53f6c18b269a91272f8c1ddd0f03b082c7e254738c36adea928"
+      "train-everyday.tokens.npy": "4f9f46ca9bd492a8d61277093fbe17b03fc57dcc1d1dd7c5f62e27f48b17a93b",
+      "train-everyday.mask.npy": "16f8f682e8c567f4564bfbb19bbf3995673d2f78b094ca19b5f25a07fa7e024e",
+      "valid-everyday.tokens.npy": "0f5952eddf934af4a26bbe2baca98a1d235546c1f0abaf1358b634881608fc06",
+      "valid-everyday.mask.npy": "d860c32d75ac09d9d1be54654bff3307d96b8191aaa1a63f1f3be1cc42fe43cc",
+      "train-magpie.tokens.npy": "f669b633bb50ffdd4f954a8eb91c6334dd50176734ecfbbbef1b9ab8b9305a15",
+      "train-magpie.mask.npy": "3b04ad10d4fa89c3bd019be990bfdd5561ee69e8e7de3c71ee73da8ebe203124",
+      "train-magpie.category.npy": "5815759ef519a4d0a13878e41b79abd8caa9f557dcc9d8cab9bdb5d9afa8b127",
+      "valid-magpie.tokens.npy": "009164ed87da08f4cbc119dec6ebf04b4d06c93fbdffc943d8b4d1edd2e2dceb",
+      "valid-magpie.mask.npy": "84482fd47ee44747d4b1e1d1f09f1e755fa8fb216d3b59484226c10a603adfba",
+      "valid-magpie.category.npy": "cc7ddc1b52b4a4690510505105430488d545c9100363ba392bef3137228c7378"
     },
     "rows": {
       "train-everyday": {
-        "rows": 7819,
-        "supervised_tokens": 255691,
+        "rows": 7413,
+        "supervised_tokens": 242342,
+        "median_reply_tokens": 35.0,
+        "by_category": null
+      },
+      "valid-everyday": {
+        "rows": 406,
+        "supervised_tokens": 13349,
         "median_reply_tokens": 35.0,
         "by_category": null
       },
       "train-magpie": {
-        "rows": 25766,
-        "supervised_tokens": 903440,
-        "median_reply_tokens": 36.0,
+        "rows": 9695,
+        "supervised_tokens": 336494,
+        "median_reply_tokens": 35.0,
         "by_category": {
-          "math": 5461,
           "creative-writing": 4208,
           "brainstorming": 2917,
-          "role-playing": 2638,
-          "reasoning": 2471,
-          "data-analysis": 2380,
           "information-seeking": 1533,
-          "planning": 1497,
-          "coding": 1132,
-          "advice-seeking": 1037,
-          "editing": 492
+          "advice-seeking": 1037
         }
       },
       "valid-magpie": {
-        "rows": 273,
-        "supervised_tokens": 9518,
-        "median_reply_tokens": 36.0,
+        "rows": 112,
+        "supervised_tokens": 3820,
+        "median_reply_tokens": 34.0,
         "by_category": {
-          "math": 58,
           "creative-writing": 47,
           "brainstorming": 34,
-          "role-playing": 27,
-          "data-analysis": 22,
-          "reasoning": 21,
           "information-seeking": 17,
-          "planning": 16,
-          "advice-seeking": 14,
-          "coding": 9,
-          "editing": 8
+          "advice-seeking": 14
         }
       }
     }
