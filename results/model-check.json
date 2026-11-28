@@ -48,10 +48,10 @@
         "aux": 0.011198965832591057
       }
     ],
-    "train_seconds": 13.235000000000582,
+    "train_seconds": 0.20300000000133878,
     "timed_steps": 8,
-    "timed_seconds": 0.08450059999449877,
-    "tokens_per_second": 12118.257149258885,
+    "timed_seconds": 0.06943299998965813,
+    "tokens_per_second": 14748.030477619031,
     "valid": {
       "conversation": {
         "ce_nats": 8.979290962219238,

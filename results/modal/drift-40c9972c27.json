@@ -15,5 +15,34 @@
   "hard_timeout_s": 1800,
   "reserved_usd": "0.19",
   "outcome": "interrupted",
-  "controller_seconds_including_startup": 1817
+  "controller_seconds_including_startup": 1817,
+  "billing": "metered",
+  "actual_usd": "0.04979963",
+  "metered_gpu_seconds": "0",
+  "provider_rows": [
+    {
+      "object_id": "ap-J7SIS5PPc2ejDhwTuCjwPk",
+      "description": "chat-moe-drift-40c9972c27",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Network Egress",
+      "cost": "0.00015404"
+    },
+    {
+      "object_id": "ap-J7SIS5PPc2ejDhwTuCjwPk",
+      "description": "chat-moe-drift-40c9972c27",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Memory",
+      "cost": "0.00200669"
+    },
+    {
+      "object_id": "ap-J7SIS5PPc2ejDhwTuCjwPk",
+      "description": "chat-moe-drift-40c9972c27",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "CPU",
+      "cost": "0.04763890"
+    }
+  ]
 }

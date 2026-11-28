@@ -21,6 +21,8 @@ The preparation worker read the following source files on Modal. Bytes count who
 | Questions | Smol-Magpie-Ultra, separate shard | 233,035,425 | 48,394 | 24,432,413 |
 | Stories | NLTK Gutenberg | 4,251,829 | 4,189 | 340,896 |
 
+Deviation D1 adds turn-aligned fine-tuning rows built on Modal by `drift.py`: all Everyday Conversations replies (7,413 training rows, 406 held out by a hash of the whole conversation) and 9,695 short first exchanges from Smol-Magpie-Ultra shard 2 (`train-00002-of-00006.parquet`, same revision and licence, not read by any earlier stage), restricted to four request categories with the reply cut to whole sentences within 48 tokens. Counts are in `results/drift.json`.
+
 The Everyday Conversations download was 946,449 bytes. Its Magpie companion was 232,402,904 bytes. [Preparation output](results/data-v2.json)
 
 ## Protocol v1

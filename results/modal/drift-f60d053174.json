@@ -15,5 +15,58 @@
   "hard_timeout_s": 1800,
   "reserved_usd": "0.19",
   "outcome": "completed",
-  "controller_seconds_including_startup": 1734
+  "controller_seconds_including_startup": 1734,
+  "billing": "metered",
+  "actual_usd": "0.04734635",
+  "metered_gpu_seconds": "0",
+  "provider_rows": [
+    {
+      "object_id": "ap-krhWbJytz4dE75VcRyGzfk",
+      "description": "chat-moe-drift-f60d053174",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "resource": "Network Egress",
+      "cost": "0.00002633"
+    },
+    {
+      "object_id": "ap-krhWbJytz4dE75VcRyGzfk",
+      "description": "chat-moe-drift-f60d053174",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "resource": "Memory",
+      "cost": "0.00044611"
+    },
+    {
+      "object_id": "ap-krhWbJytz4dE75VcRyGzfk",
+      "description": "chat-moe-drift-f60d053174",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "resource": "CPU",
+      "cost": "0.01072619"
+    },
+    {
+      "object_id": "ap-krhWbJytz4dE75VcRyGzfk",
+      "description": "chat-moe-drift-f60d053174",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Network Egress",
+      "cost": "0.00004877"
+    },
+    {
+      "object_id": "ap-krhWbJytz4dE75VcRyGzfk",
+      "description": "chat-moe-drift-f60d053174",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Memory",
+      "cost": "0.00146485"
+    },
+    {
+      "object_id": "ap-krhWbJytz4dE75VcRyGzfk",
+      "description": "chat-moe-drift-f60d053174",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "CPU",
+      "cost": "0.03463410"
+    }
+  ]
 }

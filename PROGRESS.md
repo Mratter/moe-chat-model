@@ -23,3 +23,15 @@ The owner added the bandwidth limit during pretraining on 27 November. The corpu
 The first pretraining allocation reached its 7,269-second limit. Modal billed $4.35098555. A second allocation resumed the same optimizer and sample schedule and saved step 123,831. Its receipt is `results/modal/pretrain-ba49eef6ee.json`, with a $2.35 maximum reservation and a 3,442-second timeout.
 
 Pretraining finished all 164,125 updates and 1,008,384,000 targets across the two allocations. Modal metered $5.26171896 and 2.44457 A100 GPU-hours. The full-precision master checksum is in `results/pretrain.json`. Conversational fine-tuning started with the registered per-kind offsets. Its receipt is `results/modal/sft-72953083a9.json`.
+
+## Deviation D1: everyday-conversation fine-tune (28 November)
+
+Diagnosis (`drift.py`, `results/drift.json`, `results/drift-replies.json`): Everyday Conversations supplied 0.42% of the first fine-tune's 51.5M supervised targets; Smol-Magpie-Ultra (median reply 462 tokens, mostly coding, writing, math, analysis, editing, reasoning, role-play and planning) supplied the rest. 93.6% of targets had no user turn in their 128-token window. 75% of first fine-tune replies ran to the 64-token cap.
+
+Fix: turn-aligned rows (whole earlier turns + one reply), 65% Everyday / 35% short Magpie replies, from `/pretrain/weights.pt`. `sft2` (1,500 updates) overfit (1.03 nats train vs 2.15 held out). `sft3` (600 updates) was kept by the rule registered in PROTOCOL.md before its replies were read (`compare.py`, `results/compare-sft.json`, `results/final.json`). BPB: sft1 1.806, sft2 1.874, sft3 1.689. Business/planning word-list hits on the 150 frozen prompts: 12.7% -> 4.7%; median reply 64 -> 36.5 tokens; shares a content word with the last user turn 58.7% -> 61.3%. Replies are shorter and less off-track but still mostly incoherent.
+
+Kept weights: `work/sft3-weights.pt` (121,977,861 bytes, sha256 f956b6fb..., download over 20 MB, needed for local chat and ONNX). sft2 weights stay on the Volume. ONNX (`results/onnx.json`) rebuilt from sft3 and checked against PyTorch at six lengths (max abs error 4.6e-5). CLI chat and the static page were run; the judging page serves the sft3 set with zero votes.
+
+Modal this session: $0.2245 metered (three CPU audit/build jobs, two A100 fine-tunes, two CPU scoring jobs). Remote scoring: `$env:CHAT_MOE_RUN="sft3"; rent.py replies CPU`.
+
+Next: collect human votes (`judge.py`); if more conversation quality is wanted, the data ceiling is Everyday Conversations' 7,413 replies, so a larger everyday dialogue source is the next lever.

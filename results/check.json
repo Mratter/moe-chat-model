@@ -11,13 +11,13 @@
   ],
   "resumed_weights_exact": true,
   "local_smoke_tokens": 1536,
-  "modal_rows": 23,
+  "modal_rows": 45,
   "ledger_usd_by_status": {
-    "reserved": "10.42",
-    "actual": "0.76297228"
+    "reserved": "15.66",
+    "actual": "6.49870309"
   },
-  "modal_actual_usd": "0.76297228",
-  "usd_including_open_reservations": "5.93297228",
+  "modal_actual_usd": "6.49870309",
+  "usd_including_open_reservations": "6.98870309",
   "v1_fixture_tokens": 8986761,
   "v1_fixture_examples": 51387,
   "v2_train_tokens": 1087039427,
@@ -36,6 +36,7 @@
   },
   "pilot_choice": "A100/four-b48",
   "chosen_tokens_per_dollar": 303266384.9918174,
+  "rejected_v1_and_oversized_sft": true,
   "ablation": {
     "moe": {
       "tokens": 19709952,
@@ -77,13 +78,45 @@
       }
     }
   },
+  "pretrain": {
+    "tokens": 1008384000,
+    "supervised_tokens": 1008384000,
+    "parameters": {
+      "total": 60974080,
+      "active": 23225344
+    },
+    "tokens_per_second": 132080.62976723877
+  },
+  "sft": {
+    "tokens": 60782592,
+    "supervised_tokens": 51456590,
+    "parameters": {
+      "total": 60974080,
+      "active": 23225344
+    },
+    "tokens_per_second": 174854.88557017344
+  },
   "bpb-gpt2": 1.1842895509192655,
+  "bpb-project-sft2": 1.8736084853759338,
+  "bpb-project-sft3": 1.6889627866787689,
+  "bpb-project": 1.8058499605098774,
   "bpb-smol-base": 1.0722886319831382,
   "replies": {
     "dialogpt": 150,
+    "project-sft2": 150,
+    "project-sft3": 150,
+    "project": 150,
     "qwen": 150,
     "smol-instruct": 150
   },
-  "ready_blind_pairs": 0,
-  "human_votes": 0
+  "kept_fine_tune": {
+    "tag": "project-sft3",
+    "weights": "work/sft3-weights.pt",
+    "receipt": "results/sft3.json"
+  },
+  "ready_blind_pairs": 450,
+  "human_votes": 0,
+  "weights_sha256": "f956b6fbc4efd7e596a091eb36d4a8bd9ea1ff936575bc5c2677abc5920c5f12",
+  "onnx_sha256": "07b4b84f48ba8524d70ec8b45da1bd144fdf7d3222a81fd1edb612d3edb904ef",
+  "verified_readme_samples": 20
 }
