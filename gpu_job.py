@@ -13,7 +13,7 @@ purpose = os.environ["CHAT_MOE_PURPOSE"]
 budget_seconds = int(os.environ["CHAT_MOE_TIMEOUT"])
 app = modal.App("chat-moe-" + purpose)
 evaluation = stage == "references"
-measuring = stage == "drift"  # CPU only; downloads two SmolTalk files inside Modal
+measuring = stage in ("drift", "dialogue")  # CPU only; downloads public dialogue files inside Modal
 # CPU only: score a fine-tune kept on the Volume so only its replies and score cross the metered link.
 replying = stage == "replies"
 run = os.environ.get("CHAT_MOE_RUN", "sft2")
@@ -34,9 +34,10 @@ if evaluation:
     files = ("evaluate.py", "references.py", "chat.py", "model.py", "prepare.py", "eval/conversations.tsv")
 elif measuring:
     image = modal.Image.debian_slim(python_version="3.12").uv_pip_install(
-        "numpy==2.2.6", "pyarrow==20.0.0", "tokenizers==0.22.2", index_url="https://pypi.org/simple"
+        "numpy==2.2.6", "pyarrow==20.0.0", "tokenizers==0.22.2", "pyahocorasick==2.2.0",
+        index_url="https://pypi.org/simple",
     )
-    files = ("drift.py", "sampling.py", "eval/conversations.tsv", "results/sft.json")
+    files = ("drift.py", "dialogue.py", "sampling.py", "eval/conversations.tsv", "results/sft.json")
     if Path("results/drift.json").exists():
         files += ("results/drift.json",)
 elif replying:
@@ -104,8 +105,10 @@ def execute(stage, gpu, sizing, expires):
         tag = "project-" + sizing
         evaluate("project", "cpu", f"/vol/{sizing}/inference-fp16.pt", tag)
         return {p.name: json.loads(p.read_text()) for p in Path("results/eval").glob("*.json")}
-    if stage == "drift":
-        from drift import cloud
+    if stage in ("drift", "dialogue"):
+        from importlib import import_module
+
+        cloud = import_module(stage).cloud
 
         report = cloud()
         volume.commit()
@@ -131,8 +134,8 @@ def main():
     from size_run import PLAN, authorize
 
     plan = None
-    if stage not in ("pilot", "references", "drift", "replies"):
-        authorize("sft" if stage in ("sft2", "sft3") else stage, gpu)
+    if stage not in ("pilot", "references", "drift", "replies", "dialogue"):
+        authorize("sft" if stage in ("sft2", "sft3", "sft4") else stage, gpu)
         plan = json.loads(PLAN.read_text())
     if stage == "replies":
         plan = run

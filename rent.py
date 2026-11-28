@@ -53,15 +53,15 @@ def run(stage, gpu):
     if not DATA.exists():
         raise ValueError("Finish v2 data preparation first")
     seconds = 600
-    if (gpu == "CPU") != (stage in ("drift", "replies")):
+    if (gpu == "CPU") != (stage in ("drift", "replies", "dialogue")):
         raise ValueError("Only the drift measurement and remote replies run without a GPU")
     if stage == "references":
         seconds = 1200
-    elif stage == "drift":
+    elif stage in ("drift", "dialogue"):
         seconds = 1800
     elif stage == "replies":
         seconds = 2400
-    elif stage in ("sft2", "sft3"):
+    elif stage in ("sft2", "sft3", "sft4"):
         # Deviation D1: further fine-tunes from the same pretrained master. See PROTOCOL.md.
         from drift import PLANS
 
@@ -140,7 +140,7 @@ def run(stage, gpu):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("stage", choices=["pilot", "ablation", "pretrain", "sft", "references", "drift", "sft2", "sft3", "replies"])
+    p.add_argument("stage", choices=["pilot", "ablation", "pretrain", "sft", "references", "drift", "sft2", "sft3", "replies", "dialogue", "sft4"])
     p.add_argument("gpu", choices=[*DEVICES, "CPU"])
     a = p.parse_args()
     run(a.stage, a.gpu)

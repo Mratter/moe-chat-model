@@ -65,6 +65,35 @@ def pilot(data, out):
     return runs
 
 
+def selector(data, out, sources, rows=256):
+    """Held-out reply loss on the first rows of each validation source; keep the best update's weights."""
+    from train import objective
+
+    state_path = out / "best.json"
+
+    @torch.no_grad()
+    def hook(model, step):
+        state = json.loads(state_path.read_text()) if state_path.exists() else {"curve": [], "score": None}
+        model.eval()
+        scores = {}
+        for s in sources:
+            tokens, masks = data.rows["valid", s]
+            x = torch.from_numpy(tokens[:rows, :-1].astype("int64")).cuda()
+            y = torch.from_numpy(tokens[:rows, 1:].astype("int64")).cuda()
+            y[torch.from_numpy(masks[:rows, 1:] == 0).cuda()] = -100
+            scores[s] = objective(model, x, y)[0].item()
+        model.train()
+        score = sum(scores.values()) / len(scores)
+        state["curve"].append({"step": step, "score": score, **scores})
+        if state["score"] is None or score < state["score"]:
+            atomic_save(model.state_dict(), out / "best.pt")
+            state.update(score=score, step=step)
+        state_path.write_text(json.dumps(state, indent=2) + "\n")
+        print("held-out", step, round(score, 4), flush=True)
+
+    return hook
+
+
 def tune(run):
     """Deviation D1: fine-tune the pretrained master again on turn-aligned rows (drift.build)."""
     from drift import PLANS
@@ -72,7 +101,7 @@ def tune(run):
     PLAN2 = PLANS[run]
     from train import RowCorpus, evaluate
 
-    rows = VOLUME / "sft2/data"
+    rows = VOLUME / PLAN2.get("rows", "sft2/data")
     raw = (rows / "manifest.json").read_bytes()
     for name, digest in json.loads(raw)["files"].items():
         with (rows / name).open("rb") as f:
@@ -85,13 +114,25 @@ def tune(run):
     details = {"rows": data.identity, "plan": PLAN2, "device": torch.cuda.get_device_name(),
                "torch": str(torch.__version__), "parents": {}}
     # The same validation readout for the starting point and for the first fine-tune.
-    for name, path in (("pretrained", VOLUME / "pretrain/weights.pt"), ("sft1", VOLUME / "sft/weights.pt")):
+    parents = () if "select" in PLAN2 else (("pretrained", VOLUME / "pretrain/weights.pt"), ("sft1", VOLUME / "sft/weights.pt"))
+    for name, path in parents:
         model = Decoder(c).cuda()
         model.load_state_dict(torch.load(path, map_location="cuda", weights_only=True))
         details["parents"][name] = evaluate(model, data, "cuda", plan["length"])
         del model
+    hook = selector(data, out, PLAN2["select"]) if "select" in PLAN2 else None
     details["training"] = train(c, data, out, batch=plan["batch"], length=plan["length"], steps=PLAN2["steps"],
-                                lr=PLAN2["lr"], sft_from=VOLUME / "pretrain/weights.pt", device="cuda", commit=commit)
+                                lr=PLAN2["lr"], sft_from=VOLUME / "pretrain/weights.pt", device="cuda", commit=commit,
+                                eval_every=PLAN2.get("eval_every", 0), on_eval=hook)
+    if hook:
+        # Deliver the update with the lowest held-out loss; keep the last update beside it.
+        details["selection"] = json.loads((out / "best.json").read_text())
+        shutil.copyfile(out / "weights.pt", out / "last.pt")
+        shutil.copyfile(out / "best.pt", out / "weights.pt")
+        model = Decoder(c).cuda()
+        model.load_state_dict(torch.load(out / "weights.pt", map_location="cuda", weights_only=True))
+        details["selected_valid"] = evaluate(model, data, "cuda", plan["length"])
+        del model
     with (out / "weights.pt").open("rb") as f:
         details["weights_sha256"] = hashlib.file_digest(f, "sha256").hexdigest()
     details["inference"] = inference_copy(out, c, data)
@@ -102,7 +143,7 @@ def tune(run):
 def worker(stage, suffix):
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
-    if stage in ("sft2", "sft3"):
+    if stage in ("sft2", "sft3", "sft4"):
         return tune(stage)
     data_dir = VOLUME / "work/data"
     manifest_path = VOLUME / "data.json"

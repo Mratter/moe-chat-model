@@ -30,3 +30,8 @@ The Everyday Conversations download was 946,449 bytes. Its Magpie companion was 
 The M2 smoke test still uses DailyDialog (CC BY-NC-SA 4.0), SQuAD 1.1 (CC BY-SA 4.0) and the NLTK books. These bytes and their original tokenizer reproduce the first correctness measurements. DailyDialog and SQuAD are absent from all v2 training. [DailyDialog](https://huggingface.co/datasets/roskoN/dailydialog), [SQuAD](https://rajpurkar.github.io/SQuAD-explorer/), [v1 measurements](results/data.json)
 
 WikiText-2 raw test is used only for evaluation. [WikiText](https://huggingface.co/datasets/Salesforce/wikitext)
+
+Deviation D2 adds two dialogue sets, fetched and tokenized on Modal by `dialogue.py`; counts are in `results/dialogue.json`.
+
+- SODA (`allenai/soda`, revision fdc848ab0183208ea7808206c91c724414d0a071, `train.parquet`). CC BY 4.0 per the dataset card. These are social dialogues that AI2 generated with a large model from commonsense narratives and published. Using a published synthetic set is permitted by the brief. Only the first 250,000 usable training dialogues are read. [Dataset card](https://huggingface.co/datasets/allenai/soda)
+- DailyDialog (`roskoN/dailydialog`, revision 5214b2a66405abf87fd229e5c1007985501ffe3e, `train.zip`). The card states CC BY-NC-SA 4.0 and says it may not be used commercially. This project is private and noncommercial. A model trained on it should not be used commercially, and the share-alike terms may extend to it. [Dataset card](https://huggingface.co/datasets/roskoN/dailydialog)

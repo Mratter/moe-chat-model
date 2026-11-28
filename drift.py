@@ -29,6 +29,11 @@ PLANS = {
     "sft2": dict(steps=1500, lr=0.00015, mix={"everyday": 0.65, "magpie": 0.35}),
     # Same rows and mix with 40% of the updates: sft2 reached 1.03 nats on training rows, 2.15 held out.
     "sft3": dict(steps=600, lr=0.00015, mix={"everyday": 0.65, "magpie": 0.35}),
+    # Deviation D2: SODA and DailyDialog rows from dialogue.py. The kept step is the one with the lowest
+    # mean held-out reply loss over soda, dailydialog and everyday, read every 500 updates.
+    "sft4": dict(steps=8000, lr=0.00015, rows="sft4/data", eval_every=500,
+                 select=("soda", "dailydialog", "everyday"),
+                 mix={"soda": 0.70, "dailydialog": 0.12, "everyday": 0.12, "magpie": 0.06}),
 }
 # Magpie categories kept for short everyday replies. Coding, math, data analysis, editing, reasoning,
 # planning and role-play together carry most of the first fine-tune's assistant tokens (results/drift.json).
@@ -60,8 +65,8 @@ def content(text):
     return {w[:5] for w in re.findall(r"[a-z']+", text.casefold()) if len(w) >= 4 and w not in STOP}
 
 
-def replies_report(path, prompts, tok):
-    rows = json.loads(Path(path).read_text(encoding="utf8"))["replies"]
+def replies_report(path, prompts, tok, limit=None):
+    rows = json.loads(Path(path).read_text(encoding="utf8"))["replies"][:limit]
     stats = Counter()
     lengths = []
     for row, line in zip(rows, prompts):

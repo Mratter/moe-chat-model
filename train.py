@@ -131,7 +131,8 @@ def atomic_save(obj, path):
 
 
 def train(c, data, out, *, device, batch, length, steps, seed=1729, lr=0.0006,
-          sft_from=None, commit=lambda: None, checkpoint_seconds=60, stop_after=None, keep_weights=True):
+          sft_from=None, commit=lambda: None, checkpoint_seconds=60, stop_after=None, keep_weights=True,
+          eval_every=0, on_eval=None):
     if length > c.context or min(batch, steps, length) < 1:
         raise ValueError("Invalid training dimensions")
     out.mkdir(parents=True, exist_ok=True)
@@ -182,6 +183,8 @@ def train(c, data, out, *, device, batch, length, steps, seed=1729, lr=0.0006,
         done = step + 1
         if done == 1 or done % 25 == 0 or done == steps:
             log.append({"step": done, "ce": ce.item(), "aux": aux.item()})
+        if on_eval and eval_every and (done % eval_every == 0 or done == steps):
+            on_eval(model, done)
         if time.monotonic() - last_save >= checkpoint_seconds or (done == end and keep_weights):
             atomic_save(dict(model=model.state_dict(), optimizer=opt.state_dict(), settings=settings,
                              step=done, log=log, seconds=elapsed + time.monotonic() - t0,
