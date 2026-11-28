@@ -65,9 +65,11 @@ def pilot(data, out):
     return runs
 
 
-def sft2():
+def tune(run):
     """Deviation D1: fine-tune the pretrained master again on turn-aligned rows (drift.build)."""
-    from drift import PLAN2
+    from drift import PLANS
+
+    PLAN2 = PLANS[run]
     from train import RowCorpus, evaluate
 
     rows = VOLUME / "sft2/data"
@@ -79,7 +81,7 @@ def sft2():
     plan = json.loads(Path("/tmp/sizing.json").read_text())
     data = RowCorpus(VOLUME / "work/data", rows, hashlib.sha256(raw).hexdigest(), PLAN2["mix"])
     c = Config(**plan["config"])
-    out = VOLUME / "sft2"
+    out = VOLUME / run
     details = {"rows": data.identity, "plan": PLAN2, "device": torch.cuda.get_device_name(),
                "torch": str(torch.__version__), "parents": {}}
     # The same validation readout for the starting point and for the first fine-tune.
@@ -100,8 +102,8 @@ def sft2():
 def worker(stage, suffix):
     torch.set_num_threads(2)
     torch.set_float32_matmul_precision("high")
-    if stage == "sft2":
-        return sft2()
+    if stage in ("sft2", "sft3"):
+        return tune(stage)
     data_dir = VOLUME / "work/data"
     manifest_path = VOLUME / "data.json"
     manifest = json.loads(manifest_path.read_text())

@@ -132,7 +132,7 @@ def main():
 
     plan = None
     if stage not in ("pilot", "references", "drift", "replies"):
-        authorize("sft" if stage == "sft2" else stage, gpu)
+        authorize("sft" if stage in ("sft2", "sft3") else stage, gpu)
         plan = json.loads(PLAN.read_text())
     if stage == "replies":
         plan = run

@@ -61,9 +61,11 @@ def run(stage, gpu):
         seconds = 1800
     elif stage == "replies":
         seconds = 2400
-    elif stage == "sft2":
-        # Deviation D1: a second fine-tune from the same pretrained master. See PROTOCOL.md.
-        from drift import PLAN2
+    elif stage in ("sft2", "sft3"):
+        # Deviation D1: further fine-tunes from the same pretrained master. See PROTOCOL.md.
+        from drift import PLANS
+
+        PLAN2 = PLANS[stage]
 
         authorize("sft", gpu)
         plan = json.loads(PLAN.read_text())
@@ -138,7 +140,7 @@ def run(stage, gpu):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("stage", choices=["pilot", "ablation", "pretrain", "sft", "references", "drift", "sft2", "replies"])
+    p.add_argument("stage", choices=["pilot", "ablation", "pretrain", "sft", "references", "drift", "sft2", "sft3", "replies"])
     p.add_argument("gpu", choices=[*DEVICES, "CPU"])
     a = p.parse_args()
     run(a.stage, a.gpu)

@@ -25,7 +25,11 @@ MAGPIE = {i: TALK + f"smol-magpie-ultra/train-{i:05}-of-00006.parquet" for i in 
 LENGTH = 128
 SHORT = 48  # token limit for a cut Magpie reply and for its user turn
 # Deviation D1 fine-tune, set after reading results/drift.json. Weights are per-row sampling probabilities.
-PLAN2 = dict(steps=1500, lr=0.00015, mix={"everyday": 0.65, "magpie": 0.35})
+PLANS = {
+    "sft2": dict(steps=1500, lr=0.00015, mix={"everyday": 0.65, "magpie": 0.35}),
+    # Same rows and mix with 40% of the updates: sft2 reached 1.03 nats on training rows, 2.15 held out.
+    "sft3": dict(steps=600, lr=0.00015, mix={"everyday": 0.65, "magpie": 0.35}),
+}
 # Magpie categories kept for short everyday replies. Coding, math, data analysis, editing, reasoning,
 # planning and role-play together carry most of the first fine-tune's assistant tokens (results/drift.json).
 KEEP = ("information-seeking", "advice-seeking", "brainstorming", "creative-writing")
