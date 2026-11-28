@@ -25,7 +25,10 @@ MAGPIE = {i: TALK + f"smol-magpie-ultra/train-{i:05}-of-00006.parquet" for i in 
 LENGTH = 128
 SHORT = 48  # token limit for a cut Magpie reply and for its user turn
 # Deviation D1 fine-tune, set after reading results/drift.json. Weights are per-row sampling probabilities.
-PLAN2 = dict(steps=3000, lr=0.00015, mix={"everyday": 0.5, "magpie": 0.5})
+PLAN2 = dict(steps=1500, lr=0.00015, mix={"everyday": 0.65, "magpie": 0.35})
+# Magpie categories kept for short everyday replies. Coding, math, data analysis, editing, reasoning,
+# planning and role-play together carry most of the first fine-tune's assistant tokens (results/drift.json).
+KEEP = ("information-seeking", "advice-seeking", "brainstorming", "creative-writing")
 
 # Word lists for a crude, reproducible topic readout. They are not a classifier.
 LEXICON = {
@@ -258,6 +261,10 @@ def build(tok, skip, raw, dest):
     skipped = Counter()
     for _, group in examples(get(EVERYDAY, raw)):
         for turns, part, _ in group:
+            # Most openings are a bare greeting, so the opening-turn hash puts none in validation.
+            # Hold out about 5% of whole conversations instead.
+            whole = hashlib.blake2s("\t".join(turns).casefold().encode(), digest_size=4).digest()
+            part = "valid" if int.from_bytes(whole, "big") % 20 == 0 else "train"
             if skip(turns):
                 skipped["everyday_frozen"] += 1
                 continue
@@ -269,6 +276,9 @@ def build(tok, skip, raw, dest):
         for turns, part, extra in group:
             if skip(turns):
                 skipped["magpie_frozen"] += 1
+                continue
+            if extra.get("category") not in KEEP:
+                skipped["magpie_other_category"] += 1
                 continue
             if len(tok.encode(turns[0], add_special_tokens=False).ids) > SHORT:
                 skipped["magpie_long_user_turn"] += 1
@@ -308,6 +318,11 @@ def cloud(volume=Path("/vol"), code=Path("/root/code")):
     tok = Tokenizer.from_file(str(volume / "tokenizer.json"))
     skip = frozen_filter(code / "eval/conversations.tsv")
     raw = Path("/tmp/raw")
+    cache = code / "drift.json"  # the committed audit; the source measurements do not change
+    if cache.exists():  # rebuild only the rows
+        report = json.loads(cache.read_text())
+        report["sft2_rows"] = build(tok, skip, raw, volume / "sft2/data")
+        return report
     packed = json.loads((volume / "data.json").read_text())["splits"]
     everyday, s_every = profile(tok, skip, get(EVERYDAY, raw), 0)
     magpie0, s_mag = profile(tok, skip, get(MAGPIE[0], raw), 60_000_000 - everyday["tokens"])

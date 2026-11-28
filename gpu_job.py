@@ -34,6 +34,8 @@ elif measuring:
         "numpy==2.2.6", "pyarrow==20.0.0", "tokenizers==0.22.2", index_url="https://pypi.org/simple"
     )
     files = ("drift.py", "sampling.py", "eval/conversations.tsv", "results/sft.json")
+    if Path("results/drift.json").exists():
+        files += ("results/drift.json",)
 else:
     files = ("train.py", "model.py", "worker.py", "size_run.py", "sampling.py", "drift.py")
 for name in files:
