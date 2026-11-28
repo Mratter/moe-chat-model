@@ -1,0 +1,104 @@
+{
+  "length": 128,
+  "reply_limit": 64,
+  "held_out_one_in": {
+    "soda": 50,
+    "dailydialog": 20
+  },
+  "sources": {
+    "https://huggingface.co/datasets/allenai/soda/resolve/fdc848ab0183208ea7808206c91c724414d0a071/train.parquet": 688771672,
+    "https://huggingface.co/datasets/roskoN/dailydialog/resolve/5214b2a66405abf87fd229e5c1007985501ffe3e/train.zip": 1935190
+  },
+  "files": {
+    "train-soda.tokens.npy": "8eff190a121c24ca081dfbdd342c33f9bd07f6ffd28070b718e9c2b4a47d55ed",
+    "train-soda.mask.npy": "255882c2c2c1363d8fef109449f48cf012aa4569113a78a9981d06e2056422c8",
+    "valid-soda.tokens.npy": "5e6122c7b21f832a30629e8acf20b577601db478f1e8c73dedf2c5c544fd5b8b",
+    "valid-soda.mask.npy": "8b3ec3a378a15ca21179838fe39f6db9d8980f80777a125be81ba13ebcd6e73e",
+    "train-dailydialog.tokens.npy": "cdf1d553a8e9d06969bdda2b14bafaf00f5aeaa4da67d921438868f169c3d365",
+    "train-dailydialog.mask.npy": "aace82240e811ecec4b5390cf5a1ba614caaff888c505fb1f10732c34475087f",
+    "valid-dailydialog.tokens.npy": "06cd37ede1ff72386100d2c7350a6cfbe5d7f3edfacad0f8b385a01a32fe4c13",
+    "valid-dailydialog.mask.npy": "2878f290398a9d20c59c5d7562c872d9e695b9889a4f8c3b9e0b4031f8168b11",
+    "train-everyday.tokens.npy": "4f9f46ca9bd492a8d61277093fbe17b03fc57dcc1d1dd7c5f62e27f48b17a93b",
+    "train-everyday.mask.npy": "16f8f682e8c567f4564bfbb19bbf3995673d2f78b094ca19b5f25a07fa7e024e",
+    "valid-everyday.tokens.npy": "0f5952eddf934af4a26bbe2baca98a1d235546c1f0abaf1358b634881608fc06",
+    "valid-everyday.mask.npy": "d860c32d75ac09d9d1be54654bff3307d96b8191aaa1a63f1f3be1cc42fe43cc",
+    "train-magpie.tokens.npy": "f669b633bb50ffdd4f954a8eb91c6334dd50176734ecfbbbef1b9ab8b9305a15",
+    "train-magpie.mask.npy": "3b04ad10d4fa89c3bd019be990bfdd5561ee69e8e7de3c71ee73da8ebe203124",
+    "valid-magpie.tokens.npy": "009164ed87da08f4cbc119dec6ebf04b4d06c93fbdffc943d8b4d1edd2e2dceb",
+    "valid-magpie.mask.npy": "84482fd47ee44747d4b1e1d1f09f1e755fa8fb216d3b59484226c10a603adfba"
+  },
+  "rows": {
+    "train-soda": {
+      "rows": 891350,
+      "supervised_tokens": 19442359,
+      "median_reply_tokens": 19.0
+    },
+    "valid-soda": {
+      "rows": 17751,
+      "supervised_tokens": 385890,
+      "median_reply_tokens": 19.0
+    },
+    "train-dailydialog": {
+      "rows": 35006,
+      "supervised_tokens": 600956,
+      "median_reply_tokens": 14.0
+    },
+    "valid-dailydialog": {
+      "rows": 1735,
+      "supervised_tokens": 30270,
+      "median_reply_tokens": 14.0
+    },
+    "train-everyday": {
+      "rows": 7413,
+      "supervised_tokens": 242342,
+      "median_reply_tokens": 35.0,
+      "by_category": null
+    },
+    "valid-everyday": {
+      "rows": 406,
+      "supervised_tokens": 13349,
+      "median_reply_tokens": 35.0,
+      "by_category": null
+    },
+    "train-magpie": {
+      "rows": 9695,
+      "supervised_tokens": 336494,
+      "median_reply_tokens": 35.0,
+      "by_category": {
+        "creative-writing": 4208,
+        "brainstorming": 2917,
+        "information-seeking": 1533,
+        "advice-seeking": 1037
+      }
+    },
+    "valid-magpie": {
+      "rows": 112,
+      "supervised_tokens": 3820,
+      "median_reply_tokens": 34.0,
+      "by_category": {
+        "creative-writing": 47,
+        "brainstorming": 34,
+        "information-seeking": 17,
+        "advice-seeking": 14
+      }
+    }
+  },
+  "dialogues": {
+    "soda": {
+      "train": 250000,
+      "valid": 4960
+    },
+    "dailydialog": {
+      "train": 9538,
+      "valid": 488
+    }
+  },
+  "skipped": {
+    "soda_not_two_alternating_speakers": 11771,
+    "soda_frozen": 7678,
+    "soda_replies_dropped_long": 21216,
+    "dailydialog_frozen": 489,
+    "dailydialog_duplicate_or_short": 603,
+    "dailydialog_replies_dropped_long": 409
+  }
+}

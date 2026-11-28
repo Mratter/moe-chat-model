@@ -1,0 +1,19 @@
+{
+  "stage": "dialogue",
+  "purpose": "dialogue-dadc2c1811",
+  "app_id": "ap-NYFt0Ftqxx4WAhMuHUYcG4",
+  "protocol": 2,
+  "gpu": "CPU",
+  "backend": "Function",
+  "cores": 2,
+  "memory_gib": 6,
+  "rates": {
+    "cpu_hour_cost": "0.04730",
+    "mem_gib_hour_cost": "0.00800",
+    "egress_gib_cost": "0.04000"
+  },
+  "hard_timeout_s": 1800,
+  "reserved_usd": "0.19",
+  "outcome": "completed",
+  "controller_seconds_including_startup": 127
+}
