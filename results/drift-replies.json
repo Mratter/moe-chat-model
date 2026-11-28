@@ -24,6 +24,82 @@
         "code": 0.02,
         "markdown_list": 0.06
       }
+    },
+    {
+      "file": "results/eval/replies-project-sft2.json",
+      "replies": 150,
+      "median_tokens": 36.0,
+      "counts": {
+        "at_least_60_tokens": 5,
+        "shares_a_content_word_with_last_user_turn": 91,
+        "business_or_planning": 13,
+        "code": 0,
+        "markdown_list": 0
+      },
+      "rates": {
+        "at_least_60_tokens": 0.03333333333333333,
+        "shares_a_content_word_with_last_user_turn": 0.6066666666666667,
+        "business_or_planning": 0.08666666666666667,
+        "code": 0.0,
+        "markdown_list": 0.0
+      }
+    },
+    {
+      "file": "results/eval/replies-smol-instruct.json",
+      "replies": 150,
+      "median_tokens": 65.0,
+      "counts": {
+        "at_least_60_tokens": 81,
+        "shares_a_content_word_with_last_user_turn": 116,
+        "business_or_planning": 10,
+        "code": 0,
+        "markdown_list": 20
+      },
+      "rates": {
+        "at_least_60_tokens": 0.54,
+        "shares_a_content_word_with_last_user_turn": 0.7733333333333333,
+        "business_or_planning": 0.06666666666666667,
+        "code": 0.0,
+        "markdown_list": 0.13333333333333333
+      }
+    },
+    {
+      "file": "results/eval/replies-qwen.json",
+      "replies": 150,
+      "median_tokens": 75.0,
+      "counts": {
+        "at_least_60_tokens": 127,
+        "shares_a_content_word_with_last_user_turn": 142,
+        "business_or_planning": 19,
+        "code": 0,
+        "markdown_list": 106
+      },
+      "rates": {
+        "at_least_60_tokens": 0.8466666666666667,
+        "shares_a_content_word_with_last_user_turn": 0.9466666666666667,
+        "business_or_planning": 0.12666666666666668,
+        "code": 0.0,
+        "markdown_list": 0.7066666666666667
+      }
+    },
+    {
+      "file": "results/eval/replies-dialogpt.json",
+      "replies": 150,
+      "median_tokens": 9.0,
+      "counts": {
+        "at_least_60_tokens": 0,
+        "shares_a_content_word_with_last_user_turn": 57,
+        "business_or_planning": 0,
+        "code": 0,
+        "markdown_list": 0
+      },
+      "rates": {
+        "at_least_60_tokens": 0.0,
+        "shares_a_content_word_with_last_user_turn": 0.38,
+        "business_or_planning": 0.0,
+        "code": 0.0,
+        "markdown_list": 0.0
+      }
     }
   ]
 }
