@@ -1,0 +1,5 @@
+{
+  "tag": "project-sft3",
+  "weights": "work/sft3-weights.pt",
+  "receipt": "results/sft3.json"
+}
