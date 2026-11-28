@@ -2,25 +2,50 @@
 
 This experiment asks how far a small decoder trained from scratch on a few dollars can go in everyday conversation. The four-expert model has 60,974,080 trainable parameters and uses 23,225,344 per token under the project’s active-parameter convention. The model, router, training loop, sampling code and chat format are in this repository. The BPE tokenizer fitted the project’s training text.
 
+## Which model you are talking to
+
+Two fine-tunes of the same pretrained model are offered. Both are weak: most of their replies are poor.
+
+The default in `chat.py` and on the browser page is **sft4**. It was fine-tuned mostly on SODA and DailyDialog short social dialogues (deviation D2). **sft3** is still available (`chat.py --model sft3`, or the page's model menu). sft3 was fine-tuned on Everyday Conversations and short Magpie replies (D1). It is the model the registered D1/D2 rule kept.
+
+| | sft3 | sft4 (default) |
+| --- | ---: | ---: |
+| WikiText-2 bits per byte (lower is better) | 1.689 | 2.000 |
+| Median reply length on the 150 frozen prompts, tokens | 36.5 | 11 |
+| Replies sharing a content word with the user's last turn | 61.3% | 25.3% |
+| Replies matching the business/planning word list | 4.7% | 1.3% |
+| Held-out Everyday Conversations reply loss, nats | 2.119 | 2.302 |
+| D1/D2 rule outcome | kept | failed on word overlap and Everyday loss |
+| Blind pairs preferred by Claude Opus 5.5, of 150 | 9 | 51 (90 ties) |
+| Blind pairs preferred by Claude Sonnet 5.5, of 150 | 15 | 69 (66 ties) |
+
+For reference, GPT-2 small scores 1.184 bits per byte and SmolLM2-135M 1.072 by the same script. Sources: `results/compare-sft.json`, `results/eval/bpb-*.json`, `results/blind/summary.json`.
+
+Why the default is not the kept model: the D1/D2 rule leaned on a content-word overlap measure. That measure rewards long replies that repeat the user's words, even when they make no sense. sft4's replies are short social turns that often share no word with the message. Deviation D3 (`PROTOCOL.md`, `blind_models.py`) therefore asked two model judges to compare the recorded sft3 and sft4 replies blind on all 150 frozen prompts. Its rule was registered before either judge saw a pair. Both judges preferred sft4: 85% and 82% of the pairs each one decided. The pooled share for sft4 was 0.66 (95% interval 0.617 to 0.702), and agreement between the judges was kappa 0.56. Both conditions of the rule held, so sft4 became the page default. Ties were 90 and 66 of 150. In many pairs neither reply was a reasonable answer.
+
+The default was chosen by model judges, not people. Votes collected with `judge.py` override it. The judging page now pits sft4 against sft3 as well as the three reference models.
+
 ## Run it locally
 
-Use the project environment described in DEPENDENCIES.md. The kept model is the third fine-tune (deviation D1 in PROTOCOL.md, choice in `results/final.json`); `.venv/Scripts/python fetch_final.py sft3` recovers and verifies its private file as `work/sft3-weights.pt`. It scores 1.689 bits per byte on WikiText-2 against 1.806 for the first fine-tune, and its replies are shorter and drift into advice less often, but most are still not coherent answers (`results/compare-sft.json`). Start a conversation with `.venv/Scripts/python chat.py`. Type `/quit` to finish.
+Use the project environment described in DEPENDENCIES.md. `.venv/Scripts/python fetch_final.py sft4` and `fetch_final.py sft3` recover and verify the private inference files as `work/sft4-weights.pt` and `work/sft3-weights.pt`. Start a conversation with `.venv/Scripts/python chat.py` (sft4) or `chat.py --model sft3`. Type `/quit` to finish.
 
-To build the browser chat, fetch the two npm archives listed in DEPENDENCIES.md and run `.venv/Scripts/python export.py`. Serve it with `.venv/Scripts/python -m http.server 49782 --bind 127.0.0.1 --directory work/site`. Open `http://127.0.0.1:49782`. The static files perform inference in the browser. The generated `work/site/model.onnx` takes one int64 token sequence and returns logits for the next token.
+To build the browser chat, fetch the two npm archives listed in DEPENDENCIES.md and run `.venv/Scripts/python export.py`. It writes `work/site/sft4.onnx` and `work/site/sft3.onnx`. Each export is checked against PyTorch at six input lengths (`results/onnx-sft4.json`, `results/onnx-sft3.json`). It also writes `models.json`, which lists the default first. Serve the folder with `.venv/Scripts/python -m http.server 49782 --bind 127.0.0.1 --directory work/site`, open `http://127.0.0.1:49782`, and pick a model from the menu. The static files perform inference in the browser. Each ONNX file takes one int64 token sequence and returns logits for the next token.
 
-To judge conversations, run `.venv/Scripts/python judge.py` and open `http://127.0.0.1:8072`. Each person uses a distinct rater name. They can stop and return under that name. The page records votes locally in `work/judging.sqlite`. Run `.venv/Scripts/python judge.py --report` to calculate win rates and prompt-cluster confidence intervals from the real votes collected so far.
+To judge conversations, run `.venv/Scripts/python judge.py` and open `http://127.0.0.1:8072`. Each person uses a distinct rater name. They can stop and return under that name. The page records votes locally in `work/judging.sqlite`. Stop the server when you are done. Run `.venv/Scripts/python judge.py --report` to calculate win rates and prompt-cluster confidence intervals from the real votes collected so far.
 
 ## Reproduce the experiment
 
-The study began with a much smaller human-written corpus. The owner stopped that run before the paid comparison. Protocol v2 uses a new tokenizer, over a billion general training tokens and more than 85 million conversation and instruction tokens. Individual training targets are allocated without replacement. [Protocol and revisions](PROTOCOL.md), [data and licences](DATA.md)
+The study began with a much smaller human-written corpus. The owner stopped that run before the paid comparison. Protocol v2 uses a new tokenizer, over a billion general training tokens and more than 85 million conversation and instruction tokens. [Protocol and revisions](PROTOCOL.md), [data and licences](DATA.md)
 
-The A100 won the three-device comparison by measured tokens per dollar. A cancelled L4 allocation yielded no timing. The sparse, dense-active and dense-total comparison arms start from fresh weights and replay identical windows. [Pilot results and sizing](results/sizing.json)
+The A100 won the three-device comparison by measured tokens per dollar. A cancelled L4 allocation yielded no timing. In the mixture-of-experts ablation, both dense controls beat the sparse model at equal training targets. They also ran faster. [Pilot results and sizing](results/sizing.json), [ablation](results/ablation.json)
 
-For the environment, recovery commands and current stage, see [dependencies](DEPENDENCIES.md) and [progress](PROGRESS.md). The [tour](docs/TOUR.md) follows a message through the decoder, explains the losses and measurements, and answers 25 questions about the experiment.
+The first fine-tune drifted into advice, code and stories. `drift.py` traced this to the data mix: 0.42% of supervised targets came from everyday conversation, and 93.6% had no user turn in their window. Deviations D1 to D3 in PROTOCOL.md record the fixes and the choices that followed.
 
-## First twenty frozen conversations
+For the environment, recovery commands and current stage, see [dependencies](DEPENDENCIES.md) and [progress](PROGRESS.md). The [tour](docs/TOUR.md) explains the model, data, results and limits, and answers 25 questions about the experiment.
 
-Sampling uses seed 1729 plus the one-based prompt number, temperature 0.8, top-k 40 and at most 64 new tokens. The histories are the first twenty lines in the pretraining freeze. The reply after each `Model>` is copied verbatim. [Sample renderer](samples.py)
+## First twenty frozen conversations (sft4, the default)
+
+Sampling uses seed 1729 plus the one-based prompt number, temperature 0.8, top-k 40 and at most 64 new tokens. The histories are the first twenty lines in the pretraining freeze. The reply after each `Model>` is sft4's, copied verbatim and in order from `results/eval/replies-project-sft4.json`. sft3's replies to the same prompts are in `results/eval/replies-project-sft3.json`. [Sample renderer](samples.py)
 
 <!-- frozen-samples -->
 
