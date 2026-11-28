@@ -1,0 +1,13 @@
+{
+  "model": "project-sft4",
+  "revision": "9a565c1fa3a743d38e68eca3392577358380b1f3850c9a5d35eec24d113f22c2",
+  "bpb": 1.9998050943434245,
+  "nll_nats": 1790849.8457512418,
+  "bytes": 1291951,
+  "tokens": 367825,
+  "documents": 62,
+  "context": 128,
+  "stride": 64,
+  "source": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+  "parquet_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+}

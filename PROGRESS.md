@@ -35,3 +35,11 @@ Kept weights: `work/sft3-weights.pt` (121,977,861 bytes, sha256 f956b6fb..., dow
 Modal this session: $0.2245 metered (three CPU audit/build jobs, two A100 fine-tunes, two CPU scoring jobs). Remote scoring: `$env:CHAT_MOE_RUN="sft3"; rent.py replies CPU`.
 
 Next: collect human votes (`judge.py`); if more conversation quality is wanted, the data ceiling is Everyday Conversations' 7,413 replies, so a larger everyday dialogue source is the next lever.
+
+## Deviation D2: SODA and DailyDialog (28 November)
+
+`dialogue.py` built rows on Modal: 891,350 SODA replies from 250,000 dialogues (CC BY 4.0) and 35,006 DailyDialog replies (CC BY-NC-SA 4.0), with 2% and 5% of dialogues held out, plus the D1 rows. `sft4` trained for 8,000 updates (70% SODA, 12% DailyDialog, 12% Everyday, 6% Magpie). Held-out loss bottomed at update 7,500 (mean 2.224) and rose slightly by 8,000, so no retry. The worker delivered update 7,500 (`results/sft4.json`).
+
+Registered comparison (`results/compare-sft.json`): sft4 reached 2.00 bits per byte, median reply 11 tokens and 1.3% business-or-planning hits, but shared a content word with the last user turn in only 25.3% of replies (first twenty prompts: 20%). Its held-out Everyday loss on the D1 readout was 2.302. It fails the rule, so sft3 stays the kept model. ONNX, the README samples and the judging set are unchanged from sft3. Its replies read like short social turns but often ignore the question; the overlap measure penalizes that, and only human votes can settle which reads better. sft4 weights stay on the Volume (`/sft4/inference-fp16.pt`; `fetch_final.py sft4` if the owner wants them).
+
+Modal for D2: $0.2304 (row build $0.0048, fine-tune $0.2101, scoring $0.0155). Session total: $0.4549. No new download.

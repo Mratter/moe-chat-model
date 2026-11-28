@@ -1,5 +1,5 @@
 {
-  "rule": "A later fine-tune passes if, on the 150 frozen prompts, it shares a content word with the last user turn more often than project, matches the business/planning word list less often, and its held-out Everyday Conversations reply loss is lower. Keep the passing one with the lowest held-out Everyday loss; if none passes keep project.",
+  "rule": "A later fine-tune passes if, on the 150 frozen prompts, it shares a content word with the last user turn more often than project, matches the business/planning word list less often, and its held-out Everyday Conversations reply loss is lower. Keep the passing one with the lowest held-out Everyday loss; if none passes keep project. D2 adds a gate on the first twenty frozen prompts (the README samples): the reply must share a content word with the last user turn at least as often as project and match the list/markdown pattern no more often.",
   "candidates": {
     "project": {
       "file": "results/eval/replies-project.json",
@@ -18,6 +18,25 @@
         "business_or_planning": 0.12666666666666668,
         "code": 0.02,
         "markdown_list": 0.06
+      },
+      "first_twenty": {
+        "file": "results/eval/replies-project.json",
+        "replies": 20,
+        "median_tokens": 64.0,
+        "counts": {
+          "at_least_60_tokens": 13,
+          "shares_a_content_word_with_last_user_turn": 10,
+          "business_or_planning": 3,
+          "code": 0,
+          "markdown_list": 0
+        },
+        "rates": {
+          "at_least_60_tokens": 0.65,
+          "shares_a_content_word_with_last_user_turn": 0.5,
+          "business_or_planning": 0.15,
+          "code": 0.0,
+          "markdown_list": 0.0
+        }
       },
       "bpb": 1.8058499605098774,
       "held_out_ce_nats": {
@@ -54,6 +73,25 @@
         "code": 0.0,
         "markdown_list": 0.0
       },
+      "first_twenty": {
+        "file": "results/eval/replies-project-sft2.json",
+        "replies": 20,
+        "median_tokens": 38.5,
+        "counts": {
+          "at_least_60_tokens": 1,
+          "shares_a_content_word_with_last_user_turn": 11,
+          "business_or_planning": 2,
+          "code": 0,
+          "markdown_list": 0
+        },
+        "rates": {
+          "at_least_60_tokens": 0.05,
+          "shares_a_content_word_with_last_user_turn": 0.55,
+          "business_or_planning": 0.1,
+          "code": 0.0,
+          "markdown_list": 0.0
+        }
+      },
       "bpb": 1.8736084853759338,
       "held_out_ce_nats": {
         "conversation": 3.6455276012420654,
@@ -82,6 +120,25 @@
         "code": 0.0,
         "markdown_list": 0.0
       },
+      "first_twenty": {
+        "file": "results/eval/replies-project-sft3.json",
+        "replies": 20,
+        "median_tokens": 37.5,
+        "counts": {
+          "at_least_60_tokens": 1,
+          "shares_a_content_word_with_last_user_turn": 12,
+          "business_or_planning": 1,
+          "code": 0,
+          "markdown_list": 0
+        },
+        "rates": {
+          "at_least_60_tokens": 0.05,
+          "shares_a_content_word_with_last_user_turn": 0.6,
+          "business_or_planning": 0.05,
+          "code": 0.0,
+          "markdown_list": 0.0
+        }
+      },
       "bpb": 1.6889627866787689,
       "held_out_ce_nats": {
         "conversation": 3.0883219242095947,
@@ -97,6 +154,55 @@
         "What is your favorite food?": "Nutritional advice for developing a healthy food is essential, as it allows your body to store and utilize it, without using too much of it. It's a simple and nutritious food that can be easy to digest and thrive in a nutritious food.",
         "Can you tell me something about dogs?": "One of the most famous dogs in the world is the cockatiels, a type of beetle. They are easy to control and can even be a nuisance.",
         "What should I do this weekend?": "At this weekend, you might want to create a dynamic orientation that allows you to see yourself and see other people in your world. You could try setting up a physical space, or exploring the world you're there for."
+      }
+    },
+    "project-sft4": {
+      "file": "results/eval/replies-project-sft4.json",
+      "replies": 150,
+      "median_tokens": 11.0,
+      "counts": {
+        "at_least_60_tokens": 1,
+        "shares_a_content_word_with_last_user_turn": 38,
+        "business_or_planning": 2,
+        "code": 1,
+        "markdown_list": 0
+      },
+      "rates": {
+        "at_least_60_tokens": 0.006666666666666667,
+        "shares_a_content_word_with_last_user_turn": 0.25333333333333335,
+        "business_or_planning": 0.013333333333333334,
+        "code": 0.006666666666666667,
+        "markdown_list": 0.0
+      },
+      "first_twenty": {
+        "file": "results/eval/replies-project-sft4.json",
+        "replies": 20,
+        "median_tokens": 13.5,
+        "counts": {
+          "at_least_60_tokens": 0,
+          "shares_a_content_word_with_last_user_turn": 4,
+          "business_or_planning": 0,
+          "code": 0,
+          "markdown_list": 0
+        },
+        "rates": {
+          "at_least_60_tokens": 0.0,
+          "shares_a_content_word_with_last_user_turn": 0.2,
+          "business_or_planning": 0.0,
+          "code": 0.0,
+          "markdown_list": 0.0
+        }
+      },
+      "bpb": 1.9998050943434245,
+      "held_out_ce_nats": {
+        "conversation": 4.644265413284302,
+        "general": 4.36281156539917,
+        "questions": 4.534843564033508,
+        "stories": 4.777171611785889,
+        "soda": 1.6634547114372253,
+        "dailydialog": 2.857823133468628,
+        "everyday": 2.3017616868019104,
+        "magpie": 2.1119225919246674
       }
     }
   },

@@ -11,13 +11,13 @@
   ],
   "resumed_weights_exact": true,
   "local_smoke_tokens": 1536,
-  "modal_rows": 45,
+  "modal_rows": 51,
   "ledger_usd_by_status": {
-    "reserved": "15.66",
-    "actual": "6.49870309"
+    "reserved": "16.78",
+    "actual": "6.72910164"
   },
-  "modal_actual_usd": "6.49870309",
-  "usd_including_open_reservations": "6.98870309",
+  "modal_actual_usd": "6.72910164",
+  "usd_including_open_reservations": "7.21910164",
   "v1_fixture_tokens": 8986761,
   "v1_fixture_examples": 51387,
   "v2_train_tokens": 1087039427,
@@ -99,12 +99,14 @@
   "bpb-gpt2": 1.1842895509192655,
   "bpb-project-sft2": 1.8736084853759338,
   "bpb-project-sft3": 1.6889627866787689,
+  "bpb-project-sft4": 1.9998050943434245,
   "bpb-project": 1.8058499605098774,
   "bpb-smol-base": 1.0722886319831382,
   "replies": {
     "dialogpt": 150,
     "project-sft2": 150,
     "project-sft3": 150,
+    "project-sft4": 150,
     "project": 150,
     "qwen": 150,
     "smol-instruct": 150

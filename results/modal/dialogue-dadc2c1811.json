@@ -15,5 +15,34 @@
   "hard_timeout_s": 1800,
   "reserved_usd": "0.19",
   "outcome": "completed",
-  "controller_seconds_including_startup": 127
+  "controller_seconds_including_startup": 127,
+  "billing": "metered",
+  "actual_usd": "0.00480285",
+  "metered_gpu_seconds": "0",
+  "provider_rows": [
+    {
+      "object_id": "ap-NYFt0Ftqxx4WAhMuHUYcG4",
+      "description": "chat-moe-dialogue-dadc2c1811",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Network Egress",
+      "cost": "0.00003926"
+    },
+    {
+      "object_id": "ap-NYFt0Ftqxx4WAhMuHUYcG4",
+      "description": "chat-moe-dialogue-dadc2c1811",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Memory",
+      "cost": "0.00068223"
+    },
+    {
+      "object_id": "ap-NYFt0Ftqxx4WAhMuHUYcG4",
+      "description": "chat-moe-dialogue-dadc2c1811",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "CPU",
+      "cost": "0.00408136"
+    }
+  ]
 }

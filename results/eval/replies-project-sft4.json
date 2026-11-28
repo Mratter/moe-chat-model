@@ -1,0 +1,763 @@
+{
+  "model": "project-sft4",
+  "revision": "9a565c1fa3a743d38e68eca3392577358380b1f3850c9a5d35eec24d113f22c2",
+  "prompts_sha256": "22ea58ce37dd62729aff0ea5e64b0cf3c39a26e5a765e8a15c13e7fabf2b9a2e",
+  "temperature": 0.8,
+  "top_k": 40,
+  "max_new_tokens": 64,
+  "torch": "2.7.1+cpu",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "replies": [
+    {
+      "prompt": 1,
+      "seed": 1730,
+      "text": "It's been really busy lately. I'm just doing some good."
+    },
+    {
+      "prompt": 2,
+      "seed": 1731,
+      "text": "I know, me too! You're really lucky."
+    },
+    {
+      "prompt": 3,
+      "seed": 1732,
+      "text": "You could put a cold-worm-fry with a rice."
+    },
+    {
+      "prompt": 4,
+      "seed": 1733,
+      "text": "What? Why, my other sock?"
+    },
+    {
+      "prompt": 5,
+      "seed": 1734,
+      "text": "Yes, I have. I have to be there."
+    },
+    {
+      "prompt": 6,
+      "seed": 1735,
+      "text": "I said I'm fine, but I'm not too sure."
+    },
+    {
+      "prompt": 7,
+      "seed": 1736,
+      "text": "I like the color of the sunshine, the colors that are on the ground, and the colors that are on the sky."
+    },
+    {
+      "prompt": 8,
+      "seed": 1737,
+      "text": "A blank canvas. Let's start with what you're looking for."
+    },
+    {
+      "prompt": 9,
+      "seed": 1738,
+      "text": "Oh, sorry for your sleep. It's been really sleepy."
+    },
+    {
+      "prompt": 10,
+      "seed": 1739,
+      "text": "That's a good idea. Before you meet, stop the conversation and let someone else know you're interested in learning the other person. You can also ask a friend for their name and contact information to available people."
+    },
+    {
+      "prompt": 11,
+      "seed": 1740,
+      "text": "Thanks. So, are you okay?"
+    },
+    {
+      "prompt": 12,
+      "seed": 1741,
+      "text": "I don't know."
+    },
+    {
+      "prompt": 13,
+      "seed": 1742,
+      "text": "That's it! I can't believe how many times I think about it."
+    },
+    {
+      "prompt": 14,
+      "seed": 1743,
+      "text": "That sounds really nice."
+    },
+    {
+      "prompt": 15,
+      "seed": 1744,
+      "text": "That's a good day to have."
+    },
+    {
+      "prompt": 16,
+      "seed": 1745,
+      "text": "Have you tried using the leaf?"
+    },
+    {
+      "prompt": 17,
+      "seed": 1746,
+      "text": "You seem to be in good hands."
+    },
+    {
+      "prompt": 18,
+      "seed": 1747,
+      "text": "Look, the color is green. And what are the sizes?"
+    },
+    {
+      "prompt": 19,
+      "seed": 1748,
+      "text": "I'm sorry, I was only thinking about a few more seconds and then I ended up hitting the ball."
+    },
+    {
+      "prompt": 20,
+      "seed": 1749,
+      "text": "Water. I can choose between steak, cookies, and chicken. How about a small amount of steak?"
+    },
+    {
+      "prompt": 21,
+      "seed": 1750,
+      "text": "In the heart of a diabolical, a Christmas tree in the heart of a small town."
+    },
+    {
+      "prompt": 22,
+      "seed": 1751,
+      "text": "Yeah, I can hear birds in the window. It's nice to just leave them alone."
+    },
+    {
+      "prompt": 23,
+      "seed": 1752,
+      "text": "Sure."
+    },
+    {
+      "prompt": 24,
+      "seed": 1753,
+      "text": "Oh, it's not that I haven't been driving for the past few years, but I've had it all since we last had a trip."
+    },
+    {
+      "prompt": 25,
+      "seed": 1754,
+      "text": "What? I don't know what you're talking about."
+    },
+    {
+      "prompt": 26,
+      "seed": 1755,
+      "text": "Oh, he's on my way to the neighborhood. It's nice to get away from the city and feel like we're always enjoying each other's town."
+    },
+    {
+      "prompt": 27,
+      "seed": 1756,
+      "text": "One person can play both kinds of games, but the most common type of games are called \"crash-star Wars\" or \"the Last of Us.\""
+    },
+    {
+      "prompt": 28,
+      "seed": 1757,
+      "text": "And that's why we've always been interested in this."
+    },
+    {
+      "prompt": 29,
+      "seed": 1758,
+      "text": "Why are you sleeping?"
+    },
+    {
+      "prompt": 30,
+      "seed": 1759,
+      "text": "The ocean is a beautiful and mysterious place."
+    },
+    {
+      "prompt": 31,
+      "seed": 1760,
+      "text": "You're welcome, I appreciate your help."
+    },
+    {
+      "prompt": 32,
+      "seed": 1761,
+      "text": "It's okay, dogs can be bad to us."
+    },
+    {
+      "prompt": 33,
+      "seed": 1762,
+      "text": "It's good, but I don't like the cold weather. I am very cold."
+    },
+    {
+      "prompt": 34,
+      "seed": 1763,
+      "text": "What happened?"
+    },
+    {
+      "prompt": 35,
+      "seed": 1764,
+      "text": "What cookie?"
+    },
+    {
+      "prompt": 36,
+      "seed": 1765,
+      "text": "I'm sorry, I didn't mean to."
+    },
+    {
+      "prompt": 37,
+      "seed": 1766,
+      "text": "What?"
+    },
+    {
+      "prompt": 38,
+      "seed": 1767,
+      "text": "To get it for you, the first thing you need to do is take a look back from the day of your umbrella. This is important for you to know before you go."
+    },
+    {
+      "prompt": 39,
+      "seed": 1768,
+      "text": "Really? Why do you think you're upset?"
+    },
+    {
+      "prompt": 40,
+      "seed": 1769,
+      "text": "Hmm. Do you want to see your cat?"
+    },
+    {
+      "prompt": 41,
+      "seed": 1770,
+      "text": "How about finding a game that you love and have a great game?"
+    },
+    {
+      "prompt": 42,
+      "seed": 1771,
+      "text": "That's amazing! How did you make it?"
+    },
+    {
+      "prompt": 43,
+      "seed": 1772,
+      "text": "I don \u2019 t like to talk to you. I would like to go with you."
+    },
+    {
+      "prompt": 44,
+      "seed": 1773,
+      "text": "I missed you too. I'm so sorry!"
+    },
+    {
+      "prompt": 45,
+      "seed": 1774,
+      "text": "What's wrong with it?"
+    },
+    {
+      "prompt": 46,
+      "seed": 1775,
+      "text": "One of the most popular booksmark is a key register problem. This can be a reassuring information to help us better understand the character and the characters."
+    },
+    {
+      "prompt": 47,
+      "seed": 1776,
+      "text": "Where are you headed?"
+    },
+    {
+      "prompt": 48,
+      "seed": 1777,
+      "text": "Starting a new story can be both exciting and intimidating. When it comes to creating a compelling story, let's start by exploring the heart of your story."
+    },
+    {
+      "prompt": 49,
+      "seed": 1778,
+      "text": "I do not care."
+    },
+    {
+      "prompt": 50,
+      "seed": 1779,
+      "text": "Why do you need to juggle?"
+    },
+    {
+      "prompt": 51,
+      "seed": 1780,
+      "text": "Yes, puddles and puddles are excellent wills, as they can be found in various types of work. Do you have a specific job to take?"
+    },
+    {
+      "prompt": 52,
+      "seed": 1781,
+      "text": "What the hell, Ophelia? We have to make an effort."
+    },
+    {
+      "prompt": 53,
+      "seed": 1782,
+      "text": "For a long walk, I would pack a few fruit."
+    },
+    {
+      "prompt": 54,
+      "seed": 1783,
+      "text": "That's not a bad idea."
+    },
+    {
+      "prompt": 55,
+      "seed": 1784,
+      "text": "Imagine a rainbow with a hieroglyphic, ancient celestial regularity that wasn't just a rainbow, but an intrinsic object with a distinctive color."
+    },
+    {
+      "prompt": 56,
+      "seed": 1785,
+      "text": "Why do you like this new one?"
+    },
+    {
+      "prompt": 57,
+      "seed": 1786,
+      "text": "And what exactly is the difference?"
+    },
+    {
+      "prompt": 58,
+      "seed": 1787,
+      "text": "That's great. You've been through so many hassle and you're making lots of mistakes."
+    },
+    {
+      "prompt": 59,
+      "seed": 1788,
+      "text": "What is it?"
+    },
+    {
+      "prompt": 60,
+      "seed": 1789,
+      "text": "Let's start by setting the box and then we'll start with something simple like a blank canvas or a p views. Then, we can create a simple and simple canvas using a few simple ingredients."
+    },
+    {
+      "prompt": 61,
+      "seed": 1790,
+      "text": "Sure. I can't wait to get a drink."
+    },
+    {
+      "prompt": 62,
+      "seed": 1791,
+      "text": "You could make a lot of money by buying a house, taking a trip, or even taking a walk. If you're not happy with your grandparents' care, you could end up getting bored, shrouded in a dash of dreams and nostalgic dreams."
+    },
+    {
+      "prompt": 63,
+      "seed": 1792,
+      "text": "What?"
+    },
+    {
+      "prompt": 64,
+      "seed": 1793,
+      "text": "No, I can't believe you. You're just a carpenter."
+    },
+    {
+      "prompt": 65,
+      "seed": 1794,
+      "text": "I don't know. That's an amazing experience."
+    },
+    {
+      "prompt": 66,
+      "seed": 1795,
+      "text": "But what's the good news?"
+    },
+    {
+      "prompt": 67,
+      "seed": 1796,
+      "text": "You can make a jar full of buttons with a lighter pad in the back. Just have it set up by the police."
+    },
+    {
+      "prompt": 68,
+      "seed": 1797,
+      "text": "Oh, it smells really fine. I'm trying my best."
+    },
+    {
+      "prompt": 69,
+      "seed": 1798,
+      "text": "Are you sure? It's my favorite."
+    },
+    {
+      "prompt": 70,
+      "seed": 1799,
+      "text": "You never made it tomorrow."
+    },
+    {
+      "prompt": 71,
+      "seed": 1800,
+      "text": "Why?"
+    },
+    {
+      "prompt": 72,
+      "seed": 1801,
+      "text": "That's not fair to me."
+    },
+    {
+      "prompt": 73,
+      "seed": 1802,
+      "text": "That's so cool! I'm always up for a good meal."
+    },
+    {
+      "prompt": 74,
+      "seed": 1803,
+      "text": "The letter - the first step in finding a friend. It's a powerful signature letter."
+    },
+    {
+      "prompt": 75,
+      "seed": 1804,
+      "text": "Yeah, you're right. It's too much for you."
+    },
+    {
+      "prompt": 76,
+      "seed": 1805,
+      "text": "OK. You'd better take the first look at it then."
+    },
+    {
+      "prompt": 77,
+      "seed": 1806,
+      "text": "What book did you like?"
+    },
+    {
+      "prompt": 78,
+      "seed": 1807,
+      "text": "I was going to the grocery store and then we got some ice cream."
+    },
+    {
+      "prompt": 79,
+      "seed": 1808,
+      "text": "What? Why?"
+    },
+    {
+      "prompt": 80,
+      "seed": 1809,
+      "text": "That's wonderful, Stephania. I'm so proud of you for being a better person."
+    },
+    {
+      "prompt": 81,
+      "seed": 1810,
+      "text": "Let me think about it."
+    },
+    {
+      "prompt": 82,
+      "seed": 1811,
+      "text": "A conversation where the chertte is a chertte."
+    },
+    {
+      "prompt": 83,
+      "seed": 1812,
+      "text": "What looks nice?"
+    },
+    {
+      "prompt": 84,
+      "seed": 1813,
+      "text": "What? A sneeze?"
+    },
+    {
+      "prompt": 85,
+      "seed": 1814,
+      "text": "OK, we have a few blue shots. What's your favorite blue?"
+    },
+    {
+      "prompt": 86,
+      "seed": 1815,
+      "text": "It's good to know her and to know her better."
+    },
+    {
+      "prompt": 87,
+      "seed": 1816,
+      "text": "That's a great way to get started. I can tell you about some of the great sounds we have."
+    },
+    {
+      "prompt": 88,
+      "seed": 1817,
+      "text": "It's a common practice, but it's also a good idea to have a strong windshield around your neck. It's also a good idea to keep your hands away from the windshield."
+    },
+    {
+      "prompt": 89,
+      "seed": 1818,
+      "text": "That's great! We have a few new flying colors."
+    },
+    {
+      "prompt": 90,
+      "seed": 1819,
+      "text": "Here you are."
+    },
+    {
+      "prompt": 91,
+      "seed": 1820,
+      "text": "It's a big, but big one. Somewhere in the yard, somewhere in the yard."
+    },
+    {
+      "prompt": 92,
+      "seed": 1821,
+      "text": "Nice to meet you, Nicole. I \u2019 ll look!"
+    },
+    {
+      "prompt": 93,
+      "seed": 1822,
+      "text": "I can't. The cranberry is really sweet of you!"
+    },
+    {
+      "prompt": 94,
+      "seed": 1823,
+      "text": "I found her a lot online. I like gift are so much good."
+    },
+    {
+      "prompt": 95,
+      "seed": 1824,
+      "text": "You'll see."
+    },
+    {
+      "prompt": 96,
+      "seed": 1825,
+      "text": "Well, I'm glad you like them."
+    },
+    {
+      "prompt": 97,
+      "seed": 1826,
+      "text": "Yes, my name is Lily."
+    },
+    {
+      "prompt": 98,
+      "seed": 1827,
+      "text": "There are so many things here. I don't know how much coffee it's going to cost."
+    },
+    {
+      "prompt": 99,
+      "seed": 1828,
+      "text": "That's not a problem."
+    },
+    {
+      "prompt": 100,
+      "seed": 1829,
+      "text": "I guess the big one is the movie."
+    },
+    {
+      "prompt": 101,
+      "seed": 1830,
+      "text": "What are you talking about?"
+    },
+    {
+      "prompt": 102,
+      "seed": 1831,
+      "text": "It's a good idea to practice it calmly."
+    },
+    {
+      "prompt": 103,
+      "seed": 1832,
+      "text": "I would recommend a cat, a goldfish."
+    },
+    {
+      "prompt": 104,
+      "seed": 1833,
+      "text": "That sounds great."
+    },
+    {
+      "prompt": 105,
+      "seed": 1834,
+      "text": "Don \u2019 t put any shoes or bags around a house."
+    },
+    {
+      "prompt": 106,
+      "seed": 1835,
+      "text": "Are you sure? It can be really frustrating."
+    },
+    {
+      "prompt": 107,
+      "seed": 1836,
+      "text": "I see. Where?"
+    },
+    {
+      "prompt": 108,
+      "seed": 1837,
+      "text": "Here's your dog that you should probably get the hang of."
+    },
+    {
+      "prompt": 109,
+      "seed": 1838,
+      "text": "I don't know, Tyvon. I'm not sure how that would work."
+    },
+    {
+      "prompt": 110,
+      "seed": 1839,
+      "text": "Thanks. I love it."
+    },
+    {
+      "prompt": 111,
+      "seed": 1840,
+      "text": "Yes. I'm just glad you're comfortable."
+    },
+    {
+      "prompt": 112,
+      "seed": 1841,
+      "text": "What?"
+    },
+    {
+      "prompt": 113,
+      "seed": 1842,
+      "text": "Can you tell me what it looks like?"
+    },
+    {
+      "prompt": 114,
+      "seed": 1843,
+      "text": "You seem pretty overwhelmed. I'm not sure if that's what I want to do because the class is full of new material."
+    },
+    {
+      "prompt": 115,
+      "seed": 1844,
+      "text": "You could keep it in the drawer."
+    },
+    {
+      "prompt": 116,
+      "seed": 1845,
+      "text": "Don't you tell me what happened?"
+    },
+    {
+      "prompt": 117,
+      "seed": 1846,
+      "text": "Wow, that \u2019 s not too bad. What \u2019 s the age of your wedding?"
+    },
+    {
+      "prompt": 118,
+      "seed": 1847,
+      "text": "Some of them, the ones that stayed long."
+    },
+    {
+      "prompt": 119,
+      "seed": 1848,
+      "text": "Do you like it?"
+    },
+    {
+      "prompt": 120,
+      "seed": 1849,
+      "text": "What? You're supposed to be hungry."
+    },
+    {
+      "prompt": 121,
+      "seed": 1850,
+      "text": "Do you think you'd better sit down?"
+    },
+    {
+      "prompt": 122,
+      "seed": 1851,
+      "text": "Ma'am, Mia. Nice to meet you, Mina."
+    },
+    {
+      "prompt": 123,
+      "seed": 1852,
+      "text": "Is it expensive?"
+    },
+    {
+      "prompt": 124,
+      "seed": 1853,
+      "text": "The game of Hampton Road is a classic."
+    },
+    {
+      "prompt": 125,
+      "seed": 1854,
+      "text": "I like this one. It's so much more spicy."
+    },
+    {
+      "prompt": 126,
+      "seed": 1855,
+      "text": "Oh, it's quite a mystery."
+    },
+    {
+      "prompt": 127,
+      "seed": 1856,
+      "text": "We have a few kinds of bread, but a little bit of bread."
+    },
+    {
+      "prompt": 128,
+      "seed": 1857,
+      "text": "How about you?"
+    },
+    {
+      "prompt": 129,
+      "seed": 1858,
+      "text": "You can't just forget this red bowl."
+    },
+    {
+      "prompt": 130,
+      "seed": 1859,
+      "text": "We have plates. How about you?"
+    },
+    {
+      "prompt": 131,
+      "seed": 1860,
+      "text": "Tomatoes are the best-selling bread."
+    },
+    {
+      "prompt": 132,
+      "seed": 1861,
+      "text": "You don't have to keep it."
+    },
+    {
+      "prompt": 133,
+      "seed": 1862,
+      "text": "How about the weather?"
+    },
+    {
+      "prompt": 134,
+      "seed": 1863,
+      "text": "Does she have money?"
+    },
+    {
+      "prompt": 135,
+      "seed": 1864,
+      "text": "Well, let's take a look at the costume! How much is it?"
+    },
+    {
+      "prompt": 136,
+      "seed": 1865,
+      "text": "I don't know if it's okay."
+    },
+    {
+      "prompt": 137,
+      "seed": 1866,
+      "text": "Great! So, what are your plans for the weekend?"
+    },
+    {
+      "prompt": 138,
+      "seed": 1867,
+      "text": "I promise to come with you."
+    },
+    {
+      "prompt": 139,
+      "seed": 1868,
+      "text": "What do you mean?"
+    },
+    {
+      "prompt": 140,
+      "seed": 1869,
+      "text": "What'll be your second choice?"
+    },
+    {
+      "prompt": 141,
+      "seed": 1870,
+      "text": "You must have your ticket in a bag."
+    },
+    {
+      "prompt": 142,
+      "seed": 1871,
+      "text": "Here you go. The sun is shining and the light is bouncing off, so it is the same height as the sun. How long has it taken you?"
+    },
+    {
+      "prompt": 143,
+      "seed": 1872,
+      "text": "No, that's what you have in mind."
+    },
+    {
+      "prompt": 144,
+      "seed": 1873,
+      "text": "Alright, thank you."
+    },
+    {
+      "prompt": 145,
+      "seed": 1874,
+      "text": "Why should I?"
+    },
+    {
+      "prompt": 146,
+      "seed": 1875,
+      "text": "You're right, it would be a tent."
+    },
+    {
+      "prompt": 147,
+      "seed": 1876,
+      "text": "I think it's all right. I can't believe how much you really want it."
+    },
+    {
+      "prompt": 148,
+      "seed": 1877,
+      "text": "I'm sorry, I didn't want to get to it."
+    },
+    {
+      "prompt": 149,
+      "seed": 1878,
+      "text": "The party started on sunny day."
+    },
+    {
+      "prompt": 150,
+      "seed": 1879,
+      "text": "No problem."
+    }
+  ]
+}
