@@ -116,9 +116,55 @@
     "weights": "work/sft3-weights.pt",
     "receipt": "results/sft3.json"
   },
-  "ready_blind_pairs": 450,
+  "chat_default": "project-sft4",
+  "blind_d3": {
+    "judges": {
+      "judge-opus": {
+        "second": 51,
+        "first": 9,
+        "ties": 90,
+        "second_share_of_decided": 0.85
+      },
+      "judge-sonnet": {
+        "second": 69,
+        "first": 15,
+        "ties": 66,
+        "second_share_of_decided": 0.8214285714285714
+      }
+    },
+    "kappa_first_two_judges": 0.5583449558344956,
+    "pooled_second_share": 0.66,
+    "pooled_interval95": [
+      0.6166666666666667,
+      0.7016666666666667
+    ],
+    "default_chat_model": "project-sft4"
+  },
+  "judging_page": {
+    "project": "project-sft4",
+    "against": [
+      "dialogpt",
+      "smol-instruct",
+      "qwen",
+      "project-sft3"
+    ]
+  },
+  "ready_blind_pairs": 600,
   "human_votes": 0,
-  "weights_sha256": "f956b6fbc4efd7e596a091eb36d4a8bd9ea1ff936575bc5c2677abc5920c5f12",
-  "onnx_sha256": "07b4b84f48ba8524d70ec8b45da1bd144fdf7d3222a81fd1edb612d3edb904ef",
+  "weights_sha256": {
+    "project-sft3": "f956b6fbc4efd7e596a091eb36d4a8bd9ea1ff936575bc5c2677abc5920c5f12",
+    "project-sft4": "9a565c1fa3a743d38e68eca3392577358380b1f3850c9a5d35eec24d113f22c2"
+  },
+  "onnx": {
+    "sft4": {
+      "sha256": "e4703803f6ae36a80e7f8ee141cd0c73bbc16401e3c15c850e7bd11a5fffcc84",
+      "max_abs_error": 3.7670135498046875e-05
+    },
+    "sft3": {
+      "sha256": "07b4b84f48ba8524d70ec8b45da1bd144fdf7d3222a81fd1edb612d3edb904ef",
+      "max_abs_error": 4.649162292480469e-05
+    }
+  },
+  "page_default": "sft4",
   "verified_readme_samples": 20
 }

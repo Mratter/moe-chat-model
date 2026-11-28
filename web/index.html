@@ -44,6 +44,7 @@
         margin: 1rem 0;
       }
       input,
+      select,
       button {
         font: inherit;
         border: 1px solid #8d9a90;
@@ -76,6 +77,8 @@
     <main>
       <h1>Local model chat</h1>
       <p id="status" role="status">Loading the local model…</p>
+      <label for="model">Model</label>
+      <select id="model" disabled></select>
       <section
         id="thread"
         aria-label="Conversation"
@@ -96,6 +99,7 @@
         field = byId("message");
       let model,
         tok,
+        current,
         history = [];
       function append(role, text) {
         const row = document.createElement("article"),
@@ -150,7 +154,7 @@
             output.push(next);
           }
           history.push(0);
-          append("Model", tok.decode(output) || "(empty reply)");
+          append("Model (" + current + ")", tok.decode(output) || "(empty reply)");
           status.textContent = "Ready";
         } catch (err) {
           history = previous;
@@ -163,15 +167,34 @@
           field.focus();
         }
       };
+      // models.json lists the default first (sft4, chosen by the D3 blind comparison), then sft3.
+      async function open(entry) {
+        byId("send").disabled = byId("model").disabled = true;
+        status.textContent = "Loading " + entry.label + "…";
+        model = undefined;
+        model = await ort.InferenceSession.create("./" + entry.file, {
+          executionProviders: ["wasm"],
+        });
+        current = entry.label;
+        document.body.dataset.model = current;
+        byId("reset").onclick();
+        status.textContent = "Ready";
+        byId("send").disabled = byId("model").disabled = false;
+      }
       try {
         ort.env.wasm.numThreads = 1;
         ort.env.wasm.wasmPaths = new URL("./", location.href).href;
         tok = new Tokenizer(await (await fetch("./tokenizer.json")).json(), {});
-        model = await ort.InferenceSession.create("./model.onnx", {
-          executionProviders: ["wasm"],
-        });
-        status.textContent = "Ready";
-        byId("send").disabled = false;
+        const models = await (await fetch("./models.json")).json();
+        const picker = byId("model");
+        models.forEach((m, i) =>
+          picker.append(new Option(m.label + (i ? "" : " (default)"), i)),
+        );
+        picker.onchange = () =>
+          open(models[picker.value]).catch((err) => {
+            status.textContent = "Could not load the local model. " + err.message;
+          });
+        await open(models[0]);
       } catch (err) {
         status.textContent = "Could not load the local model. " + err.message;
       }

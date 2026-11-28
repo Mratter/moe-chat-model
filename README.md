@@ -28,70 +28,70 @@ Sampling uses seed 1729 plus the one-based prompt number, temperature 0.8, top-k
 
 ```text
 User> Hey, how's your evening going?
-Model> What an intriguing idea! A nighttime bathroom is a great way to get your kids' attention. There are many great ideas to get kids excited about bathing. Let's take a step back.
+Model> It's been really busy lately. I'm just doing some good.
 ```
 
 ### Prompt 2
 
 ```text
 User> I finally learned to ride my bike!
-Model> Feeling frustrated and anxious in your bike can be frustrating and frustrating, but being honest with yourself and taking action is key.
+Model> I know, me too! You're really lucky.
 ```
 
 ### Prompt 3
 
 ```text
 User> What could I put in a sandwich besides cheese?
-Model> That's a classic sandwich. You could try using a sandwich with a bowl of cheese, or a sandwich with a fryer. This helps to add more flavor and nutritional value to your meal.
+Model> You could put a cold-worm-fry with a rice.
 ```
 
 ### Prompt 4
 
 ```text
 User> I can't find my other sock.
-Model> You're welcome, or you can't find your other sock. It's a simple yet effective way to find your sock and prevent the spread of your scratches in the air.
+Model> What? Why, my other sock?
 ```
 
 ### Prompt 5
 
 ```text
 User> I've got ten minutes before the bus comes. Keep me company?
-Model> It's completely normal to experience a bus driver's license if you're still having a hardware patroling your vehicle. It's essential to also have a clear understanding of your license's usage and requirements to ensure it's safe for your vehicle to roam.
+Model> Yes, I have. I have to be there.
 ```
 
 ### Prompt 6
 
 ```text
 User> It's raining and our picnic got cancelled.
-Model> It's a bit more fun to get your picnic going. It can be really frustrating. Let's start by talking about the food and food choices that's available.
+Model> I said I'm fine, but I'm not too sure.
 ```
 
 ### Prompt 7
 
 ```text
 User> Which do you like better, sunrises or sunsets?
-Model> I'm glad I could help you understand the difference between sunrises and sunsets. You can also consider setting a sunset for a sunset routine. Additionally, consider setting a sunset for a sunset routine, which shows your sunset as you go.
+Model> I like the color of the sunshine, the colors that are on the ground, and the colors that are on the sky.
 ```
 
 ### Prompt 8
 
 ```text
 User> I want to draw something easy. Any ideas?
-Model> Let's dive into some ideas to get you started. Consider the concept of "space" or "space" as it is a type of space-based information.
+Model> A blank canvas. Let's start with what you're looking for.
 ```
 
 ### Prompt 9
 
 ```text
 User> My new kitten fell asleep in my shoe.
-Model> It's great that you've been thinking about your kitten's sleeping environment. It could be related to a sleep disorder that's often caused by an underlying problem, but it's natural to worry about how it's impacting your sleeping environment.
+Model> Oh, sorry for your sleep. It's been really sleepy.
 ```
 
 ### Prompt 10
 
 ```text
 User> I was late to meet my friend. What should I say?
-Model> Teaching your friend to say when you're late to a conversation can be a challenging and rewarding experience, and even some people may struggle with it.
+Model> That's a good idea. Before you meet, stop the conversation and let someone else know you're interested in learning the other person. You can also ask a friend for their name and contact information to available people.
 ```
 
 ### Prompt 11
@@ -100,7 +100,7 @@ Model> Teaching your friend to say when you're late to a conversation can be a c
 User> Tea sounds good.
 Assistant> What kind do you have?
 User> Peppermint and ginger. Pick one.
-Model> Carrot or cucumber sounds good. You can also add some salt and olive oil.
+Model> Thanks. So, are you okay?
 ```
 
 ### Prompt 12
@@ -109,7 +109,7 @@ Model> Carrot or cucumber sounds good. You can also add some salt and olive oil.
 User> I have to bring a snack tomorrow.
 Assistant> Who's it for?
 User> My book club. Something that won't get the pages sticky?
-Model> That's great! Something that won't get your pages stuck. If you're a beginner, you might want to consider a new snack. They're a family of choice - and it's a great choice that's not only great for a meal, but also great for a meal that's
+Model> I don't know.
 ```
 
 ### Prompt 13
@@ -118,7 +118,7 @@ Model> That's great! Something that won't get your pages stuck. If you're a begi
 User> Want to play a guessing game?
 Assistant> Sure, give me a clue.
 User> It's round and you bounce it. What am I thinking of?
-Model> The first guess was to play a number. A number with one sound or a combination of these sounds was considered to be a score. This meant that the number was not a score.
+Model> That's it! I can't believe how many times I think about it.
 ```
 
 ### Prompt 14
@@ -127,7 +127,7 @@ Model> The first guess was to play a number. A number with one sound or a combin
 User> My sister is coming over.
 Assistant> What do you like doing together?
 User> We both bake. What could we make with apples?
-Model> Absolutely. The apple is a classic color to look at.
+Model> That sounds really nice.
 ```
 
 ### Prompt 15
@@ -136,7 +136,7 @@ Model> Absolutely. The apple is a classic color to look at.
 User> I finished a puzzle today.
 Assistant> How many pieces did it have?
 User> Only thirty, but I did it with my little brother.
-Model> For the first six weeks, I had a mix of casual and formal tense tense, and then the final three-sided puzzle, and then each one had a few pieces to work in.
+Model> That's a good day to have.
 ```
 
 ### Prompt 16
@@ -145,7 +145,7 @@ Model> For the first six weeks, I had a mix of casual and formal tense tense, an
 User> My plant looks droopy.
 Assistant> When did you last water it?
 User> This morning. The soil still feels wet.
-Model> You're welcome.
+Model> Have you tried using the leaf?
 ```
 
 ### Prompt 17
@@ -154,7 +154,7 @@ Model> You're welcome.
 User> Call me Jo.
 Assistant> Nice to meet you, Jo.
 User> What name did I ask you to use?
-Model> I ask you to use a word to remember some of the names as you called it.
+Model> You seem to be in good hands.
 ```
 
 ### Prompt 18
@@ -163,7 +163,7 @@ Model> I ask you to use a word to remember some of the names as you called it.
 User> I'm picking between two jackets.
 Assistant> What colors are they?
 User> Green and gray. Which would go with black boots?
-Model> A gray boot is a classic combination, but it could be a combination of black and gray. It's designed for comfort, and it's versatile in many ways.
+Model> Look, the color is green. And what are the sizes?
 ```
 
 ### Prompt 19
@@ -172,7 +172,7 @@ Model> A gray boot is a classic combination, but it could be a combination of bl
 User> I lost the game.
 Assistant> Was it close?
 User> By one point! Say something to cheer me up?
-Model> Yes, that's correct. One thought is to try listening to podcasts or enjoying the sounds of the game.
+Model> I'm sorry, I was only thinking about a few more seconds and then I ended up hitting the ball.
 ```
 
 ### Prompt 20
@@ -181,5 +181,5 @@ Model> Yes, that's correct. One thought is to try listening to podcasts or enjoy
 User> I'd like to make soup.
 Assistant> What have you got in the kitchen?
 User> Carrots and potatoes. What should I do first?
-Model> Carrots and potatoes are a classic type of cooked chicken or beef cooker. They're easy to make, nutritious and easy to cook.
+Model> Water. I can choose between steak, cookies, and chicken. How about a small amount of steak?
 ```

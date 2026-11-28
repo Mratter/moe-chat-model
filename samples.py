@@ -11,9 +11,9 @@ MARKER = "<!-- frozen-samples -->"
 def examples():
     raw = Path("eval/conversations.tsv").read_bytes()
     prompts = raw.decode().splitlines()
-    from check import final
+    from check import default
 
-    result = json.loads(Path(f"results/eval/replies-{final()['tag']}.json").read_text(encoding="utf8"))
+    result = json.loads(Path(f"results/eval/replies-{default()['tag']}.json").read_text(encoding="utf8"))
     if result["prompts_sha256"] != hashlib.sha256(raw).hexdigest() or len(result["replies"]) != len(prompts):
         raise ValueError("Incomplete frozen reply set")
     out = []

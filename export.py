@@ -74,10 +74,10 @@ console.log(JSON.stringify(texts.map(text => tok.encode(text).ids)));
 
 
 @torch.inference_mode()
-def export(model, dest, smoke=False):
+def export(model, dest, smoke=False, name="model.onnx"):
     dest.mkdir(parents=True, exist_ok=True)
     net = LastLogits(model).eval()
-    path = dest / "model.onnx"
+    path = dest / name
     g = torch.Generator().manual_seed(1729)
     sample = torch.randint(model.c.vocab, (1, 13), generator=g)
     torch.onnx.export(
@@ -116,7 +116,7 @@ def export(model, dest, smoke=False):
     with path.open("rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()
     return dict(
-        fixture=smoke, sha256=digest, bytes=path.stat().st_size, opset=17, operators=ops, checks=checks
+        fixture=smoke, file=name, sha256=digest, bytes=path.stat().st_size, opset=17, operators=ops, checks=checks
     )
 
 
@@ -129,13 +129,27 @@ if __name__ == "__main__":
     if args.smoke:
         model = Decoder(Config(width=32, heads=4, hidden=64, layers=2, context=128)).eval()
         dest = Path("work/site-smoke")
+        report = export(model, dest, args.smoke)
+        report["browser_tokenizer_check"] = assets(dest)
+        Path("results/onnx-smoke.json").write_bytes((json.dumps(report, indent=2) + "\n").encode())
     else:
+        # One ONNX file per chat model; the page lists them in models.json with the D3 default first.
         from chat import load
+        from check import chat_models
 
-        model, _ = load()
         dest = Path("work/site")
-    report = export(model, dest, args.smoke)
-    report["browser_tokenizer_check"] = assets(dest)
-    target = Path("results/onnx-smoke.json" if args.smoke else "results/onnx.json")
-    target.write_bytes((json.dumps(report, indent=2) + "\n").encode())
-    print(target.read_text())
+        tokenizer_check = assets(dest)
+        listing = []
+        for entry in chat_models():
+            with open(entry["weights"], "rb") as f:
+                weights = hashlib.file_digest(f, "sha256").hexdigest()
+            torch.manual_seed(1729)
+            model, _ = load(entry["weights"])
+            report = export(model, dest, name=entry["label"] + ".onnx")
+            report.update(tag=entry["tag"], weights_sha256=weights, browser_tokenizer_check=tokenizer_check)
+            target = Path(f"results/onnx-{entry['label']}.json")
+            target.write_bytes((json.dumps(report, indent=2) + "\n").encode())
+            print(target, report["checks"])
+            listing.append(dict(label=entry["label"], file=report["file"], sha256=report["sha256"]))
+            del model
+        (dest / "models.json").write_text(json.dumps(listing, indent=2) + "\n")

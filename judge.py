@@ -12,12 +12,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
-from check import final
+from check import chat_models, default
 
 RESULTS = Path("results/eval")
 PROMPTS = Path("eval/conversations.tsv")
 DB = Path("work/judging.sqlite")
-REFS = ("dialogpt", "smol-instruct", "qwen")
+# The blind set pits the chat default (sft4 under D3) against the three references and against
+# the D1/D2 kept model (sft3). Human votes on the sft3 pairs override the model-judged D3 choice.
+REFS = ("dialogpt", "smol-instruct", "qwen") + tuple(m["tag"] for m in chat_models()[1:])
 
 
 def connect():
@@ -28,6 +30,9 @@ def connect():
     db.execute(
         "create table if not exists votes (rater text, prompt integer, ref text, score real, primary key(rater,prompt,ref))"
     )
+    # Which project reply set each vote judged; older rows (none were recorded) predate the column.
+    if "project" not in [row[1] for row in db.execute("pragma table_info(votes)")]:
+        db.execute("alter table votes add column project text")
     db.commit()
     return db
 
@@ -47,7 +52,7 @@ def comparisons(db, rater):
         return None, {"done": len(done), "total": len(prompts) * len(REFS)}
     digest, i, ref = min(pairs)
     texts = []
-    for key in (final()["tag"], ref):
+    for key in (default()["tag"], ref):
         rows = json.loads((RESULTS / f"replies-{key}.json").read_text(encoding="utf8"))
         if (
             len(rows["replies"]) != len(prompts)
@@ -80,9 +85,8 @@ def summarize():
             groups[i].append(s)
             raters.add(rater)
         scores = list(groups.values())
-        row = dict(
-            prompts=len(groups), raters=len(raters), votes=sum(map(len, scores)), win_rate=None, ci95=None
-        )
+        row = dict(project=default()["tag"], prompts=len(groups), raters=len(raters),
+                   votes=sum(map(len, scores)), win_rate=None, ci95=None)
         if scores:
             means = [sum(v) / len(v) for v in scores]
             rng = random.Random(1729)
@@ -140,7 +144,8 @@ class Handler(BaseHTTPRequestHandler):
                     i, ref, right = key
                     choice = vote["choice"]
                     score = 0.5 if choice == "tie" else float((choice == "right") == bool(right))
-                    db.execute("insert into votes values (?,?,?,?)", (rater, i, ref, score))
+                    db.execute("insert into votes (rater, prompt, ref, score, project) values (?,?,?,?,?)",
+                               (rater, i, ref, score, default()["tag"]))
                     db.commit()
                     _, row = comparisons(db, rater)
             except (FileNotFoundError, ValueError):

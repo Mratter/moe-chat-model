@@ -12,12 +12,34 @@ LEDGER = ROOT.parent / "_orchestrator" / "modal-ledger.csv"
 FROZEN = "22ea58ce37dd62729aff0ea5e64b0cf3c39a26e5a765e8a15c13e7fabf2b9a2e"
 
 
+# Every fine-tune with a reply set. Weights stay on Modal unless fetched with fetch_final.py.
+FINE_TUNES = {
+    "project": dict(weights="work/final-weights.pt", receipt="results/sft.json", label="sft1"),
+    "project-sft2": dict(weights="work/sft2-weights.pt", receipt="results/sft2.json", label="sft2"),
+    "project-sft3": dict(weights="work/sft3-weights.pt", receipt="results/sft3.json", label="sft3"),
+    "project-sft4": dict(weights="work/sft4-weights.pt", receipt="results/sft4.json", label="sft4"),
+}
+
+
 def final():
-    """The kept fine-tune. compare.py writes results/final.json; before that it is the first fine-tune."""
+    """The fine-tune kept by the D1 and D2 rules (compare.py writes results/final.json)."""
     path = ROOT / "results/final.json"
     if path.exists():
         return json.loads(path.read_text())
     return {"tag": "project", "weights": "work/final-weights.pt", "receipt": "results/sft.json"}
+
+
+def default():
+    """The chat and judging default chosen by the D3 blind comparison; the D1/D2 kept model otherwise."""
+    path = ROOT / "results/blind/summary.json"
+    tag = json.loads(path.read_text())["default_chat_model"] if path.exists() else final()["tag"]
+    return {"tag": tag, **FINE_TUNES[tag]}
+
+
+def chat_models():
+    """The page and chat.py offer the default first, then the D1/D2 kept model if it differs."""
+    tags = list(dict.fromkeys([default()["tag"], final()["tag"]]))
+    return [{"tag": t, **FINE_TUNES[t]} for t in tags]
 
 
 def check():
@@ -114,30 +136,66 @@ def check():
             report["replies"][r["model"]] = len(r["replies"])
         kept = final()
         report["kept_fine_tune"] = kept
-        report["ready_blind_pairs"] = sum(min(report["replies"].get(kept["tag"],0), report["replies"].get(k,0))
-                                          for k in ("dialogpt","smol-instruct","qwen"))
+        chosen = default()
+        report["chat_default"] = chosen["tag"]
+        # D3: recompute the blind model-judged summary from the judge files and its stored key.
+        blind = ROOT / "results/blind/summary.json"
+        if blind.exists():
+            import blind_models
+            stored = json.loads(blind.read_text())
+            assert json.loads(json.dumps(blind_models.summarize(stored["key"]))) == stored, "Blind summary differs"
+            sheet = json.loads((ROOT / "results/blind/sheet.json").read_text(encoding="utf8"))
+            texts = {t: {r["prompt"]: r["text"] for r in json.loads(
+                (ROOT / f"results/eval/replies-{t}.json").read_text(encoding="utf8"))["replies"]} for t in stored["pair"]}
+            assert len(sheet) == len(prompts) and all(
+                row["conversation"] == prompts[row["n"] - 1]
+                and row[side] == texts[stored["key"][str(row["n"])][side]][row["n"]]
+                for row in sheet for side in ("A", "B")), "Blind sheet does not match the recorded replies"
+            assert chosen["tag"] == stored["default_chat_model"]
+            report["blind_d3"] = {k: stored[k] for k in ("judges", "kappa_first_two_judges",
+                                                         "pooled_second_share", "pooled_interval95", "default_chat_model")}
+        from judge import REFS
+        report["judging_page"] = {"project": chosen["tag"], "against": list(REFS)}
+        report["ready_blind_pairs"] = sum(min(report["replies"].get(chosen["tag"],0), report["replies"].get(k,0))
+                                          for k in REFS)
         votes = ROOT / "work/judging.sqlite"
         report["human_votes"] = 0
         if votes.exists():
             import sqlite3
             with sqlite3.connect(votes.as_uri()+"?mode=ro", uri=True) as db:
                 report["human_votes"] = db.execute("select count(*) from votes").fetchone()[0]
-        for key, path, receipt, field in (
-            ("weights", ROOT/kept["weights"], ROOT/kept["receipt"], "inference"),
-            ("onnx", ROOT/"work/site/model.onnx", ROOT/"results/onnx.json", "sha256")):
-            if path.exists() and receipt.exists():
+        for entry in {e["tag"]: e for e in (kept, chosen)}.values():
+            path = ROOT / entry["weights"]
+            if path.exists():
                 with path.open("rb") as f:
-                    actual = hashlib.file_digest(f,"sha256").hexdigest()
-                record = json.loads(receipt.read_text())[field]
-                assert actual == (record["sha256"] if key == "weights" else record)
-                report[key+"_sha256"] = actual
+                    actual = hashlib.file_digest(f, "sha256").hexdigest()
+                assert actual == json.loads((ROOT / entry["receipt"]).read_text())["inference"]["sha256"]
+                report.setdefault("weights_sha256", {})[entry["tag"]] = actual
+        # Both page models: the file on disk, its export record, the six PyTorch comparisons, and models.json.
+        from check import chat_models as listed
+        site = ROOT / "work/site"
+        if (site / "models.json").exists():
+            listing = json.loads((site / "models.json").read_text())
+            assert [m["label"] for m in listing] == [m["label"] for m in listed()], "Page models out of date"
+            for m, entry in zip(listing, listed()):
+                record = json.loads((ROOT / f"results/onnx-{m['label']}.json").read_text())
+                with (site / m["file"]).open("rb") as f:
+                    actual = hashlib.file_digest(f, "sha256").hexdigest()
+                with (ROOT / entry["weights"]).open("rb") as f:
+                    weights = hashlib.file_digest(f, "sha256").hexdigest()
+                assert actual == record["sha256"] == m["sha256"] and record["weights_sha256"] == weights
+                assert len(record["checks"]) == 6 and all(
+                    c["max_abs_error"] < 1e-3 and c["argmax_agrees"] for c in record["checks"])
+                report.setdefault("onnx", {})[m["label"]] = dict(
+                    sha256=actual, max_abs_error=max(c["max_abs_error"] for c in record["checks"]))
+            report["page_default"] = listing[0]["label"]
         readme = ROOT/"README.md"
         if readme.exists():
             from samples import MARKER, examples
             contents = readme.read_text(encoding="utf8")
             if MARKER in contents:
                 assert contents.split(MARKER,1)[1] == "\n\n"+examples()
-                assert report["ready_blind_pairs"] == 3*len(prompts)
+                assert report["ready_blind_pairs"] == len(REFS)*len(prompts)
                 report["verified_readme_samples"] = 20
     return report
 

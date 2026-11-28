@@ -1,0 +1,123 @@
+{
+  "fixture": false,
+  "file": "sft4.onnx",
+  "sha256": "e4703803f6ae36a80e7f8ee141cd0c73bbc16401e3c15c850e7bd11a5fffcc84",
+  "bytes": 260843378,
+  "opset": 17,
+  "operators": [
+    "Add",
+    "ArgMax",
+    "Cast",
+    "Concat",
+    "Constant",
+    "ConstantOfShape",
+    "Div",
+    "Equal",
+    "Expand",
+    "Gather",
+    "LayerNormalization",
+    "MatMul",
+    "Mul",
+    "Range",
+    "ReduceMax",
+    "Reshape",
+    "Shape",
+    "Slice",
+    "Softmax",
+    "Split",
+    "Sqrt",
+    "Squeeze",
+    "Tanh",
+    "Transpose",
+    "Trilu",
+    "Unsqueeze",
+    "Where"
+  ],
+  "checks": [
+    {
+      "length": 1,
+      "max_abs_error": 1.33514404296875e-05,
+      "argmax_agrees": true
+    },
+    {
+      "length": 7,
+      "max_abs_error": 3.0517578125e-05,
+      "argmax_agrees": true
+    },
+    {
+      "length": 13,
+      "max_abs_error": 1.2993812561035156e-05,
+      "argmax_agrees": true
+    },
+    {
+      "length": 32,
+      "max_abs_error": 3.7670135498046875e-05,
+      "argmax_agrees": true
+    },
+    {
+      "length": 128,
+      "max_abs_error": 1.9073486328125e-05,
+      "argmax_agrees": true
+    },
+    {
+      "length": 256,
+      "max_abs_error": 2.193450927734375e-05,
+      "argmax_agrees": true
+    }
+  ],
+  "tag": "project-sft4",
+  "weights_sha256": "9a565c1fa3a743d38e68eca3392577358380b1f3850c9a5d35eec24d113f22c2",
+  "browser_tokenizer_check": {
+    "texts": [
+      "Hi!",
+      "Hi  there\n",
+      "caf\u00e9 \u2615 \u4e16\u754c",
+      "It's 10:30.",
+      "  trailing space  "
+    ],
+    "ids": [
+      [
+        42,
+        75,
+        3
+      ],
+      [
+        42,
+        75,
+        223,
+        633,
+        201
+      ],
+      [
+        69,
+        3822,
+        3026,
+        1405,
+        249,
+        246,
+        223,
+        163,
+        119,
+        247,
+        166,
+        246,
+        237
+      ],
+      [
+        1380,
+        363,
+        1348,
+        28,
+        2804,
+        16
+      ],
+      [
+        223,
+        667,
+        3372,
+        1442,
+        289
+      ]
+    ]
+  }
+}

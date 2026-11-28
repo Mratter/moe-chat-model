@@ -48,7 +48,13 @@ def kappa(x, y):
 
 
 def score(key_path):
-    key = json.loads(key_path.read_text(encoding="utf-8"))
+    result = summarize(json.loads(key_path.read_text(encoding="utf-8")))
+    (OUT / "summary.json").write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps({k: v for k, v in result.items() if k != "key"}, indent=1))
+
+
+def summarize(key):
+    """The registered D3 computation from the judge files and the key; check.py reruns it."""
     judges = {}
     for path in sorted(OUT.glob("judge-*.json")):
         picks = {str(row["n"]): row["pick"] for row in json.loads(path.read_text(encoding="utf-8"))}
@@ -76,8 +82,7 @@ def score(key_path):
     result["rule"] = "each judge prefers the second model in at least 60% of decided pairs, and the pooled 95% interval lies above 0.5"
     result["default_chat_model"] = PAIR[1] if every and means[49] > 0.5 else PAIR[0]
     result["key"] = key
-    (OUT / "summary.json").write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
-    print(json.dumps({k: v for k, v in result.items() if k != "key"}, indent=1))
+    return result
 
 
 if __name__ == "__main__":

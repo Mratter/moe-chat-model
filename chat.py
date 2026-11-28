@@ -7,7 +7,7 @@ from pathlib import Path
 import torch
 from tokenizers import Tokenizer
 
-from check import final
+from check import FINE_TUNES, default
 from model import Config, Decoder
 from prepare import END, USER, ASSISTANT, SPECIAL
 
@@ -15,7 +15,7 @@ from prepare import END, USER, ASSISTANT, SPECIAL
 def load(weights=None):
     config = Config(**json.loads(Path("results/sizing.json").read_text())["config"])
     model = Decoder(config)
-    model.load_state_dict(torch.load(weights or final()["weights"], map_location="cpu", weights_only=True))
+    model.load_state_dict(torch.load(weights or default()["weights"], map_location="cpu", weights_only=True))
     return model.eval(), Tokenizer.from_file("tokenizer-v2.json")
 
 
@@ -44,10 +44,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--message")
     parser.add_argument("--seed", type=int, default=1729)
-    parser.add_argument("--weights", help="defaults to the kept fine-tune in results/final.json")
+    parser.add_argument("--model", choices=[v["label"] for v in FINE_TUNES.values()],
+                        help="default: the D3 choice in results/blind/summary.json (sft3 is the D1/D2 kept model)")
+    parser.add_argument("--weights", help="any other inference file")
     args = parser.parse_args()
     torch.set_num_threads(2)
-    model, tok = load(args.weights)
+    chosen = next((v["weights"] for v in FINE_TUNES.values() if v["label"] == args.model), None)
+    model, tok = load(args.weights or chosen)
     history = []
     while True:
         try:

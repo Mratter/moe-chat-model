@@ -111,10 +111,11 @@ def reference(key, device):
 
 @torch.inference_mode()
 def run(key, device, weights=None, tag=None):
-    from chat import final, load, reply
+    from chat import load, reply
+    from check import final
 
     project = key == "project"
-    model, tok = load(weights) if project else reference(key, device)
+    model, tok = load(weights or final()["weights"]) if project else reference(key, device)
     if project:
         with open(weights or final()["weights"], "rb") as f:
             revision = hashlib.file_digest(f, "sha256").hexdigest()

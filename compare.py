@@ -12,12 +12,9 @@ from tokenizers import Tokenizer
 
 from drift import replies_report
 
-CANDIDATES = {
-    "project": dict(weights="work/final-weights.pt", receipt="results/sft.json"),
-    "project-sft2": dict(weights="work/sft2-weights.pt", receipt="results/sft2.json"),
-    "project-sft3": dict(weights="work/sft3-weights.pt", receipt="results/sft3.json"),
-    "project-sft4": dict(weights="work/sft4-weights.pt", receipt="results/sft4.json"),
-}
+from check import FINE_TUNES
+
+CANDIDATES = {t: dict(weights=v["weights"], receipt=v["receipt"]) for t, v in FINE_TUNES.items()}
 # Five everyday messages named by the owner, sent alone at the chat command's default seed.
 FIVE = ["Hello! How are you today?", "I am feeling a bit tired today.", "What is your favorite food?",
         "Can you tell me something about dogs?", "What should I do this weekend?"]

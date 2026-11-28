@@ -1,5 +1,6 @@
 {
   "fixture": false,
+  "file": "sft3.onnx",
   "sha256": "07b4b84f48ba8524d70ec8b45da1bd144fdf7d3222a81fd1edb612d3edb904ef",
   "bytes": 260843378,
   "opset": 17,
@@ -64,6 +65,8 @@
       "argmax_agrees": true
     }
   ],
+  "tag": "project-sft3",
+  "weights_sha256": "f956b6fbc4efd7e596a091eb36d4a8bd9ea1ff936575bc5c2677abc5920c5f12",
   "browser_tokenizer_check": {
     "texts": [
       "Hi!",
