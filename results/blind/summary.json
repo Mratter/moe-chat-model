@@ -1,0 +1,632 @@
+{
+ "pair": [
+  "project-sft3",
+  "project-sft4"
+ ],
+ "seed": 20261128,
+ "prompts": 150,
+ "judges": {
+  "judge-opus": {
+   "second": 51,
+   "first": 9,
+   "ties": 90,
+   "second_share_of_decided": 0.85
+  },
+  "judge-sonnet": {
+   "second": 69,
+   "first": 15,
+   "ties": 66,
+   "second_share_of_decided": 0.8214285714285714
+  }
+ },
+ "kappa_first_two_judges": 0.5583449558344956,
+ "pooled_second_share": 0.66,
+ "pooled_interval95": [
+  0.6166666666666667,
+  0.7016666666666667
+ ],
+ "rule": "each judge prefers the second model in at least 60% of decided pairs, and the pooled 95% interval lies above 0.5",
+ "default_chat_model": "project-sft4",
+ "key": {
+  "1": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "2": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "3": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "4": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "5": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "6": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "7": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "8": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "9": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "10": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "11": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "12": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "13": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "14": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "15": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "16": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "17": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "18": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "19": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "20": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "21": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "22": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "23": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "24": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "25": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "26": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "27": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "28": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "29": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "30": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "31": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "32": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "33": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "34": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "35": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "36": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "37": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "38": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "39": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "40": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "41": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "42": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "43": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "44": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "45": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "46": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "47": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "48": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "49": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "50": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "51": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "52": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "53": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "54": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "55": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "56": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "57": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "58": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "59": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "60": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "61": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "62": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "63": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "64": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "65": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "66": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "67": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "68": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "69": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "70": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "71": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "72": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "73": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "74": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "75": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "76": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "77": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "78": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "79": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "80": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "81": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "82": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "83": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "84": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "85": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "86": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "87": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "88": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "89": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "90": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "91": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "92": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "93": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "94": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "95": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "96": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "97": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "98": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "99": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "100": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "101": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "102": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "103": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "104": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "105": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "106": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "107": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "108": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "109": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "110": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "111": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "112": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "113": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "114": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "115": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "116": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "117": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "118": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "119": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "120": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "121": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "122": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "123": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "124": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "125": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "126": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "127": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "128": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "129": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "130": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "131": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "132": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "133": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "134": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "135": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "136": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "137": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "138": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "139": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "140": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "141": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "142": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "143": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "144": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "145": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "146": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "147": {
+   "A": "project-sft3",
+   "B": "project-sft4"
+  },
+  "148": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "149": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  },
+  "150": {
+   "A": "project-sft4",
+   "B": "project-sft3"
+  }
+ }
+}
